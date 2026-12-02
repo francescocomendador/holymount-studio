@@ -52,7 +52,8 @@ img,canvas,svg{display:block;max-width:100%}
 img{height:auto}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
 p,h1,h2,h3,figure,blockquote,dl,dd{margin:0}
-:focus-visible{outline:3px solid var(--iris);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid var(--iris);outline-offset:3px}
+@media (hover:none){.peak:focus,.peak:focus-visible,.soc:focus,.soc:focus-visible{outline:none}}
 .band--ink :focus-visible,.band--iris :focus-visible,.foot :focus-visible,.result :focus-visible{outline-color:var(--sun)}
 section[id],footer[id]{scroll-margin-top:150px}
 .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}

@@ -1216,6 +1216,18 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
   .menu.leaving .menu__fx{animation:mfxin .3s cubic-bezier(.3,1.7,.5,1) forwards,mfxbob .5s ease-in-out .3s infinite alternate}
   @keyframes mfxbob{from{transform:scale(1) rotate(0)}to{transform:scale(1.06) rotate(-4deg) translateY(-4px)}}
 }
+
+/* chiusura: fino alla dissolvenza il menu resta giallo pieno a vista, ma "trasparente" per Safari */
+@media (hover:none){
+  html .menu.shown.closing.open{opacity:1!important}
+  html .menu.shown.closing:not(.open){opacity:0!important}
+  .menu.leaving.closing .menu__fx{animation:mfxin .3s cubic-bezier(.3,1.7,.5,1) forwards,mfxbob .5s ease-in-out .3s infinite alternate}
+  .menu.leaving.closing:not(.open) .menu__fx{animation:mfxout .26s ease-in forwards}
+}
+/* YouTube: coperto da un velo nero (il video resta "visibile" per Safari, così parte da solo) */
+.vbox__in--yt iframe.vwait{opacity:1!important}
+.vbox__in--yt::after{content:"";position:absolute;inset:0;background:#000;z-index:1;pointer-events:none;transition:opacity .5s ease}
+.vbox__in--yt.ytgo::after{opacity:0}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
@@ -2886,13 +2898,20 @@ const spy = (() => {
     if (touch) {
       // telefono: il giallo parte dal centro e si allarga fino ai bordi; quando li tocca diventano gialle anche le barre
       if (o) {
-        clearTimeout(menu._ct);
+        clearTimeout(menu._ct); menu._glassAt = 0;
         strips(true); menu.classList.remove("closing", "leaving"); menu.classList.add("shown", "solid"); root.classList.add("menu-on");
         void menu.offsetWidth; menu.classList.add("open");
       } else {
         // chiusura: tutto sparisce nello stesso istante, barre comprese
-        strips(false); menu.classList.add("closing"); menu.classList.remove("open"); root.classList.remove("menu-on");
-        clearTimeout(menu._ct); menu._ct = setTimeout(() => { if (!menu.classList.contains("open")) menu.classList.remove("shown", "solid", "closing", "leaving"); }, 300);
+        // 1) le barre di Safari passano dal colore pieno al vetro trasparente mentre lo schermo è ancora tutto giallo
+        //    (Safari ci mette circa mezzo secondo ad aggiornarle); 2) solo dopo il giallo sfuma
+        if (!menu._glassAt) { strips(false); menu.classList.add("closing"); root.classList.remove("menu-on"); menu._glassAt = performance.now(); }
+        const wait = Math.max(0, 480 - (performance.now() - menu._glassAt));
+        clearTimeout(menu._ct);
+        menu._ct = setTimeout(() => {
+          menu.classList.remove("open");
+          menu._ct = setTimeout(() => { if (!menu.classList.contains("open")) { menu.classList.remove("shown", "solid", "closing", "leaving"); menu._glassAt = 0; } }, 300);
+        }, wait);
       }
       return;
     }
@@ -2912,11 +2931,13 @@ const spy = (() => {
     e.preventDefault();
     if (menu.classList.contains("leaving")) return;
     menu.classList.add("leaving");
+    { const tt = document.querySelector(".tint-t"), tb = document.querySelector(".tint-b"); [tt, tb].forEach(el => el && (el.style.display = "none"));
+      menu.classList.add("closing"); document.documentElement.classList.remove("menu-on"); menu._glassAt = performance.now(); }
     setTimeout(() => {
       const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
       const y = Math.round(t.getBoundingClientRect().top + scrollY - mt);
       window.scrollTo({ top: y, behavior: "instant" });
-      setTimeout(() => setOpen(false), 320);
+      setTimeout(() => setOpen(false), 280);
     }, 200);
   }));
   addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setOpen(false); btn.focus(); } });
@@ -3123,7 +3144,7 @@ $$(".vbox iframe[data-src]").forEach(f => {
   fr.forEach(f => {
     f.tabIndex = -1; f.setAttribute("inert", ""); f.classList.add("vwait");
     const yt = /youtube/.test(f.dataset.src);
-    f.addEventListener("load", () => { if (f.getAttribute("src")) setTimeout(() => f.classList.remove("vwait"), yt ? 7000 : 900); });
+    f.addEventListener("load", () => { if (f.getAttribute("src")) setTimeout(() => { f.classList.remove("vwait"); if (yt) f.parentElement.classList.add("ytgo"); }, yt ? 7000 : 900); });
     const m = f.dataset.src.match(/video\/(\d+)\?h=([0-9a-f]+)/), box = f.parentElement;
     if (m && window.fetch) fetch("https://vimeo.com/api/oembed.json?width=1280&url=" + encodeURIComponent(`https://vimeo.com/${m[1]}/${m[2]}`))
       .then(r => r.ok ? r.json() : null).then(j => { if (j && j.thumbnail_url) box.style.backgroundImage = `url("${j.thumbnail_url}")`; }).catch(() => {});
@@ -3142,6 +3163,7 @@ $$(".vbox iframe[data-src]").forEach(f => {
     if (/youtube/.test(f.src)) {
       post(f, { event: "listening", id: f.dataset.src.slice(-11), channel: "widget" }, "*");
       post(f, { event: "command", func: "addEventListener", args: ["onStateChange"] }, "*");
+      post(f, { event: "command", func: "mute", args: [] }, "*"); post(f, { event: "command", func: "playVideo", args: [] }, "*");
     } else {
       ["ended", "finish", "play"].forEach(v => post(f, { method: "addEventListener", value: v }, "https://player.vimeo.com"));
     }
@@ -3154,7 +3176,7 @@ $$(".vbox iframe[data-src]").forEach(f => {
     if (/youtube/.test(f.src)) {
       const st = d.event === "onStateChange" ? d.info : d.info && d.info.playerState;
       if (d.info && typeof d.info === "object") { if (d.info.duration) f._dur = d.info.duration; if (typeof d.info.currentTime === "number") f._t = d.info.currentTime; }
-      if (st === 1 && f.classList.contains("vwait") && !f._rv) f._rv = setTimeout(() => { f.classList.remove("vwait"); f._rv = 0; }, 1800);
+      if (st === 1 && !f.parentElement.classList.contains("ytgo") && !f._rv) f._rv = setTimeout(() => { f.classList.remove("vwait"); f.parentElement.classList.add("ytgo"); f._rv = 0; }, 1800);
       const restart = () => { f._t = 0; post(f, { event: "command", func: "seekTo", args: [0, true] }, "*"); post(f, { event: "command", func: "playVideo", args: [] }, "*"); };
       if (st === 0) restart();
       else if (f._dur && f._t && f._t > f._dur - 0.6) restart();

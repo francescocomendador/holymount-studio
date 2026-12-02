@@ -806,7 +806,7 @@ html.intro-on{background:#0a0a0a}
 .vbox--land .vbox__in{aspect-ratio:16/9}
 .vbox--port .vbox__in{aspect-ratio:9/16}
 .vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vwall>.vbox--land{max-width:760px;margin:0 auto clamp(18px,2.4vw,30px)}
+.vwall>.vbox--land{max-width:760px;margin:clamp(18px,2.4vw,30px) auto 0}
 .vrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
 .vrow .vbox:nth-child(odd){transform:rotate(-1deg)}
 .vrow .vbox:nth-child(even){transform:rotate(1deg)}
@@ -1104,6 +1104,14 @@ html.intro-on{background:#0a0a0a!important}
 .peak svg,.peak[aria-expanded="true"] svg{transform:none!important;transition:none!important}
 .peak svg path{transform-box:fill-box;transform-origin:50% 50%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .peak[aria-expanded="true"] svg path{transform:rotate(180deg)}
+
+/* iPhone: i bottoni rotondi della barra non si spostano (evita il riquadro bianco di Safari) */
+@media (hover:none){
+  .peak,.peak:hover,.peak.hov,.peak:active,.peak[aria-expanded="true"],
+  .soc,.soc:hover,.soc.hov,.soc:active{transform:none!important;transition:box-shadow .15s ease!important;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  .peak svg path{transition:none!important}
+  .peak,.peak:hover,.peak.hov,.peak:active,.peak[aria-expanded="true"],.soc,.soc:hover,.soc.hov,.soc:active{box-shadow:3px 3px 0 var(--ink)!important;outline:none!important}
+}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
@@ -1791,13 +1799,13 @@ html.intro-on{background:#0a0a0a!important}
     <div class="reel">
       <h3 class="display reel__h" data-i18n="vis.reel">I nostri progetti.</h3>
       <div class="vwall">
-        <div class="vbox vbox--land" style="--c:var(--iris)"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082128616?h=265e4903a4&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Commi – Ancora (video ufficiale)" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
         <div class="vrow">
           <div class="vbox vbox--port" style="--c:var(--sun)"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082130437?h=8dd2c05a6a&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Commi – MOTOGP" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
           <div class="vbox vbox--port" style="--c:#fff"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082130381?h=a0872f091f&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Madness Reel – Kalos" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
           <div class="vbox vbox--port" style="--c:#9BE7C0"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082130305?h=690f15a318&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="CoStaluna – Creo e distruggo" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
           <div class="vbox vbox--port" style="--c:#FFA24C"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082130622?h=a142cdfc09&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Giadae – Vasca di ghiaccio" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
         </div>
+        <div class="vbox vbox--land" style="--c:var(--iris)"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082128616?h=265e4903a4&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Commi – Ancora (video ufficiale)" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
       </div>
     </div>
     <div class="shots">

@@ -2,6 +2,7 @@
 <html lang="it" class="intro-on">
 <head>
 <meta charset="utf-8">
+<script>try{history.scrollRestoration="manual"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://i.vimeocdn.com"><link rel="preconnect" href="https://f.vimeocdn.com"><link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com">
 <title>Holymount Studio | Studio di registrazione a Roma e online: mix, master e produzione</title>
@@ -1056,6 +1057,34 @@ html{background:#0a0a0a linear-gradient(#29AAE1 0 50%,#0a0a0a 50%) no-repeat!imp
 body{background:transparent!important}
 @media(max-width:559px){.peak__t{display:none}}
 .menu{will-change:clip-path}
+
+/* round 32: galleria con dissolvenza incrociata */
+.gal__stage .gal__img{display:block!important;visibility:hidden;opacity:0;z-index:0;transition:opacity .9s ease;animation:none!important;transform-origin:50% 50%;will-change:auto!important}
+.gal__stage .gal__img.on{visibility:visible;opacity:1;z-index:2;animation:kb 7s ease-out forwards!important}
+.gal__stage .gal__img.prev{visibility:visible;opacity:1;z-index:1;animation:kb 7s ease-out forwards!important}
+.gal:not(.seen) .gal__stage .gal__img{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.gal__stage .gal__img.on,.gal__stage .gal__img.prev{animation:none!important}}
+/* animazioni ferme fuori dallo schermo */
+.is-off,.is-off::before,.is-off::after,.is-off *,.is-off *::before,.is-off *::after{animation-play-state:paused!important}
+.menu{will-change:auto!important}
+.menu a,.peak,.gal__nav,.btn{-webkit-tap-highlight-color:transparent}
+
+/* onde dei bordi: movimento con transform (niente ridisegno della pagina) */
+.wave{overflow:hidden;filter:none!important;height:calc(22px + var(--line))}
+.wave::before,.wave::after{content:"";position:absolute;left:-120px;right:auto;top:auto;bottom:auto;width:calc(100% + 240px);height:22px;inset:auto;background:var(--edge);-webkit-mask:var(--wave) 0 100%/120px 22px repeat-x;mask:var(--wave) 0 100%/120px 22px repeat-x;animation:wvt 6s linear infinite!important;will-change:transform}
+.wave--top::before{left:-120px;bottom:0;z-index:1}
+.wave--top::after{left:-120px;bottom:var(--line);background:var(--ink);z-index:0}
+.wave--bot::before{left:-120px;top:0;z-index:1;transform:scaleY(-1);animation:wvb 8s linear infinite!important}
+.wave--bot::after{left:-120px;top:var(--line);background:var(--ink);z-index:0;transform:scaleY(-1);animation:wvb 8s linear infinite!important}
+@keyframes wvt{from{transform:translateX(0)}to{transform:translateX(120px)}}
+@keyframes wvb{from{transform:translateX(0) scaleY(-1)}to{transform:translateX(-120px) scaleY(-1)}}
+@media(prefers-reduced-motion:reduce){.wave::before,.wave::after{animation:none!important}}
+
+/* barra di avanzamento: strisce che scorrono con transform */
+.progress span{position:relative;overflow:hidden;background:none!important;animation:none!important}
+.progress span::before{content:"";position:absolute;top:0;bottom:0;left:-34px;right:0;background:repeating-linear-gradient(-45deg,var(--sun) 0 8px,var(--sky) 8px 16px,var(--iris) 16px 24px);background-size:33.94px 100%;animation:barb 1.2s linear infinite}
+@keyframes barb{to{transform:translateX(33.94px)}}
+@media(prefers-reduced-motion:reduce){.progress span::before{animation:none}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
@@ -2413,7 +2442,10 @@ $$("[data-liquid]").forEach((cv, i) => {
 document.addEventListener("visibilitychange", () => liquids.forEach(({ cv, L }) => {
   if (document.hidden) L.stop(); else { const r = cv.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) L.start(); }
 }));
+const liqVis = new WeakMap();
+if ("IntersectionObserver" in window) { const lio = new IntersectionObserver(es => es.forEach(e => liqVis.set(e.target, e.isIntersecting))); liquids.forEach(({ cv }) => lio.observe(cv)); }
 if (!RM) ["pointermove", "pointerdown"].forEach(ev => addEventListener(ev, e => liquids.forEach(({ cv, L }) => {
+  if (liqVis.get(cv) === false) return;
   const r = cv.getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
   L.pointer(x, y, x > -0.15 && x < 1.15 && y > -0.15 && y < 1.15);
@@ -2421,7 +2453,7 @@ if (!RM) ["pointermove", "pointerdown"].forEach(ev => addEventListener(ev, e => 
 
 /* ---------- Puntatore condiviso per tutti gli occhi ---------- */
 const ptr = { x: null, y: null, t: 0 };
-["pointermove", "pointerdown"].forEach(ev => addEventListener(ev, e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = performance.now(); }, { passive: true }));
+["pointermove", "pointerdown"].forEach(ev => addEventListener(ev, e => { if (e.pointerType === "touch" && ev === "pointermove") return; ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = performance.now(); }, { passive: true }));
 
 /* ---------- L'occhio del logo segue il puntatore e ogni tanto sbatte le palpebre ---------- */
 (() => {
@@ -2438,7 +2470,7 @@ const ptr = { x: null, y: null, t: 0 };
       tgt.x = dx / d * k * MAXX; tgt.y = dy / d * k * MAXY;
     } else if (now > next) { next = now + 2400 + Math.random() * 2400; const a = Math.random() * Math.PI * 2, k = Math.random() * 0.9; tgt.x = Math.cos(a) * k * MAXX; tgt.y = Math.sin(a) * k * MAXY; }
     cur.x += (tgt.x - cur.x) * 0.14; cur.y += (tgt.y - cur.y) * 0.14;
-    iris.setAttribute("transform", `translate(${cur.x.toFixed(2)} ${cur.y.toFixed(2)})`);
+    { const tr = `translate(${cur.x.toFixed(1)} ${cur.y.toFixed(1)})`; if (tr !== iris._tr) { iris._tr = tr; iris.setAttribute("transform", tr); } }
     raf = visible ? requestAnimationFrame(tick) : 0;
   }
   function blink() {
@@ -2524,7 +2556,8 @@ if (!RM && mascots.length) {
     mascots.forEach(m => {
       if (!m.visible) return;
       if (live) {
-        const r = m.svg.getBoundingClientRect();
+        if (m.bt !== ptr.t || !m.box) { const q = m.svg.getBoundingClientRect(); m.box = { l: q.left + scrollX, t: q.top + scrollY, w: q.width, h: q.height }; m.bt = ptr.t; m.by = scrollY; }
+        const r = { left: m.box.l - scrollX, top: m.box.t - scrollY, width: m.box.w, height: m.box.h };
         const dx = ptr.x - (r.left + r.width * 0.5), dy = ptr.y - (r.top + r.height * 128 / 220);
         const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220);
         m.tgt.x = dx / d * k * 16; m.tgt.y = dy / d * k * 4.5;
@@ -2534,7 +2567,7 @@ if (!RM && mascots.length) {
         m.tgt.x = Math.cos(a) * k * 16; m.tgt.y = Math.sin(a) * k * 4.5;
       }
       m.cur.x += (m.tgt.x - m.cur.x) * 0.15; m.cur.y += (m.tgt.y - m.cur.y) * 0.15;
-      { const tr = `translate(${m.cur.x.toFixed(2)} ${m.cur.y.toFixed(2)})`; m.irises.forEach(e => e.setAttribute("transform", tr)); }
+      { const tr = `translate(${m.cur.x.toFixed(1)} ${m.cur.y.toFixed(1)})`; if (tr !== m._tr) { m._tr = tr; m.irises.forEach(e => e.setAttribute("transform", tr)); } }
     });
     requestAnimationFrame(tick);
   };
@@ -2695,27 +2728,8 @@ const form = (() => {
 
 $("[data-year]").textContent = new Date().getFullYear();
 
-/* ---------- Colore della barra di stato: segue la sezione in cima ---------- */
-(() => {
-  const root = document.documentElement, meta = $('meta[name="theme-color"]');
-  const els = $$("section, footer, .hero, .ribbons"); let raf = 0, cur = "";
-  const upd = () => {
-    raf = 0;
-    if (window.__menuOpen || root.classList.contains("intro-on") || document.querySelector(".intro")) return;
-    let c = "#29AAE1";
-    for (const el of els) {
-      const r = el.getBoundingClientRect(); if (r.top > 2 || r.bottom <= 2) continue;
-      if (el.matches(".hero, .ribbons")) { c = "#29AAE1"; break; }
-      const bg = getComputedStyle(el).backgroundColor; if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) c = bg; break;
-    }
-    const ft = document.querySelector(".foot"), atEnd = ft && ft.getBoundingClientRect().bottom <= innerHeight + 4;
-    const k = c + (atEnd ? "|e" : ""); if (k === cur) return; cur = k;
-    const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.remove();
-    root.style.background = "";
-  };
-  const q = () => { if (!raf) raf = requestAnimationFrame(upd); };
-  addEventListener("scroll", q, { passive: true }); addEventListener("resize", q); setInterval(q, 600);
-})();
+/* ---------- Niente colore forzato per la barra del browser ---------- */
+(() => { const rm = () => { const mt = document.querySelector('meta[name="theme-color"]'); if (mt && !document.querySelector(".intro")) mt.remove(); else if (mt) setTimeout(rm, 500); }; rm(); })();
 
 /* ---------- Menu a montagna e progresso ---------- */
 const spy = (() => {
@@ -2730,20 +2744,18 @@ const spy = (() => {
     btn.setAttribute("aria-expanded", String(o));
     if (o) menu.removeAttribute("inert"); else menu.setAttribute("inert", "");
     document.documentElement.style.overflow = o ? "hidden" : "";
-    const tm = document.querySelector('meta[name="theme-color"]');
-    menu.classList.toggle("fade", true);
-
   }
   btn.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
   links.forEach(a => a.addEventListener("click", e => {
     const id = a.getAttribute("href"), t = id && id[0] === "#" && document.querySelector(id);
     if (!t) { setOpen(false); return; }
+    if (matchMedia("(hover:hover) and (pointer:fine)").matches) { setOpen(false); return; }
     e.preventDefault();
+    setOpen(false);
     const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
     const y = Math.round(t.getBoundingClientRect().top + scrollY - mt);
     window.scrollTo({ top: y, behavior: "instant" });
     try { history.replaceState(null, "", id); } catch (_) {}
-    requestAnimationFrame(() => requestAnimationFrame(() => setOpen(false)));
   }));
   addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setOpen(false); btn.focus(); } });
   function place(idx) {
@@ -2906,13 +2918,20 @@ if (matchMedia("(hover: none)").matches) (() => {
   const move = () => {
     raf = 0; if (!pt) return;
     if (Math.abs(scrollY - lastY) > 0.5) { lastY = scrollY; if (last.length) clear(); return; }
+    if (move.lx !== undefined && Math.abs(pt.x - move.lx) < 3 && Math.abs(pt.y - move.ly) < 3 && last.length) return;
+    move.lx = pt.x; move.ly = pt.y;
     const el = document.elementFromPoint(pt.x, pt.y); if (!el) return;
     const now = path(el);
     last.filter(n => !now.includes(n)).forEach(n => { n.classList.remove("hov"); send("pointerleave", n, pt.x, pt.y, false); });
     now.filter(n => !last.includes(n)).forEach(n => { n.classList.add("hov"); send("pointerenter", n, pt.x, pt.y, false); });
     last = now; send("pointermove", el, pt.x, pt.y, true);
   };
-  const upd = e => { const t = e.touches[0]; if (!t) return; pt = { x: t.clientX, y: t.clientY }; if (!raf) raf = requestAnimationFrame(move); };
+  let st = null, drag = false;
+  const upd = e => { const t = e.touches[0]; if (!t) return;
+    if (e.type === "touchstart") { st = { x: t.clientX, y: t.clientY }; drag = false; }
+    else if (st && !drag && Math.hypot(t.clientX - st.x, t.clientY - st.y) > 10) { drag = true; if (last.length) clear(); }
+    if (drag) return;
+    pt = { x: t.clientX, y: t.clientY }; if (!raf) raf = requestAnimationFrame(move); };
   const end = () => { pt = null; setTimeout(() => { if (!pt) clear(); }, 380); };
   addEventListener("touchstart", upd, { passive: true }); addEventListener("touchmove", upd, { passive: true });
   addEventListener("touchend", end, { passive: true }); addEventListener("touchcancel", end, { passive: true });
@@ -2950,15 +2969,29 @@ $$(".vbox iframe[data-src]").forEach(f => {
   if (!("IntersectionObserver" in window)) { fr.forEach(load); return; }
   const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }), { rootMargin: "1600px 0px" });
   fr.forEach(f => near.observe(f));
+  const cmd = (f, m) => { try { f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ method: m }), "https://player.vimeo.com"); } catch (_) {} };
+  const vis = new IntersectionObserver(es => es.forEach(e => { if (e.target.getAttribute("src")) cmd(e.target, e.isIntersecting ? "play" : "pause"); }), { rootMargin: "120px 0px" });
+  fr.forEach(f => { vis.observe(f); f.addEventListener("load", () => { const r = f.getBoundingClientRect(); if (r.bottom < -120 || r.top > innerHeight + 120) setTimeout(() => cmd(f, "pause"), 1200); }); });
 })();
 
-/* ---------- Galleria dello studio: cambia foto, frecce, punti, swipe, click per ingrandire ---------- */
+/* ---------- Galleria dello studio: dissolvenza tra foto, zoom, frecce, punti, swipe ---------- */
 (() => {
   const g = $(".gal"); if (!g) return;
-  const imgs = $$(".gal__img", g), dots = $$(".gal__dots button", g), cnt = $(".gal__count", g), stage = $(".gal__stage", g);
-  let i = 0, timer = 0, held = false, visible = true;
-  const show = n => { i = (n + imgs.length) % imgs.length; imgs.forEach((im, k) => { im.classList.toggle("on", k === i); im.classList.toggle("chg", k === i); }); dots.forEach((d, k) => d.setAttribute("aria-selected", String(k === i))); cnt.textContent = `${i + 1} / ${imgs.length}`; };
-  const auto = () => { clearTimeout(timer); if (RM || held || !visible || document.hidden) return; timer = setTimeout(() => { show(i + 1); auto(); }, 4200); };
+  const imgs = $$(".gal__img", g), dots = $$(".gal__dots button", g), stage = $(".gal__stage", g);
+  let i = imgs.findIndex(im => im.classList.contains("on")); if (i < 0) i = 0;
+  let timer = 0, held = false, visible = false, seen = false, pt = 0;
+  imgs.forEach((im, k) => { im.classList.toggle("on", k === i); im.classList.remove("chg", "prev"); });
+  const show = n => {
+    const to = (n + imgs.length) % imgs.length; if (to === i) return;
+    const old = imgs[i], nw = imgs[to]; i = to;
+    clearTimeout(pt); imgs.forEach(im => { if (im !== old) im.classList.remove("prev"); });
+    old.classList.remove("on"); old.classList.add("prev");
+    nw.style.transition = "none"; nw.style.opacity = "0"; nw.classList.add("on");
+    void nw.offsetWidth; nw.style.transition = ""; nw.style.opacity = "";
+    pt = setTimeout(() => old.classList.remove("prev"), 1000);
+    dots.forEach((d, k) => d.setAttribute("aria-selected", String(k === i)));
+  };
+  const auto = () => { clearTimeout(timer); if (RM || held || !visible || !seen || document.hidden) return; timer = setTimeout(() => { show(i + 1); auto(); }, 4500); };
   $(".gal__prev", g).addEventListener("click", e => { e.stopPropagation(); show(i - 1); auto(); });
   $(".gal__next", g).addEventListener("click", e => { e.stopPropagation(); show(i + 1); auto(); });
   dots.forEach((d, k) => d.addEventListener("click", () => { show(k); auto(); }));
@@ -2966,12 +2999,29 @@ $$(".vbox iframe[data-src]").forEach(f => {
   stage.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; swiped = false; });
   stage.addEventListener("pointerup", e => { const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; show(i + (dx < 0 ? 1 : -1)); auto(); } });
   stage.addEventListener("click", e => { if (swiped || e.target.closest(".gal__nav")) return; if (window.__openLightbox) window.__openLightbox(imgs, i); });
-  g.addEventListener("mouseenter", () => { held = true; clearTimeout(timer); }); g.addEventListener("mouseleave", () => { held = false; auto(); });
+  if (matchMedia("(hover:hover)").matches) { g.addEventListener("mouseenter", () => { held = true; clearTimeout(timer); }); g.addEventListener("mouseleave", () => { held = false; auto(); }); }
   g.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { show(i - 1); auto(); } if (e.key === "ArrowRight") { show(i + 1); auto(); } });
-  if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { const was = visible; visible = en.isIntersecting; const r = stage.getBoundingClientRect(), vh = innerHeight; if (en.isIntersecting && ((r.top >= -2 && r.bottom <= vh + 2) || r.height > vh * .95)) g.classList.add("seen"); if (visible !== was) auto(); }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, .95, 1] }).observe(stage);
+  const check = () => {
+    const r = stage.getBoundingClientRect(), vh = innerHeight, tp = document.querySelector(".top"), hb = tp ? Math.max(0, tp.getBoundingClientRect().bottom) : 0;
+    visible = r.bottom > 0 && r.top < vh;
+    const vis = Math.min(r.bottom, vh) - Math.max(r.top, hb);
+    if (!seen && vis >= Math.min(r.height, vh - hb) * .9) { seen = true; g.classList.add("seen"); }
+    auto();
+  };
+  if ("IntersectionObserver" in window) new IntersectionObserver(check, { threshold: Array.from({ length: 21 }, (_, k) => k / 20) }).observe(stage);
+  else { seen = visible = true; g.classList.add("seen"); }
   document.addEventListener("visibilitychange", auto);
-  auto();
 })();
+
+/* ---------- Ogni visita parte dall'inizio ---------- */
+try { history.scrollRestoration = "manual"; } catch (_) {}
+if (!location.hash || location.hash === "#") window.scrollTo(0, 0);
+
+/* ---------- Animazioni ferme fuori dallo schermo ---------- */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-off", !e.isIntersecting)), { rootMargin: "150px 0px" });
+  $$("main > section, main > .ribbons, .hero, footer, .steps, .artists, .hero__in, .playlist, .ticker, .team, .vrow, .visuals, .shots, .gear-card, .packs").forEach(el => io.observe(el));
+}
 
 /* ---------- Avvio ---------- */
 let saved = null;

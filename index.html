@@ -3051,11 +3051,14 @@ $$(".vbox iframe[data-src]").forEach(f => {
     const r = stage.getBoundingClientRect(), vh = innerHeight, tp = document.querySelector(".top"), hb = tp ? Math.max(0, tp.getBoundingClientRect().bottom) : 0;
     visible = r.bottom > 0 && r.top < vh;
     const vis = Math.min(r.bottom, vh) - Math.max(r.top, hb);
-    if (!seen && vis >= Math.min(r.height, vh - hb) * .9) { seen = true; g.classList.add("seen"); }
+    if (!seen && vis >= Math.min(r.height, vh - hb) * .98) { seen = true; g.classList.add("seen"); }
     auto();
   };
   if ("IntersectionObserver" in window) new IntersectionObserver(check, { threshold: Array.from({ length: 21 }, (_, k) => k / 20) }).observe(stage);
   else { seen = visible = true; g.classList.add("seen"); }
+  let sr = 0;
+  const onScroll = () => { if (seen) { removeEventListener("scroll", onScroll); return; } if (!sr) sr = requestAnimationFrame(() => { sr = 0; check(); }); };
+  addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", auto);
 })();
 

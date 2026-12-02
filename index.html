@@ -5,8 +5,7 @@
 <script>try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var v=(location.search.match(/[?&]barre=(\d)/)||[])[1];if(!v)return;var d=document.documentElement;d.setAttribute("data-barre",v);if(v==="4"){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute("content","width=device-width, initial-scale=1")}}catch(e){}})();</script>
-<link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://i.vimeocdn.com"><link rel="preconnect" href="https://f.vimeocdn.com"><link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com">
+<link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://i.vimeocdn.com"><link rel="preconnect" href="https://f.vimeocdn.com"><link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com">
 <title>Holymount Studio | Studio di registrazione a Roma e online: mix, master e produzione</title>
 <meta name="description" content="Studio di registrazione a Roma (Conca d'Oro, MB1) e online: registrazione, mix e master a distanza, produzione musicale, affitto sala, videoclip e grafiche per artisti e produttori.">
 <meta property="og:type" content="website">
@@ -1136,22 +1135,27 @@ body{padding-top:calc(10px + var(--sat))!important}
    Menu chiuso = rimosso del tutto; una striscia trasparente in basso lascia vedere il sito sotto la barra. */
 .menu:not(.shown){display:none!important}
 .edge-b{position:fixed;left:0;right:0;bottom:0;height:12px;background-color:transparent;pointer-events:none;z-index:1}
-html.intro-on .edge-b,html.menu-on .edge-b{display:none}
+html.intro-on .edge-b{display:none}
 .intro{top:0;bottom:0;left:0;right:0}
 .gal__stage .gal__img.rs{animation:none!important}
 
-/* prova barre */
-.tint-t,.tint-b,.barre-tag{display:none}
-html[data-barre] .barre-tag{display:block;position:fixed;left:8px;top:45%;z-index:500;padding:4px 10px;border:3px solid #000;border-radius:999px;background:#fff;color:#000;font:700 13px/1.2 sans-serif;pointer-events:none}
-html[data-barre]:not([data-barre="1"]):not([data-barre="5"]) .edge-b{display:none!important}
+/* barre Safari */
+.tint-t,.tint-b{display:none}
 .tint-t{position:fixed;left:0;right:0;top:0;height:12px;z-index:450;pointer-events:none}
 .tint-b{position:fixed;left:0;right:0;bottom:0;height:12px;z-index:450;pointer-events:none}
+
+/* due video orizzontali */
+.vland{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(18px,2.4vw,30px)}
+.vland>.vbox--land{max-width:none;margin:0}
+.vland>.vbox:nth-child(1){transform:rotate(-.6deg)}.vland>.vbox:nth-child(2){transform:rotate(.6deg)}
+
+@media(max-width:700px){.vland{grid-template-columns:1fr;gap:16px}.vland>.vbox{transform:none!important}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
 <body>
 <div class="edge-b" aria-hidden="true"></div>
-<div class="tint-t" aria-hidden="true"></div><div class="tint-b" aria-hidden="true"></div><div class="barre-tag" aria-hidden="true"></div>
+<div class="tint-t" aria-hidden="true"></div><div class="tint-b" aria-hidden="true"></div>
 <div class="intro" aria-hidden="true"><div class="intro__stars"></div><div class="intro__sky"></div><div class="intro__rings"><i></i><i></i></div><div class="intro__logo"><svg class="intro__art" viewBox="180 180 1640 1640"><g data-logo-clone></g></svg></div><div class="intro__zzz"><b>Z</b><b>z</b><b>z</b></div></div>
 <a class="skip" href="#mix-master" data-i18n="skip">Salta al contenuto</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1841,7 +1845,10 @@ html[data-barre]:not([data-barre="1"]):not([data-barre="5"]) .edge-b{display:non
           <div class="vbox vbox--port" style="--c:#9BE7C0"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082130305?h=690f15a318&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="CoStaluna – Creo e distruggo" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
           <div class="vbox vbox--port" style="--c:#FFA24C"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082130622?h=a142cdfc09&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Giadae – Vasca di ghiaccio" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
         </div>
+        <div class="vland">
         <div class="vbox vbox--land" style="--c:var(--iris)"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082128616?h=265e4903a4&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Commi – Ancora (video ufficiale)" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+        <div class="vbox vbox--land" style="--c:var(--sun)"><div class="vbox__in" style="background-image:url('https://i.ytimg.com/vi/SHiPGK3_9hI/hqdefault.jpg')"><iframe data-src="https://www.youtube-nocookie.com/embed/SHiPGK3_9hI?autoplay=1&mute=1&loop=1&playlist=SHiPGK3_9hI&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" title="Video su YouTube" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+        </div>
       </div>
     </div>
     <div class="shots">
@@ -3015,10 +3022,10 @@ document.addEventListener("click", e => { const a = e.target.closest && e.target
 
 /* ---------- Video: click per aprirli su Vimeo ---------- */
 $$(".vbox iframe[data-src]").forEach(f => {
-  const m = f.dataset.src.match(/video\/(\d+)\?h=([0-9a-f]+)/); if (!m) return;
+  const m = f.dataset.src.match(/video\/(\d+)\?h=([0-9a-f]+)/), y = f.dataset.src.match(/embed\/([\w-]{11})/); if (!m && !y) return;
   const a = document.createElement("a");
-  a.className = "vbox__link"; a.href = `https://vimeo.com/${m[1]}/${m[2]}`; a.target = "_blank"; a.rel = "noopener";
-  a.setAttribute("aria-label", (document.documentElement.lang === "en" ? "Watch on Vimeo: " : "Guarda su Vimeo: ") + (f.title || ""));
+  a.className = "vbox__link"; a.href = m ? `https://vimeo.com/${m[1]}/${m[2]}` : `https://www.youtube.com/watch?v=${y[1]}`; a.target = "_blank"; a.rel = "noopener";
+  a.setAttribute("aria-label", (document.documentElement.lang === "en" ? "Watch on " : "Guarda su ") + (m ? "Vimeo: " : "YouTube: ") + (f.title || ""));
   
   f.parentElement.append(a);
 });
@@ -3037,7 +3044,7 @@ $$(".vbox iframe[data-src]").forEach(f => {
   if (!("IntersectionObserver" in window)) { fr.forEach(load); return; }
   const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }), { rootMargin: "1600px 0px" });
   fr.forEach(f => near.observe(f));
-  const cmd = (f, m) => { try { f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ method: m }), "https://player.vimeo.com"); } catch (_) {} };
+  const cmd = (f, m) => { try { if (!f.contentWindow) return; if (/youtube/.test(f.src)) f.contentWindow.postMessage(JSON.stringify({ event: "command", func: m === "play" ? "playVideo" : "pauseVideo", args: [] }), "*"); else f.contentWindow.postMessage(JSON.stringify({ method: m }), "https://player.vimeo.com"); } catch (_) {} };
   const vis = new IntersectionObserver(es => es.forEach(e => { if (e.target.getAttribute("src")) cmd(e.target, e.isIntersecting ? "play" : "pause"); }), { rootMargin: "120px 0px" });
   fr.forEach(f => { vis.observe(f); f.addEventListener("load", () => { const r = f.getBoundingClientRect(); if (r.bottom < -120 || r.top > innerHeight + 120) setTimeout(() => cmd(f, "pause"), 1200); }); });
 })();
@@ -3109,37 +3116,24 @@ if ("IntersectionObserver" in window) {
 }
 
 
-/* ---------- Prova barre di Safari (?barre=N) ---------- */
+/* ---------- Barre di Safari: colore pieno solo durante l'animazione iniziale ---------- */
 (() => {
-  const root = document.documentElement, v = root.getAttribute("data-barre"); if (!v) return;
-  const tag = document.querySelector(".barre-tag"); if (tag) tag.textContent = "Variante " + v;
-  if (v === "1") return;
+  const root = document.documentElement, intro = document.querySelector(".intro");
   const tt = document.querySelector(".tint-t"), tb = document.querySelector(".tint-b");
-  const solid = v === "2" || v === "4";
-  const bgAt = y => {
-    let el = document.elementFromPoint(innerWidth / 2, y);
-    el = el && el.closest("main > section, main > .ribbons, .hero, footer");
-    const c = el && getComputedStyle(el).backgroundColor;
-    if (el && el.matches(".hero, .ribbons")) return "#29AAE1";
-    if (c && c !== "rgba(0, 0, 0, 0)" && c !== "transparent") return c;
-    return getComputedStyle(root).backgroundColor;
-  };
-  let raf = 0;
+  if (!intro || !tt || !tb) return;
+  let raf = 0, iv = 0;
   const upd = () => {
     raf = 0;
-    const intro = document.querySelector(".intro"), menuOn = root.classList.contains("menu-on");
-    let t, b, show;
-    if (intro && root.classList.contains("intro-on")) { t = b = getComputedStyle(intro).backgroundColor; show = true; }
-    else if (menuOn) { t = b = "#FCE614"; show = true; }
-    else { t = bgAt(2); b = bgAt(innerHeight - 2); show = solid; }
-    tt.style.display = tb.style.display = show ? "block" : "none";
-    tt.style.backgroundColor = t; tb.style.backgroundColor = b;
+    const on = root.classList.contains("intro-on") && document.body.contains(intro);
+    tt.style.display = tb.style.display = on ? "block" : "none";
+    if (on) tt.style.backgroundColor = tb.style.backgroundColor = getComputedStyle(intro).backgroundColor;
+    else { clearInterval(iv); mo1.disconnect(); mo2.disconnect(); }
   };
   const q = () => { if (!raf) raf = requestAnimationFrame(upd); };
-  addEventListener("scroll", q, { passive: true }); addEventListener("resize", q);
-  new MutationObserver(q).observe(root, { attributes: true, attributeFilter: ["class"] });
-  const io = document.querySelector(".intro"); if (io) new MutationObserver(q).observe(io, { attributes: true, attributeFilter: ["style", "class"] });
-  setInterval(q, 250); q();
+  const mo1 = new MutationObserver(q), mo2 = new MutationObserver(q);
+  mo1.observe(root, { attributes: true, attributeFilter: ["class"] });
+  mo2.observe(intro, { attributes: true, attributeFilter: ["style", "class"] });
+  iv = setInterval(q, 200); upd();
 })();
 
 /* ---------- Avvio ---------- */

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://i.vimeocdn.com"><link rel="preconnect" href="https://f.vimeocdn.com"><link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com">
 <title>Holymount Studio | Studio di registrazione a Roma e online: mix, master e produzione</title>
 <meta name="description" content="Studio di registrazione a Roma (Conca d'Oro, MB1) e online: registrazione, mix e master a distanza, produzione musicale, affitto sala, videoclip e grafiche per artisti e produttori.">
@@ -1112,6 +1112,23 @@ html.intro-on{background:#0a0a0a!important}
   .peak svg path{transition:none!important}
   .peak,.peak:hover,.peak.hov,.peak:active,.peak[aria-expanded="true"],.soc,.soc:hover,.soc.hov,.soc:active{box-shadow:3px 3px 0 var(--ink)!important;outline:none!important}
 }
+
+/* tutto schermo su iPhone: il sito disegna anche sotto le barre di Safari */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+body{padding-top:calc(10px + var(--sat))!important}
+.top{top:calc(10px + var(--sat))!important}
+.menu{padding-top:calc(clamp(110px,16vh,160px) + var(--sat))!important;padding-bottom:calc(40px + var(--sab))!important}
+.menu:not(.opening){}
+.foot{padding-bottom:calc(1px + var(--sab))!important}
+.intro{inset:0;min-height:100vh;min-height:100lvh}
+/* foto dello studio: cambi più rapidi */
+.gal__stage .gal__img{transition:opacity .7s ease}
+.gal__stage .gal__img.on,.gal__stage .gal__img.prev{animation-duration:4.5s!important}
+/* scritta del footer su telefono: colori che scorrono, senza WebGL */
+.foot__flow{position:absolute;inset:2px 0 3px;overflow:hidden;background:#29AAE1}
+.foot__flow::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-240px;width:calc(100% + 480px);background:repeating-linear-gradient(90deg,#29AAE1 0 34px,#000 34px 36px,#FCE614 36px 70px,#000 70px 72px,#B508A2 72px 106px,#000 106px 108px,#D5FEFF 108px 142px,#000 142px 144px,#FCE614 144px 178px,#000 178px 180px);animation:flowx 6s linear infinite;will-change:transform}
+@keyframes flowx{from{transform:translateX(0) skewX(-16deg)}to{transform:translateX(180px) skewX(-16deg)}}
+@media(prefers-reduced-motion:reduce){.foot__flow::before{animation:none}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
@@ -2459,6 +2476,7 @@ function Liquid(canvas, seed) {
   };
 }
 const liquids = [];
+if (matchMedia("(hover: none)").matches) $$("[data-liquid]").forEach(cv => { const d = document.createElement("div"); d.className = "foot__flow"; cv.replaceWith(d); });
 $$("[data-liquid]").forEach((cv, i) => {
   const L = Liquid(cv, i ? 7.3 : 0.0);
   if (!L) return;
@@ -3019,7 +3037,7 @@ $$(".vbox iframe[data-src]").forEach(f => {
     pt = setTimeout(() => old.classList.remove("prev"), 1000);
     dots.forEach((d, k) => d.setAttribute("aria-selected", String(k === i)));
   };
-  const auto = () => { clearTimeout(timer); if (RM || held || !visible || !seen || document.hidden) return; timer = setTimeout(() => { show(i + 1); auto(); }, 4500); };
+  const auto = () => { clearTimeout(timer); if (RM || held || !visible || !seen || document.hidden) return; timer = setTimeout(() => { show(i + 1); auto(); }, 3000); };
   $(".gal__prev", g).addEventListener("click", e => { e.stopPropagation(); show(i - 1); auto(); });
   $(".gal__next", g).addEventListener("click", e => { e.stopPropagation(); show(i + 1); auto(); });
   dots.forEach((d, k) => d.addEventListener("click", () => { show(k); auto(); }));

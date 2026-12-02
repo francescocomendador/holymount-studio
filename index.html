@@ -2,7 +2,7 @@
 <html lang="it" class="intro-on">
 <head>
 <meta charset="utf-8">
-<script>try{history.scrollRestoration="manual"}catch(e){}</script>
+<script>try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://i.vimeocdn.com"><link rel="preconnect" href="https://f.vimeocdn.com"><link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com">
 <title>Holymount Studio | Studio di registrazione a Roma e online: mix, master e produzione</title>
@@ -1085,6 +1085,16 @@ body{background:transparent!important}
 .progress span::before{content:"";position:absolute;top:0;bottom:0;left:-34px;right:0;background:repeating-linear-gradient(-45deg,var(--sun) 0 8px,var(--sky) 8px 16px,var(--iris) 16px 24px);background-size:33.94px 100%;animation:barb 1.2s linear infinite}
 @keyframes barb{to{transform:translateX(33.94px)}}
 @media(prefers-reduced-motion:reduce){.progress span::before{animation:none}}
+
+/* sfondo dietro le barre di Safari */
+html{background:#29AAE1!important}
+html.bg-low{background:#0a0a0a!important}
+/* menu su mobile: si apre col cerchio, si chiude con una dissolvenza veloce */
+@media (hover:none),(max-width:900px){
+  .menu:not(.open){clip-path:circle(150% at calc(100% - 70px) 50px)!important;opacity:0;transition:opacity .28s ease,visibility 0s linear .28s!important}
+  .menu.open{opacity:1;transition:clip-path .65s cubic-bezier(.7,0,.2,1),opacity 0s,visibility 0s!important}
+  .menu.opening{clip-path:circle(0 at calc(100% - 70px) 50px)!important}
+}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
@@ -2006,7 +2016,7 @@ body{background:transparent!important}
 <h3>Cookie e strumenti esterni</h3><p>Il sito non usa cookie di profilazione né strumenti di analisi e salva nel tuo browser, solo sul tuo dispositivo, la lingua scelta. I video di Vimeo partono da soli, senza audio, quando la sezione compare sullo schermo, con la modalità “do not track” attiva: Vimeo può comunque raccogliere alcuni dati tecnici secondo la sua informativa. I link verso Spotify, Instagram e Commando Creativo portano su siti di terzi, con le loro informative.</p>
 <h3>I tuoi diritti</h3><p>Puoi chiederci accesso, rettifica, cancellazione, limitazione, opposizione e portabilità dei dati (artt. 15–22 GDPR) e revocare il consenso in ogni momento, scrivendo all’indirizzo email qui sopra. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p></div></div></dialog>
 
-<script>setTimeout(function(){var d=document.documentElement;d.classList.remove("intro-on");var i=document.querySelector(".intro");if(i)i.remove();var m=document.querySelector('meta[name=theme-color]');if(m)m.content="#29AAE1";d.style.background=""},11000)</script>
+<script>setTimeout(function(){var d=document.documentElement;if(d.classList.contains("intro-on"))window.scrollTo(0,0);d.classList.remove("intro-on");var i=document.querySelector(".intro");if(i)i.remove();var m=document.querySelector('meta[name=theme-color]');if(m)m.content="#29AAE1";d.style.background=""},11000)</script>
 <script>
 (() => {
 "use strict";
@@ -2740,7 +2750,9 @@ const spy = (() => {
   window.__menuOpen = false;
   function setOpen(o) {
     window.__menuOpen = o;
+    if (o && !menu.classList.contains("open")) { menu.classList.add("opening"); void menu.offsetWidth; }
     menu.classList.toggle("open", o);
+    if (o) { void menu.offsetWidth; menu.classList.remove("opening"); }
     btn.setAttribute("aria-expanded", String(o));
     if (o) menu.removeAttribute("inert"); else menu.setAttribute("inert", "");
     document.documentElement.style.overflow = o ? "hidden" : "";
@@ -2755,7 +2767,6 @@ const spy = (() => {
     const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
     const y = Math.round(t.getBoundingClientRect().top + scrollY - mt);
     window.scrollTo({ top: y, behavior: "instant" });
-    try { history.replaceState(null, "", id); } catch (_) {}
   }));
   addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setOpen(false); btn.focus(); } });
   function place(idx) {
@@ -2806,7 +2817,7 @@ $$("[data-logo-clone]").forEach(g => { g.innerHTML = $("#hm-art").innerHTML; });
   let over = false;
   const meta = $('meta[name="theme-color"]');
   const tint = c => { root.style.background = c; if (meta) meta.setAttribute("content", c); };
-  const finish = () => { if (over) return; over = true; tint("#29AAE1"); root.style.background = ""; root.classList.remove("intro-on"); root.classList.add("intro-done"); intro.remove(); setTimeout(() => root.classList.remove("intro-done"), 2800);
+  const finish = () => { if (over) return; over = true; window.scrollTo({ top: 0, behavior: "instant" }); tint("#29AAE1"); root.style.background = ""; root.classList.remove("intro-on"); root.classList.add("intro-done"); intro.remove(); setTimeout(() => root.classList.remove("intro-done"), 2800);
     $$(".ribbon__track").forEach(t => { t.style.animation = "none"; void t.offsetWidth; t.style.animation = ""; }); };
   const art = $(".hero .badge__art"), src = $(".badge__eye");
   if (RM || !intro.animate || !art || !src) { finish(); return; }
@@ -3015,7 +3026,16 @@ $$(".vbox iframe[data-src]").forEach(f => {
 
 /* ---------- Ogni visita parte dall'inizio ---------- */
 try { history.scrollRestoration = "manual"; } catch (_) {}
-if (!location.hash || location.hash === "#") window.scrollTo(0, 0);
+window.scrollTo(0, 0);
+addEventListener("load", () => { if (document.documentElement.classList.contains("intro-on") || scrollY < 2) window.scrollTo({ top: 0, behavior: "instant" }); });
+addEventListener("pageshow", e => { if (e.persisted) return; if (document.documentElement.classList.contains("intro-on")) window.scrollTo({ top: 0, behavior: "instant" }); });
+
+/* ---------- Sfondo dietro le barre del browser: azzurro in cima, nero in fondo ---------- */
+(() => {
+  const root = document.documentElement; let raf = 0, low = null;
+  const upd = () => { raf = 0; const l = scrollY > (root.scrollHeight - innerHeight) / 2; if (l !== low) { low = l; root.classList.toggle("bg-low", l); } };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+})();
 
 /* ---------- Animazioni ferme fuori dallo schermo ---------- */
 if ("IntersectionObserver" in window) {

@@ -1182,6 +1182,14 @@ body{padding-top:calc(10px + var(--sat) + var(--toph,67px))!important}
 }
 /* YouTube: il riquadro resta nero finché il video non sta già andando */
 .vbox__in--yt iframe.vwait{opacity:0!important}
+
+/* menu su telefono: il giallo compare e sparisce con la stessa breve dissolvenza che Safari usa per le sue barre */
+@media (hover:none){
+  html .menu.shown,html .menu.shown.mid-start,html .menu.shown.open,html .menu.shown:not(.open){clip-path:none!important;background-color:#FCE614!important;background-image:none!important;opacity:0!important;transition:opacity .22s ease!important;visibility:visible!important}
+  html .menu.shown.open{opacity:1!important}
+  html .menu.shown.closing{background-color:transparent!important;background-image:linear-gradient(#FCE614,#FCE614)!important;pointer-events:none}
+}
+.tint-t,.tint-b{z-index:58!important}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
@@ -2852,10 +2860,13 @@ const spy = (() => {
     if (touch) {
       // telefono: il giallo parte dal centro e si allarga fino ai bordi; quando li tocca diventano gialle anche le barre
       if (o) {
-        strips(true); menu.classList.add("shown", "open", "solid"); root.classList.add("menu-on");
+        clearTimeout(menu._ct);
+        strips(true); menu.classList.remove("closing"); menu.classList.add("shown", "solid"); root.classList.add("menu-on");
+        void menu.offsetWidth; menu.classList.add("open");
       } else {
         // chiusura: tutto sparisce nello stesso istante, barre comprese
-        menu.classList.remove("open", "solid", "shown"); strips(false); root.classList.remove("menu-on");
+        strips(false); menu.classList.add("closing"); menu.classList.remove("open"); root.classList.remove("menu-on");
+        clearTimeout(menu._ct); menu._ct = setTimeout(() => { if (!menu.classList.contains("open")) menu.classList.remove("shown", "solid", "closing"); }, 240);
       }
       return;
     }

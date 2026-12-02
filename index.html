@@ -5,7 +5,6 @@
 <script>try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var v=(location.search.match(/[?&]menu=(\d)/)||[])[1];if(v)document.documentElement.setAttribute("data-menu",v)}catch(e){}})();</script>
 <link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://i.vimeocdn.com"><link rel="preconnect" href="https://f.vimeocdn.com"><link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com">
 <title>Holymount Studio | Studio di registrazione a Roma e online: mix, master e produzione</title>
 <meta name="description" content="Studio di registrazione a Roma (Conca d'Oro, MB1) e online: registrazione, mix e master a distanza, produzione musicale, affitto sala, videoclip e grafiche per artisti e produttori.">
@@ -1159,22 +1158,26 @@ html.intro-on .edge-b{display:none}
 /* intro: le strisce nere ci sono dal primo istante */
 html.intro-on .tint-t,html.intro-on .tint-b{display:block;background-color:#0a0a0a}
 
-/* prova menu (?menu=N) */
-html[data-menu]:not([data-menu="1"]) .menu-on .edge-b,html[data-menu]:not([data-menu="1"]).menu-on .edge-b{display:none!important}
+
+
+/* menu su telefono: dal centro verso i bordi */
 @media (hover:none){
-  html[data-menu="3"] .menu,html[data-menu="4"] .menu,html[data-menu="5"] .menu{background-color:#FCE614!important}
-  html[data-menu="3"] .menu.opening,html[data-menu="5"] .menu.opening{clip-path:none!important;opacity:0!important}
-  html[data-menu="3"] .menu.open,html[data-menu="5"] .menu.open{clip-path:none!important;opacity:1;transition:opacity .3s ease,visibility 0s!important}
-  html[data-menu="5"] .menu:not(.open){transition:none!important}
+  .menu,.menu.open,.menu:not(.open),.menu.opening{transition:none!important;opacity:1!important}
+  .menu.shown{clip-path:inset(0 0 0 0)!important;transition:clip-path .24s cubic-bezier(.3,.6,.3,1)!important}
+  .menu.shown.mid-start{clip-path:inset(50% 0 50% 0)!important;transition:none!important}
+  .menu.solid{background-color:#FCE614!important}
+  html.menu-on .edge-b{display:none!important}
 }
-.menu-tag{display:none}
-html[data-menu] .menu-tag{display:block;position:fixed;left:8px;top:45%;z-index:500;padding:4px 10px;border:3px solid #000;border-radius:999px;background:#fff;color:#000;font:700 13px/1.2 sans-serif;pointer-events:none}
+
+/* video YouTube senza titolo, logo e comandi: l'iframe è più alto del riquadro e le barre restano fuori */
+.vbox__in--yt{background:#000}
+.vbox__in--yt iframe{top:-70px!important;height:calc(100% + 140px)!important}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
 <body>
 <div class="edge-b" aria-hidden="true"></div>
-<div class="tint-t" aria-hidden="true"></div><div class="tint-b" aria-hidden="true"></div><div class="menu-tag" aria-hidden="true"></div>
+<div class="tint-t" aria-hidden="true"></div><div class="tint-b" aria-hidden="true"></div>
 <div class="intro" aria-hidden="true"><div class="intro__stars"></div><div class="intro__sky"></div><div class="intro__rings"><i></i><i></i></div><div class="intro__logo"><svg class="intro__art" viewBox="180 180 1640 1640"><g data-logo-clone></g></svg></div><div class="intro__zzz"><b>Z</b><b>z</b><b>z</b></div></div>
 <a class="skip" href="#mix-master" data-i18n="skip">Salta al contenuto</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1866,7 +1869,7 @@ html[data-menu] .menu-tag{display:block;position:fixed;left:8px;top:45%;z-index:
         </div>
         <div class="vland">
         <div class="vbox vbox--land" style="--c:var(--iris)"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082128616?h=265e4903a4&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Commi – Ancora (video ufficiale)" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
-        <div class="vbox vbox--land" style="--c:var(--sun)"><div class="vbox__in" style="background-image:url('https://i.ytimg.com/vi/SHiPGK3_9hI/hqdefault.jpg')"><iframe data-src="https://www.youtube-nocookie.com/embed/SHiPGK3_9hI?autoplay=1&mute=1&loop=1&playlist=SHiPGK3_9hI&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" title="Video su YouTube" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+        <div class="vbox vbox--land" style="--c:var(--sun)"><div class="vbox__in vbox__in--yt"><iframe data-src="https://www.youtube-nocookie.com/embed/SHiPGK3_9hI?autoplay=1&mute=1&loop=1&playlist=SHiPGK3_9hI&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" title="Video su YouTube" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
         </div>
       </div>
     </div>
@@ -2830,32 +2833,29 @@ const spy = (() => {
   window.__menuOpen = false;
   function setOpen(o) {
     window.__menuOpen = o;
-    clearTimeout(menu._ht);
-    const touch = matchMedia("(hover: none)").matches;
-    const mv = touch && /^[2-5]$/.test(document.documentElement.dataset.menu || "") ? document.documentElement.dataset.menu : null;
+    clearTimeout(menu._ht); clearTimeout(menu._st);
+    const root = document.documentElement, touch = matchMedia("(hover: none)").matches;
     const tt = document.querySelector(".tint-t"), tb = document.querySelector(".tint-b");
-    const strip = (el, on) => { if (!el) return; el.style.display = on ? "block" : "none"; el.style.backgroundColor = "#FCE614"; };
-    clearTimeout(menu._st1); clearTimeout(menu._st2);
-    if (mv) {
-      if (o) { strip(tt, true); if (mv === "2") menu._st1 = setTimeout(() => strip(tb, true), 300); else strip(tb, true); }
-      else if (mv === "5") { strip(tt, false); strip(tb, false); }
-      else menu._st2 = setTimeout(() => { strip(tt, false); strip(tb, false); }, 290);
-    }
-    if (o) {
-      if (touch && !mv) {
-        if (scrollY < 1) window.scrollTo({ top: 1, behavior: "instant" });
-        menu.classList.add("abs"); menu.style.setProperty("--mt", scrollY + "px");
-        menu.style.setProperty("--mh", (Math.max(innerHeight, document.documentElement.clientHeight, screen.height || 0) + 160) + "px");
-      }
-      menu.classList.add("shown"); document.documentElement.classList.add("menu-on");
-    }
-    else menu._ht = setTimeout(() => { if (!menu.classList.contains("open")) { menu.classList.remove("shown", "abs"); menu.style.removeProperty("--mt"); menu.style.removeProperty("--mh"); document.documentElement.classList.remove("menu-on"); } }, 700);
-    if (o && !menu.classList.contains("open")) { menu.classList.add("opening"); void menu.offsetWidth; }
-    menu.classList.toggle("open", o);
-    if (o) { void menu.offsetWidth; menu.classList.remove("opening"); }
+    const strips = on => [tt, tb].forEach(el => { if (!el) return; el.style.display = on ? "block" : "none"; el.style.backgroundColor = "#FCE614"; });
     btn.setAttribute("aria-expanded", String(o));
     if (o) menu.removeAttribute("inert"); else menu.setAttribute("inert", "");
-    if (!touch) document.documentElement.style.overflow = o ? "hidden" : "";
+    if (touch) {
+      // telefono: il giallo parte dal centro e si allarga fino ai bordi; quando li tocca diventano gialle anche le barre
+      if (o) {
+        menu.classList.remove("solid"); menu.classList.add("shown", "mid-start"); root.classList.add("menu-on");
+        void menu.offsetWidth; menu.classList.add("open"); void menu.offsetWidth; menu.classList.remove("mid-start");
+        menu._st = setTimeout(() => { if (menu.classList.contains("open")) { menu.classList.add("solid"); strips(true); } }, 240);
+      } else {
+        // chiusura: tutto sparisce nello stesso istante, barre comprese
+        menu.classList.remove("open", "solid", "shown"); strips(false); root.classList.remove("menu-on");
+      }
+      return;
+    }
+    if (o) { menu.classList.add("shown"); root.classList.add("menu-on"); }
+    else menu._ht = setTimeout(() => { if (!menu.classList.contains("open")) { menu.classList.remove("shown"); root.classList.remove("menu-on"); } }, 700);
+    if (o && !menu.classList.contains("open")) { void menu.offsetWidth; }
+    menu.classList.toggle("open", o);
+    root.style.overflow = o ? "hidden" : "";
   }
   btn.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
   addEventListener("scroll", () => { if (menu.classList.contains("abs") && menu.classList.contains("open")) menu.style.setProperty("--mt", scrollY + "px"); }, { passive: true });
@@ -2868,8 +2868,7 @@ const spy = (() => {
     const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
     const y = Math.round(t.getBoundingClientRect().top + scrollY - mt);
     window.scrollTo({ top: y, behavior: "instant" });
-    if (menu.classList.contains("abs")) menu.style.setProperty("--mt", scrollY + "px");
-    requestAnimationFrame(() => requestAnimationFrame(() => setOpen(false)));
+    requestAnimationFrame(() => setOpen(false));
   }));
   addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setOpen(false); btn.focus(); } });
   function place(idx) {
@@ -2943,7 +2942,7 @@ $$("[data-logo-clone]").forEach(g => { g.innerHTML = $("#hm-art").innerHTML; });
       A(p, [{ transform: "translate(-50%,-50%) scale(.3)", opacity: 1 },
         { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 110}px) rotate(${Math.random() * 540}deg) scale(1)`, opacity: 1, offset: .55 },
         { transform: `translate(${Math.cos(a) * d * 1.1}px,${Math.sin(a) * d + 170}px) rotate(${Math.random() * 900}deg)`, opacity: 0 }],
-        { duration: 1100 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.4,1)" });
+        { duration: 800 + Math.random() * 350, easing: "cubic-bezier(.2,.7,.4,1)" });
     }
   };
   (async () => {
@@ -2959,26 +2958,26 @@ $$("[data-logo-clone]").forEach(g => { g.innerHTML = $("#hm-art").innerHTML; });
       A(logo, [{ scale: "1" }, { scale: "1.06" }, { scale: "1" }, { scale: "1.09" }, { scale: "1" }], { duration: 520, easing: "ease-out" });
       await wait(540); if (over) return;
       // 3. si sveglia: sorge il cielo, l'occhio si apre e si guarda intorno
-      intro.classList.add("awake"); setTimeout(() => { if (!over) tint("#29AAE1"); }, 240);
+      intro.classList.add("awake"); setTimeout(() => { if (!over) tint("#29AAE1"); }, 150);
       zzz.forEach(z => { z.getAnimations().forEach(a => a.cancel()); z.style.opacity = 0; });
-      A(sky, [{ transform: "scale(0)" }, { transform: "scale(7)" }], { duration: 620, easing: "cubic-bezier(.6,0,.2,1)" });
-      A($(".intro__stars", intro), [{ opacity: 1 }, { opacity: 0 }], { duration: 600 });
-      await A(lid, [{ transform: "translateY(98px)" }, { transform: "translateY(-7px)", offset: .7 }, { transform: "translateY(0px)" }], { duration: 360, easing: "ease-out" }).finished; if (over) return;
-      A(iris, [{ transform: "translate(0px,0px)" }, { transform: "translate(-30px,3px)", offset: .22 }, { transform: "translate(-30px,3px)", offset: .4 }, { transform: "translate(30px,-3px)", offset: .62 }, { transform: "translate(30px,-3px)", offset: .78 }, { transform: "translate(0px,0px)" }], { duration: 720 });
-      await wait(560); if (over) return;
+      A(sky, [{ transform: "scale(0)" }, { transform: "scale(7)" }], { duration: 372, easing: "cubic-bezier(.6,0,.2,1)" });
+      A($(".intro__stars", intro), [{ opacity: 1 }, { opacity: 0 }], { duration: 360 });
+      await A(lid, [{ transform: "translateY(98px)" }, { transform: "translateY(-7px)", offset: .7 }, { transform: "translateY(0px)" }], { duration: 216, easing: "ease-out" }).finished; if (over) return;
+      A(iris, [{ transform: "translate(0px,0px)" }, { transform: "translate(-30px,3px)", offset: .22 }, { transform: "translate(-30px,3px)", offset: .4 }, { transform: "translate(30px,-3px)", offset: .62 }, { transform: "translate(30px,-3px)", offset: .78 }, { transform: "translate(0px,0px)" }], { duration: 432 });
+      await wait(336); if (over) return;
       // 4. ta-da: salto e coriandoli
       confetti();
-      await A(logo, [{ translate: "0 0", scale: "1 1" }, { translate: "0 8px", scale: "1.1 .88", offset: .25 }, { translate: "0 -46px", scale: ".95 1.08", offset: .6 }, { translate: "0 0", scale: "1 1" }], { duration: 500, easing: "ease-in-out" }).finished; if (over) return;
+      await A(logo, [{ translate: "0 0", scale: "1 1" }, { translate: "0 8px", scale: "1.1 .88", offset: .25 }, { translate: "0 -46px", scale: ".95 1.08", offset: .6 }, { translate: "0 0", scale: "1 1" }], { duration: 300, easing: "ease-in-out" }).finished; if (over) return;
       // 5. vola nel suo posto
       breath.cancel();
       const r = art.getBoundingClientRect(), l = logo.getBoundingClientRect();
       const k = r.width / l.width, dx = r.left + r.width / 2 - (l.left + l.width / 2), dy = r.top + r.height / 2 - (l.top + l.height / 2);
-      A(logo, [{ rotate: "0deg" }, { rotate: "-10deg", offset: .45 }, { rotate: "0deg" }], { duration: 680 });
-      await A(logo, [{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${dx * .45}px,${dy * .45 - 70}px) scale(${1 - (1 - k) * .55})`, offset: .55 }, { transform: `translate(${dx}px,${dy}px) scale(${k})` }], { duration: 680, easing: "cubic-bezier(.55,0,.25,1)" }).finished; if (over) return;
+      A(logo, [{ rotate: "0deg" }, { rotate: "-10deg", offset: .45 }, { rotate: "0deg" }], { duration: 408 });
+      await A(logo, [{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${dx * .45}px,${dy * .45 - 70}px) scale(${1 - (1 - k) * .55})`, offset: .55 }, { transform: `translate(${dx}px,${dy}px) scale(${k})` }], { duration: 408, easing: "cubic-bezier(.55,0,.25,1)" }).finished; if (over) return;
       // 6. il cielo si chiude sul logo e la pagina appare
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2, big = Math.hypot(innerWidth, innerHeight);
       root.classList.remove("intro-on"); root.classList.add("intro-done");
-      await A(intro, [{ clipPath: `circle(${big}px at ${cx}px ${cy}px)` }, { clipPath: `circle(${r.width * .55}px at ${cx}px ${cy}px)`, offset: .62 }, { clipPath: `circle(0px at ${cx}px ${cy}px)` }], { duration: 520, easing: "ease-in" }).finished;
+      await A(intro, [{ clipPath: `circle(${big}px at ${cx}px ${cy}px)` }, { clipPath: `circle(${r.width * .55}px at ${cx}px ${cy}px)`, offset: .62 }, { clipPath: `circle(0px at ${cx}px ${cy}px)` }], { duration: 312, easing: "ease-in" }).finished;
     } catch (err) { /* se qualcosa va storto si salta */ }
     finish();
   })();
@@ -3074,7 +3073,8 @@ $$(".vbox iframe[data-src]").forEach(f => {
   const fr = $$("iframe[data-src]"); if (!fr.length) return;
   fr.forEach(f => {
     f.tabIndex = -1; f.setAttribute("inert", ""); f.classList.add("vwait");
-    f.addEventListener("load", () => { if (f.getAttribute("src")) setTimeout(() => f.classList.remove("vwait"), 900); });
+    const yt = /youtube/.test(f.dataset.src);
+    f.addEventListener("load", () => { if (f.getAttribute("src")) setTimeout(() => f.classList.remove("vwait"), yt ? 6000 : 900); });
     const m = f.dataset.src.match(/video\/(\d+)\?h=([0-9a-f]+)/), box = f.parentElement;
     if (m && window.fetch) fetch("https://vimeo.com/api/oembed.json?width=1280&url=" + encodeURIComponent(`https://vimeo.com/${m[1]}/${m[2]}`))
       .then(r => r.ok ? r.json() : null).then(j => { if (j && j.thumbnail_url) box.style.backgroundImage = `url("${j.thumbnail_url}")`; }).catch(() => {});
@@ -3086,6 +3086,32 @@ $$(".vbox iframe[data-src]").forEach(f => {
   const cmd = (f, m) => { try { if (!f.contentWindow) return; if (/youtube/.test(f.src)) f.contentWindow.postMessage(JSON.stringify({ event: "command", func: m === "play" ? "playVideo" : "pauseVideo", args: [] }), "*"); else f.contentWindow.postMessage(JSON.stringify({ method: m }), "https://player.vimeo.com"); } catch (_) {} };
   const vis = new IntersectionObserver(es => es.forEach(e => { if (e.target.getAttribute("src")) cmd(e.target, e.isIntersecting ? "play" : "pause"); }), { rootMargin: "120px 0px" });
   fr.forEach(f => { vis.observe(f); f.addEventListener("load", () => { const r = f.getBoundingClientRect(); if (r.bottom < -120 || r.top > innerHeight + 120) setTimeout(() => cmd(f, "pause"), 1200); }); });
+
+  // quando un video finisce riparte da capo; il video di YouTube si mostra solo quando sta già andando
+  const post = (f, o, origin) => { try { f.contentWindow && f.contentWindow.postMessage(JSON.stringify(o), origin); } catch (_) {} };
+  const hook = f => {
+    if (/youtube/.test(f.src)) {
+      post(f, { event: "listening", id: f.dataset.src.slice(-11), channel: "widget" }, "*");
+      post(f, { event: "command", func: "addEventListener", args: ["onStateChange"] }, "*");
+    } else {
+      ["ended", "finish", "play"].forEach(v => post(f, { method: "addEventListener", value: v }, "https://player.vimeo.com"));
+    }
+  };
+  fr.forEach(f => f.addEventListener("load", () => { if (f.getAttribute("src")) { hook(f); setTimeout(() => hook(f), 1500); } }));
+  addEventListener("message", e => {
+    const f = fr.find(x => x.contentWindow && x.contentWindow === e.source); if (!f) return;
+    let d = e.data; if (typeof d === "string") { try { d = JSON.parse(d); } catch (_) { return; } }
+    if (!d) return;
+    if (/youtube/.test(f.src)) {
+      const st = d.event === "onStateChange" ? d.info : d.info && d.info.playerState;
+      if (st === 1) f.classList.remove("vwait");
+      if (st === 0) { post(f, { event: "command", func: "seekTo", args: [0, true] }, "*"); post(f, { event: "command", func: "playVideo", args: [] }, "*"); }
+    } else {
+      if (d.event === "ready") hook(f);
+      if (d.event === "play") f.classList.remove("vwait");
+      if (d.event === "ended" || d.event === "finish") { post(f, { method: "setCurrentTime", value: 0 }, "https://player.vimeo.com"); post(f, { method: "play" }, "https://player.vimeo.com"); }
+    }
+  });
 })();
 
 /* ---------- Galleria dello studio: dissolvenza tra foto, zoom, frecce, punti, swipe ---------- */
@@ -3174,8 +3200,6 @@ if ("IntersectionObserver" in window) {
   mo2.observe(intro, { attributes: true, attributeFilter: ["style", "class"] });
   iv = setInterval(q, 200); upd();
 })();
-
-(() => { const v = document.documentElement.dataset.menu, t = document.querySelector(".menu-tag"); if (v && t) t.textContent = "Menu " + v; })();
 
 /* ---------- Avvio ---------- */
 let saved = null;

@@ -2908,9 +2908,15 @@ const spy = (() => {
         if (!menu._glassAt) { strips(false); menu.classList.add("closing"); root.classList.remove("menu-on"); menu._glassAt = performance.now(); }
         const wait = Math.max(0, 480 - (performance.now() - menu._glassAt));
         clearTimeout(menu._ct);
+        // Safari aggiorna il colore delle sue barre solo quando la pagina scorre: durante la dissolvenza
+        // la pagina si muove di 1 px avanti e indietro (invisibile) per costringerlo ad aggiornarle subito
+        const nudge = ms => { const end = performance.now() + ms; let d = 1;
+          const step = () => { if (menu.classList.contains("open") && !menu.classList.contains("closing")) return; window.scrollBy(0, d); d = -d; if (performance.now() < end) requestAnimationFrame(step); else if (d < 0) window.scrollBy(0, -1); };
+          requestAnimationFrame(step); };
+        nudge(wait + 420);
         menu._ct = setTimeout(() => {
           menu.classList.remove("open");
-          menu._ct = setTimeout(() => { if (!menu.classList.contains("open")) { menu.classList.remove("shown", "solid", "closing", "leaving"); menu._glassAt = 0; } }, 300);
+          menu._ct = setTimeout(() => { if (!menu.classList.contains("open")) { menu.classList.remove("shown", "solid", "closing", "leaving"); menu._glassAt = 0; nudge(200); } }, 300);
         }, wait);
       }
       return;

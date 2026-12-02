@@ -5,6 +5,7 @@
 <script>try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){try{var v=(location.search.match(/[?&]menu=(\d)/)||[])[1];if(v)document.documentElement.setAttribute("data-menu",v)}catch(e){}})();</script>
 <link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://i.vimeocdn.com"><link rel="preconnect" href="https://f.vimeocdn.com"><link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com">
 <title>Holymount Studio | Studio di registrazione a Roma e online: mix, master e produzione</title>
 <meta name="description" content="Studio di registrazione a Roma (Conca d'Oro, MB1) e online: registrazione, mix e master a distanza, produzione musicale, affitto sala, videoclip e grafiche per artisti e produttori.">
@@ -1157,12 +1158,23 @@ html.intro-on .edge-b{display:none}
 
 /* intro: le strisce nere ci sono dal primo istante */
 html.intro-on .tint-t,html.intro-on .tint-b{display:block;background-color:#0a0a0a}
+
+/* prova menu (?menu=N) */
+html[data-menu]:not([data-menu="1"]) .menu-on .edge-b,html[data-menu]:not([data-menu="1"]).menu-on .edge-b{display:none!important}
+@media (hover:none){
+  html[data-menu="3"] .menu,html[data-menu="4"] .menu,html[data-menu="5"] .menu{background-color:#FCE614!important}
+  html[data-menu="3"] .menu.opening,html[data-menu="5"] .menu.opening{clip-path:none!important;opacity:0!important}
+  html[data-menu="3"] .menu.open,html[data-menu="5"] .menu.open{clip-path:none!important;opacity:1;transition:opacity .3s ease,visibility 0s!important}
+  html[data-menu="5"] .menu:not(.open){transition:none!important}
+}
+.menu-tag{display:none}
+html[data-menu] .menu-tag{display:block;position:fixed;left:8px;top:45%;z-index:500;padding:4px 10px;border:3px solid #000;border-radius:999px;background:#fff;color:#000;font:700 13px/1.2 sans-serif;pointer-events:none}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
 <body>
 <div class="edge-b" aria-hidden="true"></div>
-<div class="tint-t" aria-hidden="true"></div><div class="tint-b" aria-hidden="true"></div>
+<div class="tint-t" aria-hidden="true"></div><div class="tint-b" aria-hidden="true"></div><div class="menu-tag" aria-hidden="true"></div>
 <div class="intro" aria-hidden="true"><div class="intro__stars"></div><div class="intro__sky"></div><div class="intro__rings"><i></i><i></i></div><div class="intro__logo"><svg class="intro__art" viewBox="180 180 1640 1640"><g data-logo-clone></g></svg></div><div class="intro__zzz"><b>Z</b><b>z</b><b>z</b></div></div>
 <a class="skip" href="#mix-master" data-i18n="skip">Salta al contenuto</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2820,8 +2832,17 @@ const spy = (() => {
     window.__menuOpen = o;
     clearTimeout(menu._ht);
     const touch = matchMedia("(hover: none)").matches;
+    const mv = touch && /^[2-5]$/.test(document.documentElement.dataset.menu || "") ? document.documentElement.dataset.menu : null;
+    const tt = document.querySelector(".tint-t"), tb = document.querySelector(".tint-b");
+    const strip = (el, on) => { if (!el) return; el.style.display = on ? "block" : "none"; el.style.backgroundColor = "#FCE614"; };
+    clearTimeout(menu._st1); clearTimeout(menu._st2);
+    if (mv) {
+      if (o) { strip(tt, true); if (mv === "2") menu._st1 = setTimeout(() => strip(tb, true), 300); else strip(tb, true); }
+      else if (mv === "5") { strip(tt, false); strip(tb, false); }
+      else menu._st2 = setTimeout(() => { strip(tt, false); strip(tb, false); }, 290);
+    }
     if (o) {
-      if (touch) {
+      if (touch && !mv) {
         if (scrollY < 1) window.scrollTo({ top: 1, behavior: "instant" });
         menu.classList.add("abs"); menu.style.setProperty("--mt", scrollY + "px");
         menu.style.setProperty("--mh", (Math.max(innerHeight, document.documentElement.clientHeight, screen.height || 0) + 160) + "px");
@@ -2838,7 +2859,7 @@ const spy = (() => {
   }
   btn.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
   addEventListener("scroll", () => { if (menu.classList.contains("abs") && menu.classList.contains("open")) menu.style.setProperty("--mt", scrollY + "px"); }, { passive: true });
-  document.addEventListener("touchmove", e => { if (window.__menuOpen && menu.classList.contains("abs")) e.preventDefault(); }, { passive: false });
+  document.addEventListener("touchmove", e => { if (window.__menuOpen && matchMedia("(hover: none)").matches) e.preventDefault(); }, { passive: false });
   links.forEach(a => a.addEventListener("click", e => {
     const id = a.getAttribute("href"), t = id && id[0] === "#" && document.querySelector(id);
     if (!t) { setOpen(false); return; }
@@ -3153,6 +3174,8 @@ if ("IntersectionObserver" in window) {
   mo2.observe(intro, { attributes: true, attributeFilter: ["style", "class"] });
   iv = setInterval(q, 200); upd();
 })();
+
+(() => { const v = document.documentElement.dataset.menu, t = document.querySelector(".menu-tag"); if (v && t) t.textContent = "Menu " + v; })();
 
 /* ---------- Avvio ---------- */
 let saved = null;

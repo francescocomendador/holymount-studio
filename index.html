@@ -1190,6 +1190,25 @@ body{padding-top:calc(10px + var(--sat) + var(--toph,67px))!important}
   html .menu.shown.closing{background-color:transparent!important;background-image:linear-gradient(#FCE614,#FCE614)!important;pointer-events:none}
 }
 .tint-t,.tint-b{z-index:58!important}
+
+/* transizione del menu su telefono: le voci volano via, la montagna salta al centro, poi tutto sfuma */
+.menu__fx{display:none}
+@media (hover:none){
+  .menu__fx{display:block;position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;opacity:0;transform:scale(.3) rotate(-25deg);pointer-events:none;filter:drop-shadow(5px 5px 0 #000)}
+  .menu__fx svg{width:100%;height:100%;display:block}
+  .menu.leaving .menu__fx{animation:mfxin .3s cubic-bezier(.3,1.7,.5,1) forwards}
+  .menu.leaving.closing .menu__fx{animation:mfxout .26s ease-in forwards}
+  .menu.leaving .menu__in a{opacity:0!important;transform:translateY(-18px)!important;transition:opacity .16s ease,transform .2s ease!important}
+  .menu.leaving .menu__in a:nth-child(even){transform:translateY(18px)!important}
+  .menu.shown.open .menu__in{animation:minpop .3s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes mfxin{60%{opacity:1;transform:scale(1.15) rotate(6deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+  @keyframes mfxout{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(2.2) translateY(-6px)}}
+  @keyframes minpop{from{transform:scale(.96) translateY(10px)}to{transform:none}}
+  /* la barra con il logo un po' più in basso: Safari sfuma il bordo sotto l'ora e la tagliava */
+  .top{top:calc(18px + var(--sat))!important}
+  body{padding-top:calc(18px + var(--sat) + var(--toph,67px))!important}
+}
+@media (hover:none) and (prefers-reduced-motion:reduce){.menu__fx,.menu.shown.open .menu__in{animation:none!important}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
@@ -1223,7 +1242,7 @@ body{padding-top:calc(10px + var(--sat) + var(--toph,67px))!important}
         <div class="progress" aria-hidden="true"><span></span></div>
   </div>
   </header>
-<nav class="menu" id="menu" inert aria-label="Sezioni del sito" data-i18n-attr="aria-label:nav.aria"><div class="menu__in"><a href="#mix-master" style="--i:0" data-i18n="nav.mix">Mix &amp; master</a><a href="#studio" style="--i:1" data-i18n="nav.studio">Studio</a><a href="#lavori" style="--i:2" data-i18n="nav.work">Lavori</a><a href="#video" style="--i:3" data-i18n="nav.video">Video e cover</a><a href="#affitto" style="--i:4" data-i18n="nav.rent">Affitto</a><a href="#chi-siamo" style="--i:5" data-i18n="nav.about">Chi siamo</a><a href="#faq" style="--i:6" data-i18n="nav.faq">FAQ</a><a href="#preventivo" style="--i:7" data-i18n="nav.quote">Preventivo</a><a href="#contatti" style="--i:8" data-i18n="nav.contact">Contatti</a></div></nav>
+<nav class="menu" id="menu" inert aria-label="Sezioni del sito" data-i18n-attr="aria-label:nav.aria"><div class="menu__fx" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M3 35 15 10l7 14 4-7 11 18z" fill="#fff" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></svg></div><div class="menu__in"><a href="#mix-master" style="--i:0" data-i18n="nav.mix">Mix &amp; master</a><a href="#studio" style="--i:1" data-i18n="nav.studio">Studio</a><a href="#lavori" style="--i:2" data-i18n="nav.work">Lavori</a><a href="#video" style="--i:3" data-i18n="nav.video">Video e cover</a><a href="#affitto" style="--i:4" data-i18n="nav.rent">Affitto</a><a href="#chi-siamo" style="--i:5" data-i18n="nav.about">Chi siamo</a><a href="#faq" style="--i:6" data-i18n="nav.faq">FAQ</a><a href="#preventivo" style="--i:7" data-i18n="nav.quote">Preventivo</a><a href="#contatti" style="--i:8" data-i18n="nav.contact">Contatti</a></div></nav>
 
 <main id="inizio">
 
@@ -2861,12 +2880,12 @@ const spy = (() => {
       // telefono: il giallo parte dal centro e si allarga fino ai bordi; quando li tocca diventano gialle anche le barre
       if (o) {
         clearTimeout(menu._ct);
-        strips(true); menu.classList.remove("closing"); menu.classList.add("shown", "solid"); root.classList.add("menu-on");
+        strips(true); menu.classList.remove("closing", "leaving"); menu.classList.add("shown", "solid"); root.classList.add("menu-on");
         void menu.offsetWidth; menu.classList.add("open");
       } else {
         // chiusura: tutto sparisce nello stesso istante, barre comprese
         strips(false); menu.classList.add("closing"); menu.classList.remove("open"); root.classList.remove("menu-on");
-        clearTimeout(menu._ct); menu._ct = setTimeout(() => { if (!menu.classList.contains("open")) menu.classList.remove("shown", "solid", "closing"); }, 240);
+        clearTimeout(menu._ct); menu._ct = setTimeout(() => { if (!menu.classList.contains("open")) menu.classList.remove("shown", "solid", "closing", "leaving"); }, 300);
       }
       return;
     }
@@ -2884,10 +2903,14 @@ const spy = (() => {
     if (!t) { setOpen(false); return; }
     if (matchMedia("(hover:hover) and (pointer:fine)").matches) { setOpen(false); return; }
     e.preventDefault();
-    const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
-    const y = Math.round(t.getBoundingClientRect().top + scrollY - mt);
-    window.scrollTo({ top: y, behavior: "instant" });
-    requestAnimationFrame(() => setOpen(false));
+    if (menu.classList.contains("leaving")) return;
+    menu.classList.add("leaving");
+    setTimeout(() => {
+      const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+      const y = Math.round(t.getBoundingClientRect().top + scrollY - mt);
+      window.scrollTo({ top: y, behavior: "instant" });
+      setTimeout(() => setOpen(false), 90);
+    }, 230);
   }));
   addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setOpen(false); btn.focus(); } });
   function place(idx) {

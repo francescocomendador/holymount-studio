@@ -1129,10 +1129,19 @@ body{padding-top:calc(10px + var(--sat))!important}
 .foot__flow::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-240px;width:calc(100% + 480px);background:repeating-linear-gradient(90deg,#29AAE1 0 34px,#000 34px 36px,#FCE614 36px 70px,#000 70px 72px,#B508A2 72px 106px,#000 106px 108px,#D5FEFF 108px 142px,#000 142px 144px,#FCE614 144px 178px,#000 178px 180px);animation:flowx 6s linear infinite;will-change:transform}
 @keyframes flowx{from{transform:translateX(0) skewX(-16deg)}to{transform:translateX(180px) skewX(-16deg)}}
 @media(prefers-reduced-motion:reduce){.foot__flow::before{animation:none}}
+
+/* Safari 26: le barre prendono il colore degli elementi fissi sui bordi.
+   Menu chiuso = rimosso del tutto; una striscia trasparente in basso lascia vedere il sito sotto la barra. */
+.menu:not(.shown){display:none!important}
+.edge-b{position:fixed;left:0;right:0;bottom:0;height:12px;background-color:transparent;pointer-events:none;z-index:1}
+html.intro-on .edge-b,html.menu-on .edge-b{display:none}
+.intro{top:0;bottom:0;left:0;right:0}
+.gal__stage .gal__img.rs{animation:none!important}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
 <body>
+<div class="edge-b" aria-hidden="true"></div>
 <div class="intro" aria-hidden="true"><div class="intro__stars"></div><div class="intro__sky"></div><div class="intro__rings"><i></i><i></i></div><div class="intro__logo"><svg class="intro__art" viewBox="180 180 1640 1640"><g data-logo-clone></g></svg></div><div class="intro__zzz"><b>Z</b><b>z</b><b>z</b></div></div>
 <a class="skip" href="#mix-master" data-i18n="skip">Salta al contenuto</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2785,6 +2794,9 @@ const spy = (() => {
   window.__menuOpen = false;
   function setOpen(o) {
     window.__menuOpen = o;
+    clearTimeout(menu._ht);
+    if (o) { menu.classList.add("shown"); document.documentElement.classList.add("menu-on"); }
+    else menu._ht = setTimeout(() => { if (!menu.classList.contains("open")) { menu.classList.remove("shown"); document.documentElement.classList.remove("menu-on"); } }, 700);
     if (o && !menu.classList.contains("open")) { menu.classList.add("opening"); void menu.offsetWidth; }
     menu.classList.toggle("open", o);
     if (o) { void menu.offsetWidth; menu.classList.remove("opening"); }
@@ -3051,13 +3063,18 @@ $$(".vbox iframe[data-src]").forEach(f => {
     const r = stage.getBoundingClientRect(), vh = innerHeight, tp = document.querySelector(".top"), hb = tp ? Math.max(0, tp.getBoundingClientRect().bottom) : 0;
     visible = r.bottom > 0 && r.top < vh;
     const vis = Math.min(r.bottom, vh) - Math.max(r.top, hb);
-    if (!seen && vis >= Math.min(r.height, vh - hb) * .98) { seen = true; g.classList.add("seen"); }
+    const full = vis >= Math.min(r.height, vh - hb) * .98;
+    if (full && !g._full) {
+      g._full = true;
+      if (seen) { const im = imgs[i]; im.classList.add("rs"); void im.offsetWidth; im.classList.remove("rs"); clearTimeout(timer); }
+      seen = true; g.classList.add("seen");
+    } else if (!full && vis < Math.min(r.height, vh - hb) * .5) g._full = false;
     auto();
   };
   if ("IntersectionObserver" in window) new IntersectionObserver(check, { threshold: Array.from({ length: 21 }, (_, k) => k / 20) }).observe(stage);
   else { seen = visible = true; g.classList.add("seen"); }
   let sr = 0;
-  const onScroll = () => { if (seen) { removeEventListener("scroll", onScroll); return; } if (!sr) sr = requestAnimationFrame(() => { sr = 0; check(); }); };
+  const onScroll = () => { if (!sr) sr = requestAnimationFrame(() => { sr = 0; check(); }); };
   addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", auto);
 })();

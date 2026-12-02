@@ -1172,6 +1172,16 @@ html.intro-on .tint-t,html.intro-on .tint-b{display:block;background-color:#0a0a
 /* video YouTube senza titolo, logo e comandi: l'iframe è più alto del riquadro e le barre restano fuori */
 .vbox__in--yt{background:#000}
 .vbox__in--yt iframe{top:-70px!important;height:calc(100% + 140px)!important}
+
+/* barra in alto fissa (non "sticky"): su Safari la sticky spariva per un attimo dopo il salto del menu */
+.top{position:fixed!important;left:0;right:0}
+body{padding-top:calc(10px + var(--sat) + var(--toph,67px))!important}
+/* menu su telefono: tutto giallo nello stesso istante */
+@media (hover:none){
+  .menu.shown,.menu.shown.mid-start{clip-path:none!important;transition:none!important;background-color:#FCE614!important}
+}
+/* YouTube: il riquadro resta nero finché il video non sta già andando */
+.vbox__in--yt iframe.vwait{opacity:0!important}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
@@ -1869,7 +1879,7 @@ html.intro-on .tint-t,html.intro-on .tint-b{display:block;background-color:#0a0a
         </div>
         <div class="vland">
         <div class="vbox vbox--land" style="--c:var(--iris)"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082128616?h=265e4903a4&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Commi – Ancora (video ufficiale)" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
-        <div class="vbox vbox--land" style="--c:var(--sun)"><div class="vbox__in vbox__in--yt"><iframe data-src="https://www.youtube-nocookie.com/embed/SHiPGK3_9hI?autoplay=1&mute=1&loop=1&playlist=SHiPGK3_9hI&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" title="Video su YouTube" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+        <div class="vbox vbox--land" style="--c:var(--sun)"><div class="vbox__in vbox__in--yt"><iframe data-src="https://www.youtube-nocookie.com/embed/SHiPGK3_9hI?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0&enablejsapi=1" title="Video su YouTube" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
         </div>
       </div>
     </div>
@@ -2842,9 +2852,7 @@ const spy = (() => {
     if (touch) {
       // telefono: il giallo parte dal centro e si allarga fino ai bordi; quando li tocca diventano gialle anche le barre
       if (o) {
-        menu.classList.remove("solid"); menu.classList.add("shown", "mid-start"); root.classList.add("menu-on");
-        void menu.offsetWidth; menu.classList.add("open"); void menu.offsetWidth; menu.classList.remove("mid-start");
-        menu._st = setTimeout(() => { if (menu.classList.contains("open")) { menu.classList.add("solid"); strips(true); } }, 240);
+        strips(true); menu.classList.add("shown", "open", "solid"); root.classList.add("menu-on");
       } else {
         // chiusura: tutto sparisce nello stesso istante, barre comprese
         menu.classList.remove("open", "solid", "shown"); strips(false); root.classList.remove("menu-on");
@@ -3074,7 +3082,7 @@ $$(".vbox iframe[data-src]").forEach(f => {
   fr.forEach(f => {
     f.tabIndex = -1; f.setAttribute("inert", ""); f.classList.add("vwait");
     const yt = /youtube/.test(f.dataset.src);
-    f.addEventListener("load", () => { if (f.getAttribute("src")) setTimeout(() => f.classList.remove("vwait"), yt ? 6000 : 900); });
+    f.addEventListener("load", () => { if (f.getAttribute("src")) setTimeout(() => f.classList.remove("vwait"), yt ? 7000 : 900); });
     const m = f.dataset.src.match(/video\/(\d+)\?h=([0-9a-f]+)/), box = f.parentElement;
     if (m && window.fetch) fetch("https://vimeo.com/api/oembed.json?width=1280&url=" + encodeURIComponent(`https://vimeo.com/${m[1]}/${m[2]}`))
       .then(r => r.ok ? r.json() : null).then(j => { if (j && j.thumbnail_url) box.style.backgroundImage = `url("${j.thumbnail_url}")`; }).catch(() => {});
@@ -3104,8 +3112,11 @@ $$(".vbox iframe[data-src]").forEach(f => {
     if (!d) return;
     if (/youtube/.test(f.src)) {
       const st = d.event === "onStateChange" ? d.info : d.info && d.info.playerState;
-      if (st === 1) f.classList.remove("vwait");
-      if (st === 0) { post(f, { event: "command", func: "seekTo", args: [0, true] }, "*"); post(f, { event: "command", func: "playVideo", args: [] }, "*"); }
+      if (d.info && typeof d.info === "object") { if (d.info.duration) f._dur = d.info.duration; if (typeof d.info.currentTime === "number") f._t = d.info.currentTime; }
+      if (st === 1 && f.classList.contains("vwait") && !f._rv) f._rv = setTimeout(() => { f.classList.remove("vwait"); f._rv = 0; }, 1800);
+      const restart = () => { f._t = 0; post(f, { event: "command", func: "seekTo", args: [0, true] }, "*"); post(f, { event: "command", func: "playVideo", args: [] }, "*"); };
+      if (st === 0) restart();
+      else if (f._dur && f._t && f._t > f._dur - 0.6) restart();
     } else {
       if (d.event === "ready") hook(f);
       if (d.event === "play") f.classList.remove("vwait");
@@ -3200,6 +3211,9 @@ if ("IntersectionObserver" in window) {
   mo2.observe(intro, { attributes: true, attributeFilter: ["style", "class"] });
   iv = setInterval(q, 200); upd();
 })();
+
+/* ---------- Altezza della barra in alto (per lo spazio sopra la pagina) ---------- */
+(() => { const t = $(".top"); if (!t) return; const set = () => document.documentElement.style.setProperty("--toph", t.offsetHeight + "px"); set(); if ("ResizeObserver" in window) new ResizeObserver(set).observe(t); addEventListener("load", set); })();
 
 /* ---------- Avvio ---------- */
 let saved = null;

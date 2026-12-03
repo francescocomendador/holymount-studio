@@ -387,8 +387,8 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .ld svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ld circle{fill:none;stroke-width:6;stroke-linecap:round}
 .ld__track{stroke:#fff3}
-.ld__arc{stroke:var(--sun);stroke-dasharray:100;stroke-dashoffset:100;animation:ldfill 1.5s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes ldfill{0%{stroke-dashoffset:100;opacity:1}78%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.ld__arc{stroke:var(--sun);stroke-dasharray:100 100;stroke-dashoffset:100;animation:ldfill 2.4s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes ldfill{0%{stroke-dashoffset:100}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
 @keyframes ldpulse{0%,100%{transform:scale(.9)}50%{transform:scale(1.04)}}
 .ok{animation:okpop .55s cubic-bezier(.3,1.6,.5,1)}
 .ok__bg{fill:var(--ink)}
@@ -396,16 +396,17 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 @keyframes okpop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
 @keyframes oktick{to{stroke-dashoffset:0}}
 .result__bar{display:none;height:10px;border:2px solid currentColor;border-radius:99px;overflow:hidden}
-.result__bar span{display:block;height:100%;width:100%;background:var(--sun);transform-origin:left;transform:scaleX(.04);animation:resbar 9s cubic-bezier(.1,.6,.3,1) forwards}
+.result__bar span{display:block;height:100%;width:100%;background:var(--sun);transform-origin:left;transform:scaleX(.04);animation:resbar 45s cubic-bezier(.05,.5,.3,1) forwards}
 @keyframes resbar{to{transform:scaleX(.92)}}
 .result[data-state=sending] .result__bar{display:block}
 .result .status:empty{display:none}
+.result__err{opacity:.6;font-size:13px}
 .result.is-done .result__bar span{animation:none;transform:scaleX(1);transition:transform .3s ease-out}
 .result[data-state=sent]{background:var(--sun);color:var(--ink);box-shadow:6px 6px 0 var(--iris);color-scheme:light}
 .result[data-state=sent] h3{font-size:clamp(30px,3vw,42px)}
 .result[data-state=sent] p{font-size:clamp(16px,1.4vw,19px);font-weight:600}
 .result[data-state=sending] h3{font-size:clamp(26px,2.4vw,34px)}
-@media(prefers-reduced-motion:reduce){.ld img,.ld__arc,.ok,.ok__tick,.result__bar span{animation:none}.ld__arc{stroke-dashoffset:25}.ok__tick{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.ld img,.ld__arc,.ok,.ok__tick,.result__bar span{animation:none}.ld__arc{stroke-dashoffset:0}.ok__tick{stroke-dashoffset:0}}
 .result h3{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,2vw,32px);line-height:1}
 .result__btns{display:flex;flex-wrap:wrap;gap:12px}
 .result .btn{box-shadow:4px 4px 0 var(--snow);border-color:var(--snow)}
@@ -2163,6 +2164,7 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
           </div>
           <p class="status" id="r-status" role="status"></p>
           <pre id="r-text"></pre>
+          <p class="help result__err" id="r-err" hidden></p>
           <p class="help" data-i18n="res.alt">Se l’app email non si apre, scrivici a holymountstudio141@gmail.com.</p>
         </div>
       </form>
@@ -2407,7 +2409,7 @@ const T = {
     "vis.hint": "Videos start muted: tap one to turn the sound on.",
     "vis.open": "Open on Vimeo ↗",
     "res.sendingTitle": "Sending…",
-    "res.sendingText": "Almost there.",
+    "res.sendingText": "Almost there.", "res.slowText": "This is taking a little longer than usual: please keep this page open.",
     "res.sentTitle": "Request sent",
     "res.sentText": "It reached Holymount Studio: we’ll reply as soon as possible at the address you gave us.",
     "vis.shots": "Covers made by us.",
@@ -2451,7 +2453,7 @@ const T = {
 $$("[data-i18n]").forEach(el => { T.it[el.dataset.i18n] ??= el.textContent; });
 $$("[data-i18n-html]").forEach(el => { T.it[el.dataset.i18nHtml] ??= el.innerHTML; });
 $$("[data-i18n-attr]").forEach(el => el.dataset.i18nAttr.split(";").forEach(p => { const [a, k] = p.split(":"); T.it[k] ??= el.getAttribute(a); }));
-Object.assign(T.it, {"res.sendingTitle": "Invio in corso…", "res.sendingText": "Ci siamo quasi.", "res.sentTitle": "Richiesta inviata", "res.sentText": "È arrivata a Holymount Studio: ti rispondiamo il prima possibile all’indirizzo che hai indicato."});
+Object.assign(T.it, {"res.sendingTitle": "Invio in corso…", "res.sendingText": "Ci siamo quasi.", "res.slowText": "Ci sta mettendo un po’ più del solito: tieni aperta questa pagina.", "res.sentTitle": "Richiesta inviata", "res.sentText": "È arrivata a Holymount Studio: ti rispondiamo il prima possibile all’indirizzo che hai indicato."});
 
 let lang = "it";
 const t = k => (T[lang][k] ?? T.it[k] ?? "");
@@ -2924,48 +2926,55 @@ const form = (() => {
   let lastText = "", state = "manual";
   const head = $("h3", res), lead = $("p", res), btns = $(".result__btns", res);
   head.removeAttribute("data-i18n"); lead.removeAttribute("data-i18n");
-  const helpP = $(".help", res);
+  const helpP = $("[data-i18n=\"res.alt\"]", res);
   function setState(s) {
     state = s; res.hidden = false; status.textContent = "";
     res.dataset.state = s; res.classList.remove("is-done");
     if (helpP) helpP.hidden = s !== "manual";
+    const er = $("#r-err"); if (er) { er.hidden = !(s === "manual" && lastErr); er.textContent = lastErr ? "Dettaglio tecnico: " + lastErr : ""; }
     if (s !== "manual") { res.style.animation = "none"; void res.offsetWidth; res.style.animation = ""; }
     const k = s === "sent" ? "res.sent" : s === "sending" ? "res.sending" : "res";
     head.textContent = t(k === "res" ? "res.title" : k + "Title");
     lead.textContent = t(k === "res" ? "res.text" : k + "Text");
     btns.hidden = out.hidden = s !== "manual";
   }
-  /* Invio: fino a 3 tentativi con modi diversi (JSON, form-data, link senza "https://"), così un intoppo
-     momentaneo o un filtro anti-spam non lasciano il cliente senza risposta. Copia a Francesco con _cc. */
-  async function send() {
+  /* Invio. FormSubmit a volte risponde in minuti, non in secondi: aspettiamo fino a 2 minuti la prima risposta
+     e non rimandiamo mai dopo un'attesa lunga (partirebbero mail doppie). Si riprova solo se l'errore è immediato.
+     Copia a Francesco con _cc; al secondo tentativo si toglie la copia, perché la mail principale conta di più. */
+  let lastErr = "";
+  async function send(onSlow) {
     const v = n => f[n].value.trim();
     const svc = f.service.value ? f.service.options[f.service.selectedIndex].textContent : "";
     const who = v("artist") || v("name");
-    const mk = plain => { const u = x => { x = fixUrl(x); return plain ? x.replace(/^https?:\/\//i, "") : x; };
-      return { _subject: t("msg.subject") + (who ? ` – ${who}` : ""), _captcha: "false", _template: "table", _cc: EMAIL_CC,
+    const mk = (plain, cc) => { const u = x => { x = fixUrl(x); return plain ? x.replace(/^https?:\/\//i, "") : x; };
+      const b = { _subject: t("msg.subject") + (who ? ` – ${who}` : ""), _captcha: "false", _template: "table",
         name: v("name"), artista: v("artist"), email: v("email"), telefono: v("phone"), servizio: svc, genere: v("genre"),
-        brano: u(v("track")), file: u(v("files")), messaggio: v("message") }; };
-    const tries = [
-      { plain: false, form: false, ms: 14000 },
-      { plain: false, form: true, ms: 14000 },
-      { plain: true, form: false, ms: 16000 }
-    ];
-    for (let i = 0; i < tries.length; i++) {
-      const T0 = tries[i], body = mk(T0.plain), ctl = new AbortController(), to = setTimeout(() => ctl.abort(), T0.ms);
-      try {
-        let init;
-        if (T0.form) { const fd = new FormData(); Object.keys(body).forEach(k => fd.append(k, body[k])); init = { method: "POST", signal: ctl.signal, headers: { Accept: "application/json" }, body: fd }; }
-        else init = { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) };
-        const r = await fetch("https://formsubmit.co/ajax/" + EMAIL, init);
-        let j = null; try { j = await r.json(); } catch (e) {}
-        if (r.ok && j && String(j.success) === "true") return true;
-        console.warn("invio", i + 1, r.status, j && j.message);
-        if (j && /activat/i.test(String(j.message || ""))) return false;
-      } catch (e) { console.warn("invio", i + 1, e && e.name); }
-      finally { clearTimeout(to); }
-      if (i < tries.length - 1) await new Promise(r => setTimeout(r, 700 * (i + 1)));
-    }
-    return false;
+        brano: u(v("track")), file: u(v("files")), messaggio: v("message") };
+      if (cc) b._cc = EMAIL_CC; return b; };
+    const tries = [{ plain: false, cc: true, form: false }, { plain: false, cc: false, form: true }, { plain: true, cc: false, form: false }];
+    const slowT = setTimeout(() => onSlow && onSlow(), 20000);
+    try {
+      for (let i = 0; i < tries.length; i++) {
+        const T0 = tries[i], body = mk(T0.plain, T0.cc), ctl = new AbortController(), t0 = performance.now(), to = setTimeout(() => ctl.abort(), 120000);
+        try {
+          let init;
+          if (T0.form) { const fd = new FormData(); Object.keys(body).forEach(k => fd.append(k, body[k])); init = { method: "POST", signal: ctl.signal, headers: { Accept: "application/json" }, body: fd }; }
+          else init = { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) };
+          const r = await fetch("https://formsubmit.co/ajax/" + EMAIL, init);
+          let j = null; try { j = await r.json(); } catch (e) {}
+          if (r.ok && j && String(j.success) === "true") return true;
+          lastErr = "HTTP " + r.status + (j && j.message ? " · " + String(j.message).slice(0, 80) : "");
+          console.warn("invio", i + 1, lastErr);
+          if (j && /activat/i.test(String(j.message || ""))) return false;
+        } catch (e) {
+          lastErr = e && e.name === "AbortError" ? "timeout" : "rete: " + (e && e.message || e);
+          console.warn("invio", i + 1, lastErr);
+          if (performance.now() - t0 > 8000) return false;
+        } finally { clearTimeout(to); }
+        if (i < tries.length - 1) await new Promise(r => setTimeout(r, 600 * (i + 1)));
+      }
+      return false;
+    } finally { clearTimeout(slowT); }
   }
   function compose() {
     const v = n => f[n].value.trim();
@@ -2993,11 +3002,11 @@ const form = (() => {
     compose();
     if (f._honey.value) return;
     const btn = $("[type=submit]", f); btn.disabled = true;
-    setState("sending"); res.focus({ preventScroll: true });
+    lastErr = ""; setState("sending"); res.focus({ preventScroll: true });
     res.scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" });
     const t0 = performance.now();
     let ok = false;
-    try { ok = await send(); } catch (err) { ok = false; }
+    try { ok = await send(() => { if (state === "sending") lead.textContent = t("res.slowText"); }); } catch (err) { ok = false; }
     const wait = ms => new Promise(r => setTimeout(r, ms));
     if (performance.now() - t0 < 1400) await wait(1400 - (performance.now() - t0));
     if (ok) { res.classList.add("is-done"); await wait(380); }

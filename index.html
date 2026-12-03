@@ -1248,7 +1248,7 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
   .curnav a small{font:700 11px/1 sans-serif}
   .curnav.on a{opacity:1;transform:none;transition-delay:calc(var(--i)*30ms)}
   html.cur-open .peak svg path{transform:rotate(180deg)}
-  html.cur-bg,html.cur-bg.bg-low{background:#FCE614!important;transition:background-color .3s ease}
+  html.cur-bg,html.cur-bg.bg-low{background:#FCE614!important}
 
 }
 </style>
@@ -3347,10 +3347,10 @@ if ("IntersectionObserver" in window) {
     later(() => nav.classList.add("on"), Math.round(D * .6));
   };
   const doClose = go => {
-    clear(); open = false; peak.setAttribute("aria-expanded", "false"); root.classList.remove("cur-open");
+    clear(); open = false; peak.setAttribute("aria-expanded", "false"); root.classList.remove("cur-open","cur-bg");
     nav.classList.remove("on");
     later(() => cur.classList.remove("in"), 120);
-    later(() => { cur.classList.remove("shown"); root.classList.remove("cur-bg"); if (go) go(); }, 120 + D + 20);
+    later(() => { cur.classList.remove("shown"); if (go) go(); }, 120 + D + 20);
   };
   peak.addEventListener("click", e => { e.stopImmediatePropagation(); e.preventDefault(); open ? doClose() : doOpen(); }, true);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && open) doClose(); });

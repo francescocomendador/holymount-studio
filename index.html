@@ -3496,8 +3496,9 @@ if ("IntersectionObserver" in window) {
   root.style.setProperty("--cd", D + "ms");
   const cur = document.createElement("div"); cur.className = "cur";
   cur.innerHTML = '<div class="cur__t"></div><div class="cur__b"></div>';
-  const nav = document.createElement("nav"); nav.className = "curnav"; nav.setAttribute("aria-label", old.getAttribute("aria-label") || "Menu");
-  nav.innerHTML = [...old.querySelectorAll(".menu__in a")].map((a, i) => `<a href="${a.getAttribute("href")}" style="--i:${i}"><small>${String(i + 1).padStart(2, "0")}</small>${a.textContent}</a>`).join("");
+  const nav = document.createElement("nav"); nav.className = "curnav"; nav.setAttribute("aria-label", old.getAttribute("aria-label") || "Menu"); nav.dataset.i18nAttr = "aria-label:nav.aria";
+  /* ogni voce porta la sua chiave i18n, così il cambio lingua aggiorna anche il sipario */
+  nav.innerHTML = [...old.querySelectorAll(".menu__in a")].map((a, i) => `<a href="${a.getAttribute("href")}" style="--i:${i}"><small>${String(i + 1).padStart(2, "0")}</small><span${a.dataset.i18n ? ` data-i18n="${a.dataset.i18n}"` : ""}>${a.textContent}</span></a>`).join("");
   cur.append(nav); document.body.append(cur);
   let open = false, nudged = false, timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));

@@ -5,7 +5,6 @@
 <script>try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var v=(location.search.match(/[?&]menu=(\d)/)||[])[1];if(v)document.documentElement.setAttribute("data-m2",v)}catch(e){}})();</script>
 <link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://i.vimeocdn.com"><link rel="preconnect" href="https://f.vimeocdn.com"><link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com">
 <title>Holymount Studio | Studio di registrazione a Roma e online: mix, master e produzione</title>
 <meta name="description" content="Studio di registrazione a Roma (Conca d'Oro, MB1) e online: registrazione, mix e master a distanza, produzione musicale, affitto sala, videoclip e grafiche per artisti e produttori.">
@@ -1257,6 +1256,9 @@ html[data-m2] .curnav.on{pointer-events:auto}
 .curnav.on a{opacity:1;transform:none;transition-delay:calc(var(--i)*30ms)}
 html.cur-open .peak svg path{transform:rotate(180deg)}
 }
+
+/* telefono: il vecchio menu non serve più, c'è il sipario */
+@media (hover:none){ #menu{display:none!important} html .cur.shown{display:block;position:fixed;inset:0;z-index:56} html .curnav{display:flex;flex-direction:column;justify-content:center;position:fixed;left:var(--gutter);right:var(--gutter);top:calc(18px + var(--sat) + var(--toph,67px) + 14px);bottom:calc(var(--sab) + 80px);z-index:57;pointer-events:none} html .curnav.on{pointer-events:auto} }
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
@@ -3063,10 +3065,17 @@ $$("[data-logo-clone]").forEach(g => { g.innerHTML = $("#hm-art").innerHTML; });
       A(logo, [{ scale: "1" }, { scale: "1.06" }, { scale: "1" }, { scale: "1.09" }, { scale: "1" }], { duration: 520, easing: "ease-out" });
       await wait(540); if (over) return;
       // 3. si sveglia: sorge il cielo, l'occhio si apre e si guarda intorno
-      intro.classList.add("awake"); setTimeout(() => { if (!over) tint("#29AAE1"); }, 150);
+      intro.classList.add("awake");
+      { // tutto lo schermo, barre comprese, passa dal nero all'azzurro insieme, a ogni fotogramma
+        const a = [10, 10, 10], b = [41, 170, 225], t0 = performance.now(), D = 650;
+        const step = now => { if (over) return; const p = Math.min(1, (now - t0) / D), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          const c = `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * e)).join(",")})`; tint(c);
+          [".tint-t", ".tint-b"].forEach(q => { const el = document.querySelector(q); if (el) el.style.backgroundColor = c; });
+          if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }
       zzz.forEach(z => { z.getAnimations().forEach(a => a.cancel()); z.style.opacity = 0; });
-      A(sky, [{ transform: "scale(0)" }, { transform: "scale(7)" }], { duration: 372, easing: "cubic-bezier(.6,0,.2,1)" });
-      A($(".intro__stars", intro), [{ opacity: 1 }, { opacity: 0 }], { duration: 360 });
+      A($(".intro__stars", intro), [{ opacity: 1 }, { opacity: 0 }], { duration: 650 });
       await A(lid, [{ transform: "translateY(98px)" }, { transform: "translateY(-7px)", offset: .7 }, { transform: "translateY(0px)" }], { duration: 216, easing: "ease-out" }).finished; if (over) return;
       A(iris, [{ transform: "translate(0px,0px)" }, { transform: "translate(-30px,3px)", offset: .22 }, { transform: "translate(-30px,3px)", offset: .4 }, { transform: "translate(30px,-3px)", offset: .62 }, { transform: "translate(30px,-3px)", offset: .78 }, { transform: "translate(0px,0px)" }], { duration: 432 });
       await wait(336); if (over) return;
@@ -3320,20 +3329,32 @@ if ("IntersectionObserver" in window) {
    Così i bordi, dove stanno le barre di Safari, sono i primi a diventare gialli e gli ultimi a tornare normali:
    il ritardo con cui Safari cambia colore alle sue barre resta nascosto dentro l'animazione. */
 (() => {
-  const root = document.documentElement, v = root.getAttribute("data-m2");
-  if (!v || !matchMedia("(hover: none)").matches) return;
+  const root = document.documentElement, v = "1";
+  if (!matchMedia("(hover: none)").matches) return;
   const peak = document.querySelector(".peak"), old = document.getElementById("menu"); if (!peak || !old) return;
-  const T = { "1": { dur: 420, off: 0 }, "2": { dur: 650, off: 150 }, "3": { dur: 420, off: 0 } }[v] || { dur: 420, off: 0 };
+  const T = { dur: 300, off: 0 };
   root.style.setProperty("--cd", T.dur + "ms");
-  const tag = document.createElement("div"); tag.className = "m2tag";
-  tag.textContent = "Menu " + v + " · " + ({ "1": "Sipario", "2": "Sipario lento", "3": "Sipario con montagna" }[v] || ""); document.body.append(tag);
   const cur = document.createElement("div"); cur.className = "cur cur--" + v;
   cur.innerHTML = '<div class="cur__t"></div><div class="cur__b"></div><div class="cur__m" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M3 35 15 10l7 14 4-7 11 18z" fill="#fff" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></svg></div>';
   const nav = document.createElement("nav"); nav.className = "curnav"; nav.setAttribute("aria-label", old.getAttribute("aria-label") || "Menu");
   nav.innerHTML = [...old.querySelectorAll(".menu__in a")].map((a, i) => `<a href="${a.getAttribute("href")}" style="--i:${i}"><small>${String(i + 1).padStart(2, "0")}</small>${a.textContent}</a>`).join("");
   document.body.append(cur, nav);
   const tt = document.querySelector(".tint-t"), tb = document.querySelector(".tint-b");
-  const strips = on => [tt, tb].forEach(el => { if (!el) return; el.style.display = on ? "block" : "none"; el.style.backgroundColor = "#FCE614"; });
+  // colore della sezione ai bordi dello schermo
+  const edge = y => { let el = document.elementFromPoint(innerWidth / 2, y); el = el && el.closest("main > section, main > .ribbons, .hero, footer");
+    if (!el || el.matches(".hero, .ribbons")) return [41, 170, 225];
+    const m = (getComputedStyle(el).backgroundColor.match(/\d+/g) || []).map(Number); return m.length >= 3 && !(m.length > 3 && m[3] === 0) ? m.slice(0, 3) : [41, 170, 225]; };
+  const Y = [252, 230, 20]; let fr = 0;
+  // le barre sfumano gradualmente verso il colore di arrivo, nello stesso tempo del sipario
+  const blend = (fromT, fromB, toT, toB, ms, done) => {
+    cancelAnimationFrame(fr); const t0 = performance.now(); [tt, tb].forEach(el => el && (el.style.display = "block"));
+    const mix = (a, b, e) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * e)).join(",")})`;
+    const step = now => { const p = Math.min(1, (now - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      if (tt) tt.style.backgroundColor = mix(fromT, toT, e); if (tb) tb.style.backgroundColor = mix(fromB, toB, e);
+      if (p < 1) fr = requestAnimationFrame(step); else if (done) done(); };
+    fr = requestAnimationFrame(step); };
+  const strips = on => { if (on) { const a = edge(2), b = edge(innerHeight - 2); blend(a, b, Y, Y, T.dur); }
+    else { blend(Y, Y, edge(2), edge(innerHeight - 2), T.dur, () => [tt, tb].forEach(el => el && (el.style.display = "none"))); } };
   let open = false, busy = 0, timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
@@ -3348,7 +3369,7 @@ if ("IntersectionObserver" in window) {
     if (v === "3") cur.classList.add("hop");
     const pre = v === "3" ? 380 : 170;
     later(() => { if (jump) jump(); }, pre - 40);
-    later(() => strips(false), pre + T.off);
+    later(() => strips(false), pre + 10);
     later(() => { cur.classList.remove("in", "hop"); }, pre);
     later(() => { cur.classList.remove("shown"); root.classList.remove("menu-on"); }, pre + T.dur + 60);
   };

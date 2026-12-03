@@ -1231,34 +1231,25 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
 
 
 
-/* ===== prova menu a sipario ===== */
-.cur,.curnav,.m2tag{display:none}
-@media (hover:none){
-html[data-m2] .m2tag{display:block;position:fixed;left:8px;bottom:calc(var(--sab) + 92px);z-index:500;padding:4px 10px;border:3px solid #000;border-radius:999px;background:#fff;color:#000;font:700 12px/1.2 sans-serif;pointer-events:none}
-html[data-m2] .cur.shown{display:block;position:fixed;inset:0;z-index:56;pointer-events:auto}
-.cur__t,.cur__b{position:absolute;left:0;right:0;height:calc(50% + 2px);background-color:transparent;background-image:linear-gradient(#FCE614,#FCE614);transition:transform var(--cd,420ms) cubic-bezier(.65,0,.35,1)}
-.cur__t{top:0;transform:translateY(-101%);border-bottom:3px solid #000}
-.cur__b{bottom:0;transform:translateY(101%);border-top:3px solid #000}
-.cur.in .cur__t,.cur.in .cur__b{transform:none}
-.cur.in .cur__t{border-bottom-color:transparent;transition:transform var(--cd,420ms) cubic-bezier(.65,0,.35,1),border-color .1s linear var(--cd,420ms)}
-.cur.in .cur__b{border-top-color:transparent;transition:transform var(--cd,420ms) cubic-bezier(.65,0,.35,1),border-color .1s linear var(--cd,420ms)}
-.cur__m{display:none}
-.cur--3 .cur__m{display:block;position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;filter:drop-shadow(5px 5px 0 #000);opacity:0;transform:scale(.3)}
-.cur--3 .cur__m svg{width:100%;height:100%;display:block}
-.cur--3.hop .cur__m{animation:curhop .38s cubic-bezier(.3,1.7,.5,1) forwards}
-.cur--3:not(.in) .cur__m{animation:curout .3s ease-in forwards}
-@keyframes curhop{to{opacity:1;transform:scale(1)}}
-@keyframes curout{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.8)}}
-html[data-m2] .curnav{display:flex;flex-direction:column;justify-content:center;position:fixed;left:var(--gutter);right:var(--gutter);top:calc(18px + var(--sat) + var(--toph,67px) + 14px);bottom:calc(var(--sab) + 80px);z-index:57;pointer-events:none}
-html[data-m2] .curnav.on{pointer-events:auto}
-.curnav a{display:flex;align-items:baseline;gap:12px;padding:5px 0;border-bottom:3px solid #000;color:#000;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,8.4vw,40px);line-height:1.05;opacity:0;transform:translateY(14px);transition:opacity .18s ease,transform .3s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent}
-.curnav a small{font:700 11px/1 sans-serif}
-.curnav.on a{opacity:1;transform:none;transition-delay:calc(var(--i)*30ms)}
-html.cur-open .peak svg path{transform:rotate(180deg)}
-}
+
 
 /* telefono: il vecchio menu non serve più, c'è il sipario */
-@media (hover:none){ #menu{display:none!important} html .cur.shown{display:block;position:fixed;inset:0;z-index:56} html .curnav{display:flex;flex-direction:column;justify-content:center;position:fixed;left:var(--gutter);right:var(--gutter);top:calc(18px + var(--sat) + var(--toph,67px) + 14px);bottom:calc(var(--sab) + 80px);z-index:57;pointer-events:none} html .curnav.on{pointer-events:auto} }
+.cur{display:none}
+@media (hover:none){
+  #menu{display:none!important}
+  .cur.shown{display:block;position:absolute;left:0;right:0;z-index:56;overflow:hidden}
+  .cur__t,.cur__b{position:absolute;left:0;right:0;background:#FCE614;transition:transform var(--cd,300ms) cubic-bezier(.65,0,.35,1)}
+  .cur__t{top:0;height:calc(var(--vy) + var(--vh) / 2 + 2px);transform:translateY(calc(-100% - 4px));border-bottom:3px solid #000}
+  .cur__b{bottom:0;top:calc(var(--vy) + var(--vh) / 2);transform:translateY(calc(100% + 4px));border-top:3px solid #000}
+  .cur.in .cur__t,.cur.in .cur__b{transform:none;border-color:transparent;transition:transform var(--cd,300ms) cubic-bezier(.65,0,.35,1),border-color .1s linear var(--cd,300ms)}
+  .curnav{position:absolute;left:var(--gutter);right:var(--gutter);top:calc(var(--vy) + 18px + var(--sat) + var(--toph,67px) + 14px);height:calc(var(--vh) - 18px - var(--sat) - var(--toph,67px) - 14px - var(--sab) - 80px);display:flex;flex-direction:column;justify-content:center;pointer-events:none;z-index:2}
+  .curnav.on{pointer-events:auto}
+  .curnav a{display:flex;align-items:baseline;gap:12px;padding:5px 0;border-bottom:3px solid #000;color:#000;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,8.4vw,40px);line-height:1.05;opacity:0;transform:translateY(14px);transition:opacity .16s ease,transform .3s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent}
+  .curnav a small{font:700 11px/1 sans-serif}
+  .curnav.on a{opacity:1;transform:none;transition-delay:calc(var(--i)*30ms)}
+  html.cur-open .peak svg path{transform:rotate(180deg)}
+
+}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
 </head>
@@ -3086,12 +3077,12 @@ $$("[data-logo-clone]").forEach(g => { g.innerHTML = $("#hm-art").innerHTML; });
       breath.cancel();
       const r = art.getBoundingClientRect(), l = logo.getBoundingClientRect();
       const k = r.width / l.width, dx = r.left + r.width / 2 - (l.left + l.width / 2), dy = r.top + r.height / 2 - (l.top + l.height / 2);
-      A(logo, [{ rotate: "0deg" }, { rotate: "-10deg", offset: .45 }, { rotate: "0deg" }], { duration: 408 });
-      await A(logo, [{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${dx * .45}px,${dy * .45 - 70}px) scale(${1 - (1 - k) * .55})`, offset: .55 }, { transform: `translate(${dx}px,${dy}px) scale(${k})` }], { duration: 408, easing: "cubic-bezier(.55,0,.25,1)" }).finished; if (over) return;
+      A(logo, [{ rotate: "0deg" }, { rotate: "-10deg", offset: .45 }, { rotate: "0deg" }], { duration: 720 });
+      await A(logo, [{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${dx * .45}px,${dy * .45 - 70}px) scale(${1 - (1 - k) * .55})`, offset: .55 }, { transform: `translate(${dx}px,${dy}px) scale(${k})` }], { duration: 720, easing: "cubic-bezier(.45,0,.2,1)" }).finished; if (over) return;
       // 6. il cielo si chiude sul logo e la pagina appare
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2, big = Math.hypot(innerWidth, innerHeight);
       root.classList.remove("intro-on"); root.classList.add("intro-done");
-      await A(intro, [{ clipPath: `circle(${big}px at ${cx}px ${cy}px)` }, { clipPath: `circle(${r.width * .55}px at ${cx}px ${cy}px)`, offset: .62 }, { clipPath: `circle(0px at ${cx}px ${cy}px)` }], { duration: 312, easing: "ease-in" }).finished;
+      await A(intro, [{ opacity: 1 }, { opacity: 0 }], { duration: 750, easing: "ease-in-out", fill: "forwards" }).finished;
     } catch (err) { /* se qualcosa va storto si salta */ }
     finish();
   })();
@@ -3324,61 +3315,49 @@ if ("IntersectionObserver" in window) {
 
 
 
-/* ---------- Prova menu a sipario su telefono (?menu=1..3) ----------
-   Il giallo entra dai bordi (sopra e sotto) e si chiude al centro; quando esce si apre dal centro verso i bordi.
-   Così i bordi, dove stanno le barre di Safari, sono i primi a diventare gialli e gli ultimi a tornare normali:
-   il ritardo con cui Safari cambia colore alle sue barre resta nascosto dentro l'animazione. */
+/* ---------- Menu a sipario su telefono ----------
+   Il sipario NON è un elemento fisso: fa parte della pagina, nel punto che stai guardando.
+   Le barre di Safari 26 sono di vetro e mostrano in tempo reale quello che c'è sotto,
+   quindi il giallo ci passa sotto insieme al resto, senza ritardi né bande.
+   Quando scegli una sezione il sipario si apre e la pagina scorre fino alla sezione. */
 (() => {
-  const root = document.documentElement, v = "1";
   if (!matchMedia("(hover: none)").matches) return;
-  const peak = document.querySelector(".peak"), old = document.getElementById("menu"); if (!peak || !old) return;
-  const T = { dur: 300, off: 0 };
-  root.style.setProperty("--cd", T.dur + "ms");
-  const cur = document.createElement("div"); cur.className = "cur cur--" + v;
-  cur.innerHTML = '<div class="cur__t"></div><div class="cur__b"></div><div class="cur__m" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M3 35 15 10l7 14 4-7 11 18z" fill="#fff" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></svg></div>';
+  const root = document.documentElement, peak = document.querySelector(".peak"), old = document.getElementById("menu");
+  if (!peak || !old) return;
+  const D = 300;
+  root.style.setProperty("--cd", D + "ms");
+  const cur = document.createElement("div"); cur.className = "cur";
+  cur.innerHTML = '<div class="cur__t"></div><div class="cur__b"></div>';
   const nav = document.createElement("nav"); nav.className = "curnav"; nav.setAttribute("aria-label", old.getAttribute("aria-label") || "Menu");
   nav.innerHTML = [...old.querySelectorAll(".menu__in a")].map((a, i) => `<a href="${a.getAttribute("href")}" style="--i:${i}"><small>${String(i + 1).padStart(2, "0")}</small>${a.textContent}</a>`).join("");
-  document.body.append(cur, nav);
-  const tt = document.querySelector(".tint-t"), tb = document.querySelector(".tint-b");
-  // colore della sezione ai bordi dello schermo
-  const edge = y => { let el = document.elementFromPoint(innerWidth / 2, y); el = el && el.closest("main > section, main > .ribbons, .hero, footer");
-    if (!el || el.matches(".hero, .ribbons")) return [41, 170, 225];
-    const m = (getComputedStyle(el).backgroundColor.match(/\d+/g) || []).map(Number); return m.length >= 3 && !(m.length > 3 && m[3] === 0) ? m.slice(0, 3) : [41, 170, 225]; };
-  const Y = [252, 230, 20]; let fr = 0;
-  // le barre sfumano gradualmente verso il colore di arrivo, nello stesso tempo del sipario
-  const blend = (fromT, fromB, toT, toB, ms, done) => {
-    cancelAnimationFrame(fr); const t0 = performance.now(); [tt, tb].forEach(el => el && (el.style.display = "block"));
-    const mix = (a, b, e) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * e)).join(",")})`;
-    const step = now => { const p = Math.min(1, (now - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      if (tt) tt.style.backgroundColor = mix(fromT, toT, e); if (tb) tb.style.backgroundColor = mix(fromB, toB, e);
-      if (p < 1) fr = requestAnimationFrame(step); else if (done) done(); };
-    fr = requestAnimationFrame(step); };
-  const strips = on => { if (on) { const a = edge(2), b = edge(innerHeight - 2); blend(a, b, Y, Y, T.dur); }
-    else { blend(Y, Y, edge(2), edge(innerHeight - 2), T.dur, () => [tt, tb].forEach(el => el && (el.style.display = "none"))); } };
-  let open = false, busy = 0, timers = [];
+  cur.append(nav); document.body.append(cur);
+  let open = false, timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
-  const doOpen = () => {
-    clear(); open = true; peak.setAttribute("aria-expanded", "true"); root.classList.add("cur-open", "menu-on");
-    strips(true); cur.classList.add("shown"); void cur.offsetWidth; cur.classList.add("in");
-    later(() => nav.classList.add("on"), Math.round(T.dur * .7));
+  const place = () => {
+    const pad = Math.max(innerHeight, screen.height || 0);
+    const top = Math.max(0, scrollY - pad);
+    cur.style.top = top + "px"; cur.style.height = (scrollY - top + innerHeight + pad) + "px";
+    cur.style.setProperty("--vy", (scrollY - top) + "px"); cur.style.setProperty("--vh", innerHeight + "px");
   };
-  const doClose = jump => {
+  const doOpen = () => {
+    clear(); open = true; peak.setAttribute("aria-expanded", "true"); root.classList.add("cur-open");
+    place(); cur.classList.add("shown"); void cur.offsetWidth; cur.classList.add("in");
+    later(() => nav.classList.add("on"), Math.round(D * .6));
+  };
+  const doClose = go => {
     clear(); open = false; peak.setAttribute("aria-expanded", "false"); root.classList.remove("cur-open");
     nav.classList.remove("on");
-    if (v === "3") cur.classList.add("hop");
-    const pre = v === "3" ? 380 : 170;
-    later(() => { if (jump) jump(); }, pre - 40);
-    later(() => strips(false), pre + 10);
-    later(() => { cur.classList.remove("in", "hop"); }, pre);
-    later(() => { cur.classList.remove("shown"); root.classList.remove("menu-on"); }, pre + T.dur + 60);
+    later(() => cur.classList.remove("in"), 120);
+    later(() => { cur.classList.remove("shown"); if (go) go(); }, 120 + D + 20);
   };
   peak.addEventListener("click", e => { e.stopImmediatePropagation(); e.preventDefault(); open ? doClose() : doOpen(); }, true);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && open) doClose(); });
   document.addEventListener("touchmove", e => { if (open) e.preventDefault(); }, { passive: false });
+  addEventListener("resize", () => { if (open) place(); });
   nav.querySelectorAll("a").forEach(a => a.addEventListener("click", e => {
     e.preventDefault(); if (!open) return; const t = document.querySelector(a.getAttribute("href"));
-    doClose(() => { if (!t) return; const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0; window.scrollTo({ top: Math.round(t.getBoundingClientRect().top + scrollY - mt), behavior: "instant" }); });
+    doClose(() => { if (!t) return; const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0; window.scrollTo({ top: Math.round(t.getBoundingClientRect().top + scrollY - mt), behavior: "smooth" }); });
   }));
 })();
 

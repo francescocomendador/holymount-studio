@@ -3349,8 +3349,8 @@ if ("IntersectionObserver" in window) {
   const doClose = go => {
     clear(); open = false; peak.setAttribute("aria-expanded", "false"); root.classList.remove("cur-open","cur-bg");
     nav.classList.remove("on");
-    later(() => cur.classList.remove("in"), 120);
-    later(() => { cur.classList.remove("shown"); if (go) go(); }, 120 + D + 20);
+    later(() => cur.classList.remove("in"), 270);
+    later(() => { cur.classList.remove("shown"); if (go) go(); }, 270 + D + 20);
   };
   peak.addEventListener("click", e => { e.stopImmediatePropagation(); e.preventDefault(); open ? doClose() : doOpen(); }, true);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && open) doClose(); });

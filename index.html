@@ -1230,47 +1230,32 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
 .vbox__in--yt::after{content:"";position:absolute;inset:0;background:#000;z-index:1;pointer-events:none;transition:opacity .5s ease}
 .vbox__in--yt.ytgo::after{opacity:0}
 
-/* ===== prova nuovi menu ===== */
-.m2,.m2dim,.m2tag{display:none}
+
+
+/* ===== prova menu a sipario ===== */
+.cur,.curnav,.m2tag{display:none}
 @media (hover:none){
 html[data-m2] .m2tag{display:block;position:fixed;left:8px;bottom:calc(var(--sab) + 92px);z-index:500;padding:4px 10px;border:3px solid #000;border-radius:999px;background:#fff;color:#000;font:700 12px/1.2 sans-serif;pointer-events:none}
-html[data-m2] .m2{display:block;position:fixed;z-index:58;left:var(--gutter);right:var(--gutter);top:calc(18px + var(--sat) + var(--toph,67px) + 10px);pointer-events:none;visibility:hidden}
-html[data-m2] .m2.on{pointer-events:auto;visibility:visible}
-html[data-m2] .m2dim{display:block;position:fixed;inset:0;z-index:55;background-color:transparent;background-image:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38));opacity:0;pointer-events:none;transition:opacity .25s ease}
-html[data-m2] .m2dim.on{opacity:1;pointer-events:auto}
-.m2__in{display:grid}
-.m2 a{display:flex;align-items:baseline;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--font-display);font-weight:700;-webkit-tap-highlight-color:transparent}
-.m2 a small{font:700 11px/1 var(--font-body,sans-serif);opacity:.6}
-/* 1 scheda */
-.m2--1 .m2__in{background:var(--sun);border:var(--line) solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:10px 18px 14px;clip-path:inset(0 0 100% 0 round 24px);transition:clip-path .38s cubic-bezier(.2,.9,.25,1)}
-.m2--1.on .m2__in{clip-path:inset(-10px -12px -12px -10px round 24px)}
-.m2--1 a{font-size:30px;padding:7px 0;border-bottom:3px solid var(--ink);opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1)}
-.m2--1 a:last-child{border-bottom:0}
-.m2--1.on a{opacity:1;transform:none;transition-delay:calc(var(--i)*28ms + 80ms)}
-/* 2 dal basso */
-html[data-m2] .m2--2{top:auto;bottom:calc(var(--sab) + 84px)}
-.m2--2 .m2__in{background:var(--sun);border:var(--line) solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);padding:8px 18px;transform:translateY(calc(100% + 140px));transition:transform .42s cubic-bezier(.25,1.25,.4,1)}
-.m2--2.on .m2__in{transform:none}
-.m2--2 a{font-size:24px;padding:6px 0;border-bottom:3px solid var(--ink)}
-.m2--2 a:last-child{border-bottom:0}
-/* 3 bolla dal bottone */
-.m2--3 .m2__in{background:var(--sun);border:var(--line) solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);padding:10px 18px 14px;clip-path:circle(0 at calc(100% - 30px) -40px);transition:clip-path .5s cubic-bezier(.6,0,.2,1)}
-.m2--3.on .m2__in{clip-path:circle(160% at calc(100% - 30px) -40px)}
-.m2--3 a{font-size:30px;padding:7px 0;border-bottom:3px solid var(--ink)}
-.m2--3 a:last-child{border-bottom:0}
-/* 4 sticker */
-.m2--4 .m2__in{display:flex;flex-wrap:wrap;gap:12px 10px;justify-content:center;padding-top:16px}
-.m2--4 a{font-size:24px;padding:10px 18px;background:var(--c);border:var(--line) solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);transform:scale(0) rotate(var(--r));transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
-.m2--4 a small{display:none}
-.m2--4.on a{transform:scale(1) rotate(var(--r));transition-delay:calc(var(--i)*35ms)}
-/* 5 barra che si allarga */
-html[data-m2] .m2--5{top:calc(18px + var(--sat) + var(--toph,67px) - 26px);z-index:59}
-.m2--5 .m2__in{background:#fff;border:var(--line) solid var(--ink);border-top:0;border-radius:0 0 26px 26px;box-shadow:5px 5px 0 var(--ink);padding:34px 18px 12px;transform:translateY(-105%);transition:transform .4s cubic-bezier(.25,1.2,.4,1)}
-.m2--5.on .m2__in{transform:none}
-.m2--5 a{font-size:26px;padding:7px 0;border-bottom:3px dashed var(--ink)}
-.m2--5 a:last-child{border-bottom:0}
-.m2--5 a::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--ink);flex:none;align-self:center}
-html.m2-open .peak svg path{transform:rotate(180deg)}
+html[data-m2] .cur.shown{display:block;position:fixed;inset:0;z-index:56;pointer-events:auto}
+.cur__t,.cur__b{position:absolute;left:0;right:0;height:calc(50% + 2px);background-color:transparent;background-image:linear-gradient(#FCE614,#FCE614);transition:transform var(--cd,420ms) cubic-bezier(.65,0,.35,1)}
+.cur__t{top:0;transform:translateY(-101%);border-bottom:3px solid #000}
+.cur__b{bottom:0;transform:translateY(101%);border-top:3px solid #000}
+.cur.in .cur__t,.cur.in .cur__b{transform:none}
+.cur.in .cur__t{border-bottom-color:transparent;transition:transform var(--cd,420ms) cubic-bezier(.65,0,.35,1),border-color .1s linear var(--cd,420ms)}
+.cur.in .cur__b{border-top-color:transparent;transition:transform var(--cd,420ms) cubic-bezier(.65,0,.35,1),border-color .1s linear var(--cd,420ms)}
+.cur__m{display:none}
+.cur--3 .cur__m{display:block;position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;filter:drop-shadow(5px 5px 0 #000);opacity:0;transform:scale(.3)}
+.cur--3 .cur__m svg{width:100%;height:100%;display:block}
+.cur--3.hop .cur__m{animation:curhop .38s cubic-bezier(.3,1.7,.5,1) forwards}
+.cur--3:not(.in) .cur__m{animation:curout .3s ease-in forwards}
+@keyframes curhop{to{opacity:1;transform:scale(1)}}
+@keyframes curout{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.8)}}
+html[data-m2] .curnav{display:flex;flex-direction:column;justify-content:center;position:fixed;left:var(--gutter);right:var(--gutter);top:calc(18px + var(--sat) + var(--toph,67px) + 14px);bottom:calc(var(--sab) + 80px);z-index:57;pointer-events:none}
+html[data-m2] .curnav.on{pointer-events:auto}
+.curnav a{display:flex;align-items:baseline;gap:12px;padding:5px 0;border-bottom:3px solid #000;color:#000;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,8.4vw,40px);line-height:1.05;opacity:0;transform:translateY(14px);transition:opacity .18s ease,transform .3s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent}
+.curnav a small{font:700 11px/1 sans-serif}
+.curnav.on a{opacity:1;transform:none;transition-delay:calc(var(--i)*30ms)}
+html.cur-open .peak svg path{transform:rotate(180deg)}
 }
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "addressLocality": "Roma", "addressCountry": "IT"}, "areaServed": ["Roma", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "00:30"}], "sameAs": ["https://www.instagram.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo preciso te lo mandiamo quando prenoti."}}]}]</script>
@@ -3329,34 +3314,50 @@ if ("IntersectionObserver" in window) {
 (() => { const t = $(".top"); if (!t) return; const set = () => document.documentElement.style.setProperty("--toph", t.offsetHeight + "px"); set(); if ("ResizeObserver" in window) new ResizeObserver(set).observe(t); addEventListener("load", set); })();
 
 
-/* ---------- Prova nuovi menu su telefono (?menu=1..5): nessuno tocca i bordi dello schermo ---------- */
+
+/* ---------- Prova menu a sipario su telefono (?menu=1..3) ----------
+   Il giallo entra dai bordi (sopra e sotto) e si chiude al centro; quando esce si apre dal centro verso i bordi.
+   Così i bordi, dove stanno le barre di Safari, sono i primi a diventare gialli e gli ultimi a tornare normali:
+   il ritardo con cui Safari cambia colore alle sue barre resta nascosto dentro l'animazione. */
 (() => {
   const root = document.documentElement, v = root.getAttribute("data-m2");
   if (!v || !matchMedia("(hover: none)").matches) return;
   const peak = document.querySelector(".peak"), old = document.getElementById("menu"); if (!peak || !old) return;
-  const tag = document.createElement("div"); tag.className = "m2tag"; tag.textContent = "Menu " + v; document.body.append(tag);
-  const names = ["", "Scheda", "Dal basso", "Bolla", "Sticker", "Barra che si allarga"];
-  tag.textContent = "Menu " + v + " · " + names[+v];
-  const dim = document.createElement("div"); dim.className = "m2dim"; document.body.append(dim);
-  const nav = document.createElement("nav"); nav.className = "m2 m2--" + v; nav.setAttribute("aria-label", old.getAttribute("aria-label") || "Menu");
-  const cols = ["var(--sun)", "var(--sky)", "#B6A8FF", "#9BE7C0", "#FFA24C", "#fff", "var(--sun)", "var(--sky)", "#9BE7C0"];
-  const links = [...old.querySelectorAll(".menu__in a")];
-  nav.innerHTML = '<div class="m2__in">' + links.map((a, i) =>
-    `<a href="${a.getAttribute("href")}" style="--i:${i};--c:${cols[i % cols.length]};--r:${((i * 37) % 9) - 4}deg"><small>${String(i + 1).padStart(2, "0")}</small><span>${a.textContent}</span></a>`).join("") + "</div>";
-  document.body.append(nav);
-  let open = false;
-  const set = o => {
-    open = o; nav.classList.toggle("on", o); dim.classList.toggle("on", o); root.classList.toggle("m2-open", o);
-    peak.setAttribute("aria-expanded", String(o));
+  const T = { "1": { dur: 420, off: 0 }, "2": { dur: 650, off: 150 }, "3": { dur: 420, off: 0 } }[v] || { dur: 420, off: 0 };
+  root.style.setProperty("--cd", T.dur + "ms");
+  const tag = document.createElement("div"); tag.className = "m2tag";
+  tag.textContent = "Menu " + v + " · " + ({ "1": "Sipario", "2": "Sipario lento", "3": "Sipario con montagna" }[v] || ""); document.body.append(tag);
+  const cur = document.createElement("div"); cur.className = "cur cur--" + v;
+  cur.innerHTML = '<div class="cur__t"></div><div class="cur__b"></div><div class="cur__m" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M3 35 15 10l7 14 4-7 11 18z" fill="#fff" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></svg></div>';
+  const nav = document.createElement("nav"); nav.className = "curnav"; nav.setAttribute("aria-label", old.getAttribute("aria-label") || "Menu");
+  nav.innerHTML = [...old.querySelectorAll(".menu__in a")].map((a, i) => `<a href="${a.getAttribute("href")}" style="--i:${i}"><small>${String(i + 1).padStart(2, "0")}</small>${a.textContent}</a>`).join("");
+  document.body.append(cur, nav);
+  const tt = document.querySelector(".tint-t"), tb = document.querySelector(".tint-b");
+  const strips = on => [tt, tb].forEach(el => { if (!el) return; el.style.display = on ? "block" : "none"; el.style.backgroundColor = "#FCE614"; });
+  let open = false, busy = 0, timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const doOpen = () => {
+    clear(); open = true; peak.setAttribute("aria-expanded", "true"); root.classList.add("cur-open", "menu-on");
+    strips(true); cur.classList.add("shown"); void cur.offsetWidth; cur.classList.add("in");
+    later(() => nav.classList.add("on"), Math.round(T.dur * .7));
   };
-  peak.addEventListener("click", e => { e.stopImmediatePropagation(); e.preventDefault(); set(!open); }, true);
-  dim.addEventListener("click", () => set(false));
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && open) set(false); });
-  document.addEventListener("touchmove", e => { if (open && !nav.contains(e.target)) e.preventDefault(); }, { passive: false });
+  const doClose = jump => {
+    clear(); open = false; peak.setAttribute("aria-expanded", "false"); root.classList.remove("cur-open");
+    nav.classList.remove("on");
+    if (v === "3") cur.classList.add("hop");
+    const pre = v === "3" ? 380 : 170;
+    later(() => { if (jump) jump(); }, pre - 40);
+    later(() => strips(false), pre + T.off);
+    later(() => { cur.classList.remove("in", "hop"); }, pre);
+    later(() => { cur.classList.remove("shown"); root.classList.remove("menu-on"); }, pre + T.dur + 60);
+  };
+  peak.addEventListener("click", e => { e.stopImmediatePropagation(); e.preventDefault(); open ? doClose() : doOpen(); }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && open) doClose(); });
+  document.addEventListener("touchmove", e => { if (open) e.preventDefault(); }, { passive: false });
   nav.querySelectorAll("a").forEach(a => a.addEventListener("click", e => {
-    e.preventDefault(); const t = document.querySelector(a.getAttribute("href")); set(false); if (!t) return;
-    const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
-    setTimeout(() => window.scrollTo({ top: Math.round(t.getBoundingClientRect().top + scrollY - mt), behavior: "smooth" }), 140);
+    e.preventDefault(); if (!open) return; const t = document.querySelector(a.getAttribute("href"));
+    doClose(() => { if (!t) return; const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0; window.scrollTo({ top: Math.round(t.getBoundingClientRect().top + scrollY - mt), behavior: "instant" }); });
   }));
 })();
 

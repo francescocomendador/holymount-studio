@@ -3332,7 +3332,7 @@ if ("IntersectionObserver" in window) {
   const nav = document.createElement("nav"); nav.className = "curnav"; nav.setAttribute("aria-label", old.getAttribute("aria-label") || "Menu");
   nav.innerHTML = [...old.querySelectorAll(".menu__in a")].map((a, i) => `<a href="${a.getAttribute("href")}" style="--i:${i}"><small>${String(i + 1).padStart(2, "0")}</small>${a.textContent}</a>`).join("");
   cur.append(nav); document.body.append(cur);
-  let open = false, timers = [];
+  let open = false, nudged = false, timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
   const place = () => {
@@ -3343,14 +3343,17 @@ if ("IntersectionObserver" in window) {
   };
   const doOpen = () => {
     clear(); open = true; peak.setAttribute("aria-expanded", "true"); root.classList.add("cur-open","cur-bg");
+    /* in cima alla pagina Safari colora le barre con lo sfondo e in ritardo;
+       1 pixel più giù le barre mostrano dal vivo quello che c'è sotto (il giallo) */
+    nudged = scrollY < 1; if (nudged) window.scrollTo(0, 1);
     place(); cur.classList.add("shown"); void cur.offsetWidth; cur.classList.add("in");
     later(() => nav.classList.add("on"), Math.round(D * .6));
   };
   const doClose = go => {
     clear(); open = false; peak.setAttribute("aria-expanded", "false"); root.classList.remove("cur-open","cur-bg");
     nav.classList.remove("on");
-    later(() => cur.classList.remove("in"), 270);
-    later(() => { cur.classList.remove("shown"); if (go) go(); }, 270 + D + 20);
+    later(() => cur.classList.remove("in"), 120);
+    later(() => { cur.classList.remove("shown"); if (go) go(); else if (nudged && scrollY <= 1) window.scrollTo(0, 0); nudged = false; }, 120 + D + 20);
   };
   peak.addEventListener("click", e => { e.stopImmediatePropagation(); e.preventDefault(); open ? doClose() : doOpen(); }, true);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && open) doClose(); });

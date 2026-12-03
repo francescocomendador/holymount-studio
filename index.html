@@ -2213,10 +2213,10 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
 <dialog class="legal" id="privacy" aria-labelledby="priv-title"><div class="legal__box"><button class="legal__x btn" type="button" data-close data-i18n-attr="aria-label:priv.close" aria-label="Chiudi">×</button><h2 id="priv-title" class="display" data-i18n="priv.title">Informativa privacy e cookie</h2><div data-i18n-html="priv.body"><p>Ultimo aggiornamento: dicembre 2026.</p>
 <h3>Titolare del trattamento</h3><p>Holymount Studio, Roma (Montesacro) · <a href="mailto:holymountstudio141@gmail.com">holymountstudio141@gmail.com</a> · P.IVA 17691131001</p>
 <h3>Quali dati trattiamo</h3><p>Solo quelli che inserisci nel modulo di preventivo: nome, email, telefono (facoltativo), servizio richiesto, descrizione del progetto, link ai file e note.</p>
-<h3>Come funziona il modulo</h3><p>Quando invii il modulo, la richiesta viene spedita al nostro indirizzo email tramite il servizio FormSubmit (formsubmit.co), che la recapita a noi. Se l’invio automatico non è disponibile, ti proponiamo di mandare lo stesso messaggio con la tua app di email o WhatsApp, oppure di copiarlo.</p>
+<h3>Come funziona il modulo</h3><p>Quando invii il modulo, la richiesta viene spedita al nostro indirizzo email tramite il servizio Web3Forms (web3forms.com), che la recapita a noi; se non risponde, usiamo come riserva FormSubmit (formsubmit.co). Se l’invio automatico non è disponibile, ti proponiamo di mandare lo stesso messaggio con la tua app di email o WhatsApp, oppure di copiarlo.</p>
 <h3>Perché e su quale base</h3><p>Per risponderti e preparare il preventivo che hai chiesto (art. 6.1.b GDPR, misure precontrattuali su tua richiesta) e, se lavoriamo insieme, per eseguire il servizio e adempiere agli obblighi di legge, anche fiscali (art. 6.1.b e 6.1.c). Il consenso che ti chiediamo nel modulo serve a confermare che hai letto questa informativa.</p>
 <h3>Quanto li conserviamo</h3><p>Per il tempo necessario a risponderti e a gestire il lavoro, e comunque non oltre 24 mesi dall’ultimo contatto, salvo obblighi di legge che richiedano di più (per esempio la conservazione dei documenti fiscali).</p>
-<h3>A chi vanno</h3><p>Li vedono i componenti dello studio e il servizio che recapita il modulo (FormSubmit) o quello che usi tu per scriverci (per esempio Gmail o WhatsApp), che possono trattarli anche fuori dallo Spazio Economico Europeo, secondo le proprie garanzie. Non li vendiamo e non li diffondiamo.</p>
+<h3>A chi vanno</h3><p>Li vedono i componenti dello studio e i servizi che recapitano il modulo (Web3Forms e, di riserva, FormSubmit) o quello che usi tu per scriverci (per esempio Gmail o WhatsApp), che possono trattarli anche fuori dallo Spazio Economico Europeo, secondo le proprie garanzie. Non li vendiamo e non li diffondiamo.</p>
 <h3>Cookie e strumenti esterni</h3><p>Il sito non usa cookie di profilazione né strumenti di analisi e salva nel tuo browser, solo sul tuo dispositivo, la lingua scelta. I video di Vimeo e YouTube partono da soli, senza audio, quando la sezione compare sullo schermo. Vimeo è caricato con la modalità “do not track” e YouTube con la modalità di privacy avanzata (youtube-nocookie.com): i due servizi possono comunque raccogliere alcuni dati tecnici secondo le loro informative. I link verso Spotify, Instagram, Facebook, Google Maps e Commando Creativo portano su siti di terzi, con le loro informative.</p>
 <h3>I tuoi diritti</h3><p>Puoi chiederci accesso, rettifica, cancellazione, limitazione, opposizione e portabilità dei dati (artt. 15–22 GDPR) e revocare il consenso in ogni momento, scrivendo all’indirizzo email qui sopra. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p></div></div></dialog>
 
@@ -2231,6 +2231,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const PHONE_WA = "393485652052";
 const EMAIL = "holymountstudio141@gmail.com";
 const EMAIL_CC = "francescocomendador@gmail.com";
+const W3F_KEYS = ["092efd69-bc84-4bd4-b9bf-ffb24e3c4010", "b39c0ca4-ba98-4b21-a689-2c2e8a0017aa"]; /* Web3Forms: una chiave per destinatario (studio, Francesco) */
 
 /* ---------- Testi: l’italiano si legge dalla pagina, qui sotto l’inglese e le frasi generate ---------- */
 const T = {
@@ -2446,7 +2447,7 @@ const T = {
     "foot.when": "When", "foot.when1": "Every day", "foot.when2": "11am – 12:30am", "foot.follow": "Follow us",
     "foot.vat": "VAT no. 17691131001", "foot.privacy": "Privacy and cookies",
     "priv.title": "Privacy and cookie notice", "priv.close": "Close",
-    "priv.body": "<p>Last updated: December 2026.</p>\n<h3>Data controller</h3><p>Holymount Studio, Rome (Montesacro) · <a href=\"mailto:holymountstudio141@gmail.com\">holymountstudio141@gmail.com</a> · VAT no. 17691131001</p>\n<h3>What data we process</h3><p>Only what you enter in the quote form: name, email, phone (optional), requested service, project description, file links and notes.</p>\n<h3>How the form works</h3><p>When you submit the form, your request is sent to our email address through the FormSubmit service (formsubmit.co), which delivers it to us. If automatic sending is not available, we offer you to send the same message with your email or WhatsApp app, or to copy it.</p>\n<h3>Why and on what basis</h3><p>To reply and prepare the quote you asked for (Art. 6.1.b GDPR, pre-contractual steps at your request) and, if we work together, to deliver the service and meet legal obligations, including tax (Art. 6.1.b and 6.1.c). The consent we ask for in the form confirms that you have read this notice.</p>\n<h3>How long we keep it</h3><p>As long as needed to reply and handle the job, and in any case no longer than 24 months after the last contact, unless the law requires more (for example tax records).</p>\n<h3>Who receives it</h3><p>The members of the studio, and the service that delivers the form (FormSubmit) or the one you use to write to us (for example Gmail or WhatsApp), which may process it outside the European Economic Area under their own safeguards. We do not sell or publish it.</p>\n<h3>Cookies and external tools</h3><p>The site uses no tracking cookies or analytics and stores your chosen language in your browser, on your device only. Vimeo and YouTube videos start on their own, muted, when the section comes into view. Vimeo is loaded with “do not track” on and YouTube in privacy-enhanced mode (youtube-nocookie.com): both services may still collect some technical data under their own policies. Links to Spotify, Instagram, Facebook, Google Maps and Commando Creativo lead to third-party sites with their own policies.</p>\n<h3>Your rights</h3><p>You can ask for access, correction, deletion, restriction, objection and portability of your data (Arts. 15–22 GDPR) and withdraw consent at any time by writing to the email above. You can also lodge a complaint with the Italian Data Protection Authority (garanteprivacy.it).</p>"
+    "priv.body": "<p>Last updated: December 2026.</p>\n<h3>Data controller</h3><p>Holymount Studio, Rome (Montesacro) · <a href=\"mailto:holymountstudio141@gmail.com\">holymountstudio141@gmail.com</a> · VAT no. 17691131001</p>\n<h3>What data we process</h3><p>Only what you enter in the quote form: name, email, phone (optional), requested service, project description, file links and notes.</p>\n<h3>How the form works</h3><p>When you submit the form, your request is sent to our email address through the Web3Forms service (web3forms.com), which delivers it to us; if it does not respond, we use FormSubmit (formsubmit.co) as a backup. If automatic sending is not available, we offer you to send the same message with your email or WhatsApp app, or to copy it.</p>\n<h3>Why and on what basis</h3><p>To reply and prepare the quote you asked for (Art. 6.1.b GDPR, pre-contractual steps at your request) and, if we work together, to deliver the service and meet legal obligations, including tax (Art. 6.1.b and 6.1.c). The consent we ask for in the form confirms that you have read this notice.</p>\n<h3>How long we keep it</h3><p>As long as needed to reply and handle the job, and in any case no longer than 24 months after the last contact, unless the law requires more (for example tax records).</p>\n<h3>Who receives it</h3><p>The members of the studio, and the services that deliver the form (Web3Forms and, as a backup, FormSubmit) or the one you use to write to us (for example Gmail or WhatsApp), which may process it outside the European Economic Area under their own safeguards. We do not sell or publish it.</p>\n<h3>Cookies and external tools</h3><p>The site uses no tracking cookies or analytics and stores your chosen language in your browser, on your device only. Vimeo and YouTube videos start on their own, muted, when the section comes into view. Vimeo is loaded with “do not track” on and YouTube in privacy-enhanced mode (youtube-nocookie.com): both services may still collect some technical data under their own policies. Links to Spotify, Instagram, Facebook, Google Maps and Commando Creativo lead to third-party sites with their own policies.</p>\n<h3>Your rights</h3><p>You can ask for access, correction, deletion, restriction, objection and portability of your data (Arts. 15–22 GDPR) and withdraw consent at any time by writing to the email above. You can also lodge a complaint with the Italian Data Protection Authority (garanteprivacy.it).</p>"
   }
 };
 // Read the Italian strings straight from the page so the two never drift apart
@@ -2942,7 +2943,7 @@ const form = (() => {
      e non rimandiamo mai dopo un'attesa lunga (partirebbero mail doppie). Si riprova solo se l'errore è immediato.
      Copia a Francesco con _cc; al secondo tentativo si toglie la copia, perché la mail principale conta di più. */
   let lastErr = "";
-  async function send(onSlow) {
+  async function sendFS(onSlow) {
     const v = n => f[n].value.trim();
     const svc = f.service.value ? f.service.options[f.service.selectedIndex].textContent : "";
     const who = v("artist") || v("name");
@@ -2975,6 +2976,36 @@ const form = (() => {
       }
       return false;
     } finally { clearTimeout(slowT); }
+  }
+  /* Invio principale: Web3Forms, una richiesta per destinatario in parallelo (di solito 1-3 s).
+     Basta che una arrivi. Solo se falliscono entrambe si passa a FormSubmit (più lento) come riserva. */
+  async function send(onSlow) {
+    const v = n => f[n].value.trim();
+    const svc = f.service.value ? f.service.options[f.service.selectedIndex].textContent : "";
+    const who = v("artist") || v("name");
+    const rows = [["Nome", v("name")], ["Nome d'arte", v("artist")], ["Email", v("email")], ["Telefono", v("phone")], ["Servizio", svc],
+      ["Genere", v("genre")], ["Link al brano", fixUrl(v("track"))], ["Link ai file", fixUrl(v("files"))]].filter(r => r[1]).map(r => r[0] + ": " + r[1]);
+    const text = rows.join("\n") + (v("message") ? "\n\nMessaggio:\n" + v("message") : "");
+    const slowT = setTimeout(() => onSlow && onSlow(), 20000);
+    const one = async key => {
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 25000);
+      try {
+        const r = await fetch("https://api.web3forms.com/submit", { method: "POST", signal: ctl.signal,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: key, subject: t("msg.subject") + (who ? ` – ${who}` : ""), from_name: "Sito Holymount",
+            name: v("name"), email: v("email"), message: text }) });
+        let j = null; try { j = await r.json(); } catch (e) {}
+        if (r.ok && j && j.success) return true;
+        lastErr = "Web3Forms HTTP " + r.status + (j && j.message ? " · " + String(j.message).slice(0, 80) : "");
+      } catch (e) { lastErr = e && e.name === "AbortError" ? "Web3Forms timeout" : "rete: " + (e && e.message || e); }
+      finally { clearTimeout(to); }
+      console.warn("invio", lastErr); return false;
+    };
+    try {
+      const res = await Promise.all(W3F_KEYS.map(one));
+      if (res.some(Boolean)) return true;
+    } finally { clearTimeout(slowT); }
+    return sendFS(onSlow);
   }
   function compose() {
     const v = n => f[n].value.trim();

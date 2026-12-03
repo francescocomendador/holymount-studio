@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://holymount-studio.vercel.app/sitemap.xml
+Sitemap: https://holymountstudio.com/sitemap.xml

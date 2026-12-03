@@ -1011,6 +1011,8 @@ html{background:#29AAE1}
 
 /* Fix scroll mobile + linea blu + footer */
 @media (hover:none){html{scroll-behavior:auto}}
+/* Footer: una colonna fino a 559px, così l’email non esce dallo schermo sui telefoni grandi (430px) */
+@media (max-width:559px){.foot__grid{grid-template-columns:1fr}}
 @media (max-width:700px){.ribbons{margin-bottom:-2px}.foot__word canvas{inset:0;width:100%;height:100%}.foot__word{margin-inline:0}}
 /* Vieni in studio, laptop */
 @media (min-width:901px){

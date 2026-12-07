@@ -1065,7 +1065,9 @@ html{background:#29AAE1}
 }
 
 /* round 25 */
-@media (hover:hover) and (pointer:fine){html{scroll-behavior:smooth}}
+/* scorrimento verso le sezioni: gestito in JS (glide), più calmo */
+main{transition:opacity .22s ease}
+html.glide-fade main{opacity:0}
 #mix-master{padding-top:clamp(20px,3vw,44px)!important}
 
 /* round 26 */
@@ -2247,6 +2249,62 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
 (() => {
 "use strict";
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ---------- Scorrimento morbido verso le sezioni ----------
+   - mai una corsa veloce su tutto il sito: se la sezione è lontana si salta vicino
+     (sotto il menu che copre, oppure con una breve dissolvenza) e si arriva piano
+   - la posizione d'arrivo si ricalcola a ogni fotogramma, così se qualcosa sopra cambia
+     altezza durante il viaggio non c'è lo scatto finale */
+const glide = (() => {
+  let raf = 0, tok = 0;
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; tok++; document.documentElement.classList.remove("glide-fade"); };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(ev => addEventListener(ev, e => { if (raf && e.isTrusted) stop(); }, { passive: true }));
+  const dest = t => { const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    return Math.max(0, Math.min(max, Math.round(t.getBoundingClientRect().top + scrollY - mt))); };
+  const jump = y => window.scrollTo({ top: y, behavior: "instant" });
+  const ease = (k, out) => out ? 1 - Math.pow(1 - k, 3) : (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const run = (t, out) => {
+    const my = ++tok, y0 = scrollY, d0 = Math.abs(dest(t) - y0);
+    const dur = Math.round(Math.min(1150, Math.max(650, 480 + d0 * .55)));
+    /* il tempo avanza al massimo di 34 ms per fotogramma: se un fotogramma è lento
+       (immagini che si caricano dopo il salto) non c'è un balzo, si rallenta e basta */
+    let el = 0, last = 0, wait = out ? 2 : 0;
+    const step = now => {
+      if (my !== tok) return;
+      if (wait > 0) { wait--; last = now; raf = requestAnimationFrame(step); return; }
+      el += last ? Math.min(34, now - last) : 16; last = now;
+      const k = Math.min(1, el / dur), y = dest(t);
+      jump(Math.round(y0 + (y - y0) * ease(k, out)));
+      if (k < 1) raf = requestAnimationFrame(step); else raf = 0;
+    };
+    raf = requestAnimationFrame(step);
+  };
+  /* covered = la pagina è nascosta (menu aperto): il salto non si vede */
+  return (t, covered) => {
+    if (!t) return; stop();
+    const y = dest(t), d = y - scrollY, far = innerHeight * .75;
+    if (RM) { jump(y); return; }
+    if (Math.abs(d) <= innerHeight * 1.3) { run(t, covered); return; }
+    const pre = () => jump(dest(t) - Math.sign(d) * far);
+    if (covered) { pre(); run(t, true); return; }
+    const my = tok, root = document.documentElement;
+    root.classList.add("glide-fade");
+    setTimeout(() => { if (my !== tok) return; pre(); root.classList.remove("glide-fade"); run(t, true); }, 230);
+  };
+})();
+window.hmGlide = glide;
+/* tutti i link interni (bottoni, logo, ecc.) usano lo stesso scorrimento */
+document.addEventListener("click", e => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || a.closest("#menu, .curnav") || a.classList.contains("skip")) return;
+  const h = a.getAttribute("href"); if (h.length < 2) return;
+  let t; try { t = document.querySelector(h); } catch (_) { return; }
+  if (!t || t.tagName === "DIALOG") return;
+  e.preventDefault(); glide(t, false);
+  if (history.replaceState) try { history.replaceState(null, "", h); } catch (_) {}
+});
+
 const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -3145,16 +3203,14 @@ const spy = (() => {
   links.forEach(a => a.addEventListener("click", e => {
     const id = a.getAttribute("href"), t = id && id[0] === "#" && document.querySelector(id);
     if (!t) { setOpen(false); return; }
-    if (matchMedia("(hover:hover) and (pointer:fine)").matches) { setOpen(false); return; }
+    if (matchMedia("(hover:hover) and (pointer:fine)").matches) { e.preventDefault(); setOpen(false); glide(t, true); return; }
     e.preventDefault();
     if (menu.classList.contains("leaving")) return;
     menu.classList.add("leaving");
     { const tt = document.querySelector(".tint-t"), tb = document.querySelector(".tint-b"); [tt, tb].forEach(el => el && (el.style.display = "none"));
       menu.classList.add("closing"); document.documentElement.classList.remove("menu-on"); menu._glassAt = performance.now(); }
     setTimeout(() => {
-      const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
-      const y = Math.round(t.getBoundingClientRect().top + scrollY - mt);
-      window.scrollTo({ top: y, behavior: "instant" });
+      glide(t, true);
       setTimeout(() => setOpen(false), 280);
     }, 200);
   }));
@@ -3551,7 +3607,7 @@ if ("IntersectionObserver" in window) {
   addEventListener("resize", () => { if (open) place(); });
   nav.querySelectorAll("a").forEach(a => a.addEventListener("click", e => {
     e.preventDefault(); if (!open) return; const t = document.querySelector(a.getAttribute("href"));
-    doClose(() => { if (!t) return; const mt = parseFloat(getComputedStyle(t).scrollMarginTop) || 0; window.scrollTo({ top: Math.round(t.getBoundingClientRect().top + scrollY - mt), behavior: "smooth" }); });
+    doClose(() => { if (t) glide(t, false); });
   }));
 })();
 

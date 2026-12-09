@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/S", "destination": "/?utm_source=adesivo&utm_medium=qr", "permanent": false },
+    { "source": "/s", "destination": "/?utm_source=adesivo&utm_medium=qr", "permanent": false }
+  ]
+}

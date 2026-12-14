@@ -1065,20 +1065,6 @@ html{background:#29AAE1}
 }
 
 /* round 25 */
-/* Cover dei lavori: grandi, in fila, a scorrimento laterale */
-.rail{position:relative;--cw:clamp(250px,76vw,440px);--bleed:var(--gutter)}
-@media(min-width:701px){.rail{--cw:clamp(300px,34vw,440px)}}
-.rail .works{display:flex!important;gap:clamp(18px,2.2vw,32px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;
-  margin-inline:calc(var(--bleed) * -1);padding:12px var(--bleed) 18px;scroll-padding-inline:var(--bleed)}
-.rail .works::-webkit-scrollbar{display:none}
-.rail .works>li{flex:0 0 var(--cw);scroll-snap-align:start}
-.rail .gal__nav{top:calc(12px + var(--cw) / 2)}
-.rail__prev{left:-23px}.rail__next{right:-23px}
-@media(max-width:1100px){.rail__prev{left:-8px}.rail__next{right:-8px}}
-.rail .gal__nav[disabled]{opacity:0;pointer-events:none}
-.rail .gal__nav{transition:transform .15s,opacity .25s}
-@media(hover:none){.rail .gal__nav{display:none}}
-@media(prefers-reduced-motion:reduce){.rail .works{scroll-behavior:auto}}
 /* scorrimento verso le sezioni: gestito in JS (glide), più calmo */
 main{transition:opacity .22s ease}
 html.glide-fade main{opacity:0}
@@ -1957,9 +1943,6 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
       <p class="lede" data-i18n="work.lede">Centinaia di brani registrati, mixati e masterizzati qui dal 2020, di ogni genere. Eccone una selezione.</p>
     </div>
     <!-- Selezione provvisoria dal Linktree: sostituire con i brani più ascoltati e i link esatti di Spotify -->
-    <div class="rail">
-        <button class="gal__nav rail__prev" type="button" aria-label="Cover precedenti" data-i18n-attr="aria-label:work.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="gal__nav rail__next" type="button" aria-label="Cover successive" data-i18n-attr="aria-label:work.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <ul class="works">
       <li><a class="work__link" href="https://open.spotify.com/track/2dD1qiqOjVPKQPiKbB2QrB"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-tossica.jpg" width="480" height="480" alt="Copertina di Tossica" loading="lazy"></span><span class="work__artist">Giadae</span><span class="work__title">Tossica</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
       <li><a class="work__link" href="https://open.spotify.com/track/1uyRhhGAppTWHJRRGWK1xO"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-cose-cattive.jpg" width="480" height="480" alt="Copertina di Cose cattive" loading="lazy"></span><span class="work__artist">Commi</span><span class="work__title">Cose cattive</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
@@ -1970,7 +1953,6 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
       <li><a class="work__link" href="https://open.spotify.com/album/2u5jUqMumGgo87KE1GmQnF"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-stormo.jpg" width="480" height="480" alt="Copertina di Stormo" loading="lazy"></span><span class="work__artist">Bra</span><span class="work__title">Stormo</span><span class="work__meta" data-i18n="fmt.album">Album</span></a></li>
       <li><a class="work__link" href="https://open.spotify.com/track/5xl3YRR4a8hygJp2iK6P9o"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-miracoli-di-arteria.jpg" width="480" height="480" alt="Copertina di Miracoli di Arteria" loading="lazy"></span><span class="work__artist">Arteria</span><span class="work__title">Miracoli</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
     </ul>
-    </div>
 
     <div class="playlist">
       <div class="playlist__disc vinyl" aria-hidden="true"><div class="vinyl__rec"><svg class="vinyl__label" viewBox="180 180 1640 1640"><g data-logo-clone></g><g transform="translate(347 347)"><circle cx="653" cy="862.5" r="87.6" fill="#B508A2" stroke="#000" stroke-width="19"/><circle cx="653" cy="862.5" r="38.4" fill="#000"/></g></svg><span class="vinyl__hole"></span></div></div>
@@ -2535,7 +2517,6 @@ const T = {
     "faq.a7": "Yes: send us your tracks from anywhere, get your mix and master remotely and ask for the changes you need. If you prefer, you can also come and record at our studio in Rome.",
     "gal.prev": "Previous photo",
     "gal.next": "Next photo",
-    "work.prev": "Previous covers", "work.next": "Next covers",
     "res.copied": "Text copied.",
     "res.copyFail": "Couldn’t copy: select the text below.",
     "res.alt": "If your email app doesn’t open, write to holymountstudio141@gmail.com.",
@@ -3630,20 +3611,6 @@ if ("IntersectionObserver" in window) {
     e.preventDefault(); if (!open) return; const t = document.querySelector(a.getAttribute("href"));
     doClose(() => { if (t) glide(t, false); });
   }));
-})();
-
-/* ---------- Cover a scorrimento: frecce su computer ---------- */
-(() => {
-  const rail = document.querySelector(".rail"); if (!rail) return;
-  const list = rail.querySelector(".works"), prev = rail.querySelector(".rail__prev"), next = rail.querySelector(".rail__next");
-  const sync = () => { const max = list.scrollWidth - list.clientWidth - 2;
-    prev.disabled = list.scrollLeft <= 2; next.disabled = list.scrollLeft >= max; };
-  const go = dir => { const li = list.querySelector("li"); const step = li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0) : list.clientWidth * .8;
-    list.scrollBy({ left: dir * step * Math.max(1, Math.floor(list.clientWidth / step) - 0), behavior: RM ? "auto" : "smooth" }); };
-  prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
-  /* le cover arrivano fino ai bordi dello schermo ma partono allineate al testo */
-  const bleed = () => { rail.style.setProperty("--bleed", Math.max(0, Math.round(rail.getBoundingClientRect().left)) + "px"); sync(); };
-  list.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", bleed); bleed();
 })();
 
 /* ---------- Avvio ---------- */

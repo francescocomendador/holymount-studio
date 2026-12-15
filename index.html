@@ -1072,7 +1072,7 @@ html{background:#29AAE1}
   overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;
   margin:0 calc(var(--bleed) * -1)!important;padding:12px var(--bleed) 20px;scroll-padding-inline:var(--bleed)}
 .rail>.bento::-webkit-scrollbar{display:none}
-.rail>.bento>.tile{flex:0 0 var(--cw);grid-column:auto!important;grid-row:auto!important;scroll-snap-align:start}
+.rail>.bento>.tile{flex:0 0 var(--cw);grid-column:auto!important;grid-row:auto!important;scroll-snap-align:center}
 .rail .tile .tile__img{aspect-ratio:1/1!important;height:auto;border-radius:16px;box-shadow:6px 6px 0 var(--ink)}
 .rail .gal__nav{top:calc(12px + var(--cw) / 2);transition:transform .15s,opacity .25s}
 .rail__prev{left:-23px}.rail__next{right:-23px}
@@ -1080,6 +1080,18 @@ html{background:#29AAE1}
 .rail .gal__nav[disabled]{opacity:0;pointer-events:none}
 @media(hover:none){.rail .gal__nav{display:none}}
 @media(prefers-reduced-motion:reduce){.rail>.bento{scroll-behavior:auto}}
+/* Showreel diviso in 3 video, uno accanto all'altro (su telefono a scorrimento, si parte da quello in mezzo) */
+.reel:has(.sreel){display:block!important}
+.sreel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,34px);margin-top:clamp(24px,3vw,40px);max-width:calc(3 * (72svh * 9 / 16 + 22px) + 2 * 34px);margin-inline:auto}
+.sreel__box:nth-child(1){transform:rotate(-1.5deg)}.sreel__box:nth-child(2){transform:translateY(-14px)}.sreel__box:nth-child(3){transform:rotate(1.5deg)}
+.sreel__v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sreel__snd{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:42px;height:42px;padding:0;background:#fff;border:var(--line) solid var(--ink);border-radius:50%;box-shadow:3px 3px 0 var(--ink);font-size:18px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sreel__snd[aria-pressed="true"]{background:var(--sun)}
+@media(max-width:700px){
+  .sreel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--gutter) * -1);padding:16px var(--gutter) 18px;scrollbar-width:none;max-width:none}
+  .sreel::-webkit-scrollbar{display:none}
+  .sreel__box{flex:0 0 72%;scroll-snap-align:center;transform:none!important}
+}
 /* scorrimento verso le sezioni: gestito in JS (glide), più calmo */
 main{transition:opacity .22s ease}
 html.glide-fade main{opacity:0}
@@ -2016,17 +2028,19 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
     </ul>
     <div class="reel">
       <h3 class="display reel__h" data-i18n="vis.reel">I nostri progetti.</h3>
-      <div class="vwall">
-        <div class="vrow">
-          <div class="vbox vbox--port" style="--c:var(--sun)"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082130437?h=8dd2c05a6a&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Commi – MOTOGP" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
-          <div class="vbox vbox--port" style="--c:#fff"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082130381?h=a0872f091f&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Madness Reel – Kalos" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
-          <div class="vbox vbox--port" style="--c:#9BE7C0"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082130305?h=690f15a318&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="CoStaluna – Creo e distruggo" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
-          <div class="vbox vbox--port" style="--c:#FFA24C"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082130622?h=a142cdfc09&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Giadae – Vasca di ghiaccio" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
-        </div>
-        <div class="vland">
-        <div class="vbox vbox--land" style="--c:var(--iris)"><div class="vbox__in"><iframe data-src="https://player.vimeo.com/video/1082128616?h=265e4903a4&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&background=1&dnt=1" title="Commi – Ancora (video ufficiale)" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
-        <div class="vbox vbox--land" style="--c:var(--sun)"><div class="vbox__in vbox__in--yt"><iframe data-src="https://www.youtube-nocookie.com/embed/SHiPGK3_9hI?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0&enablejsapi=1" title="Video su YouTube" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
-        </div>
+      <div class="sreel">
+        <div class="vbox vbox--port sreel__box" style="--c:var(--sun)"><div class="vbox__in">
+          <video class="sreel__v" src="video/reel-1.mp4" poster="img/reel-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Showreel Holymount Studio, parte 1 di 3"></video>
+          <button class="sreel__snd" type="button" aria-pressed="false" aria-label="Attiva l'audio" data-i18n-attr="aria-label:reel.audio"><span class="sreel__ico" aria-hidden="true">🔇</span></button>
+        </div></div>
+        <div class="vbox vbox--port sreel__box" style="--c:#fff"><div class="vbox__in">
+          <video class="sreel__v" src="video/reel-2.mp4" poster="img/reel-2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Showreel Holymount Studio, parte 2 di 3"></video>
+          <button class="sreel__snd" type="button" aria-pressed="false" aria-label="Attiva l'audio" data-i18n-attr="aria-label:reel.audio"><span class="sreel__ico" aria-hidden="true">🔇</span></button>
+        </div></div>
+        <div class="vbox vbox--port sreel__box" style="--c:var(--iris)"><div class="vbox__in">
+          <video class="sreel__v" src="video/reel-3.mp4" poster="img/reel-3.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Showreel Holymount Studio, parte 3 di 3"></video>
+          <button class="sreel__snd" type="button" aria-pressed="false" aria-label="Attiva l'audio" data-i18n-attr="aria-label:reel.audio"><span class="sreel__ico" aria-hidden="true">🔇</span></button>
+        </div></div>
       </div>
     </div>
     <div class="shots">
@@ -2536,6 +2550,7 @@ const T = {
     "faq.a7": "Yes: send us your tracks from anywhere, get your mix and master remotely and ask for the changes you need. If you prefer, you can also come and record at our studio in Rome.",
     "gal.prev": "Previous photo",
     "gal.next": "Next photo",
+    "reel.audio": "Turn on sound",
     "shots.prev": "Previous covers", "shots.next": "Next covers",
     "res.copied": "Text copied.",
     "res.copyFail": "Couldn’t copy: select the text below.",
@@ -3646,6 +3661,34 @@ $$(".rail").forEach(rail => {
   const bleed = () => { rail.style.setProperty("--bleed", Math.max(0, Math.round(rail.getBoundingClientRect().left)) + "px"); sync(); };
   list.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", bleed); bleed();
 });
+
+/* ---------- Showreel: audio (uno alla volta) e play solo quando si vede ---------- */
+(() => {
+  const vs = $$(".sreel__v"); if (!vs.length) return;
+  const icon = v => { const b = v.parentNode.querySelector(".sreel__snd"); b.setAttribute("aria-pressed", String(!v.muted)); b.firstElementChild.textContent = v.muted ? "🔇" : "🔊"; };
+  vs.forEach(v => {
+    v.parentNode.querySelector(".sreel__snd").addEventListener("click", () => {
+      const on = v.muted; vs.forEach(o => { o.muted = true; icon(o); });
+      if (on) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); } icon(v);
+    });
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .25 }).observe(v);
+  });
+})();
+
+/* ---------- Video e foto a scorrimento: si parte da quello in mezzo ---------- */
+(() => {
+  const mid = list => {
+    if (!list || list.scrollWidth <= list.clientWidth + 2) return;
+    const kids = [...list.children], k = kids[Math.floor((kids.length - 1) / 2)]; if (!k) return;
+    const sb = list.style.scrollBehavior; list.style.scrollBehavior = "auto";
+    const kr = k.getBoundingClientRect(), lr = list.getBoundingClientRect();
+    list.scrollLeft += (kr.left + kr.width / 2) - (lr.left + list.clientWidth / 2);
+    list.style.scrollBehavior = sb; list.dispatchEvent(new Event("scroll"));
+  };
+  const run = () => { mid($(".sreel")); mid($(".rail>.bento")); };
+  requestAnimationFrame(() => requestAnimationFrame(run));
+  addEventListener("load", run, { once: true });
+})();
 
 /* ---------- Avvio ---------- */
 let saved = null;

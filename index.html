@@ -1085,8 +1085,6 @@ html{background:#29AAE1}
 .sreel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,34px);margin-top:clamp(24px,3vw,40px);max-width:calc(3 * (72svh * 9 / 16 + 22px) + 2 * 34px);margin-inline:auto}
 .sreel__box:nth-child(1){transform:rotate(-1.5deg)}.sreel__box:nth-child(2){transform:translateY(-14px)}.sreel__box:nth-child(3){transform:rotate(1.5deg)}
 .sreel__v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.sreel__snd{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:42px;height:42px;padding:0;background:#fff;border:var(--line) solid var(--ink);border-radius:50%;box-shadow:3px 3px 0 var(--ink);font-size:18px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.sreel__snd[aria-pressed="true"]{background:var(--sun)}
 @media(max-width:700px){
   .sreel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--gutter) * -1);padding:16px var(--gutter) 18px;scrollbar-width:none;max-width:none}
   .sreel::-webkit-scrollbar{display:none}
@@ -2031,15 +2029,12 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
       <div class="sreel">
         <div class="vbox vbox--port sreel__box" style="--c:var(--sun)"><div class="vbox__in">
           <video class="sreel__v" src="video/reel-1.mp4" poster="img/reel-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Showreel Holymount Studio, parte 1 di 3"></video>
-          <button class="sreel__snd" type="button" aria-pressed="false" aria-label="Attiva l'audio" data-i18n-attr="aria-label:reel.audio"><span class="sreel__ico" aria-hidden="true">🔇</span></button>
         </div></div>
         <div class="vbox vbox--port sreel__box" style="--c:#fff"><div class="vbox__in">
           <video class="sreel__v" src="video/reel-2.mp4" poster="img/reel-2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Showreel Holymount Studio, parte 2 di 3"></video>
-          <button class="sreel__snd" type="button" aria-pressed="false" aria-label="Attiva l'audio" data-i18n-attr="aria-label:reel.audio"><span class="sreel__ico" aria-hidden="true">🔇</span></button>
         </div></div>
         <div class="vbox vbox--port sreel__box" style="--c:var(--iris)"><div class="vbox__in">
           <video class="sreel__v" src="video/reel-3.mp4" poster="img/reel-3.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Showreel Holymount Studio, parte 3 di 3"></video>
-          <button class="sreel__snd" type="button" aria-pressed="false" aria-label="Attiva l'audio" data-i18n-attr="aria-label:reel.audio"><span class="sreel__ico" aria-hidden="true">🔇</span></button>
         </div></div>
       </div>
     </div>
@@ -2550,7 +2545,6 @@ const T = {
     "faq.a7": "Yes: send us your tracks from anywhere, get your mix and master remotely and ask for the changes you need. If you prefer, you can also come and record at our studio in Rome.",
     "gal.prev": "Previous photo",
     "gal.next": "Next photo",
-    "reel.audio": "Turn on sound",
     "shots.prev": "Previous covers", "shots.next": "Next covers",
     "res.copied": "Text copied.",
     "res.copyFail": "Couldn’t copy: select the text below.",
@@ -3662,18 +3656,11 @@ $$(".rail").forEach(rail => {
   list.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", bleed); bleed();
 });
 
-/* ---------- Showreel: audio (uno alla volta) e play solo quando si vede ---------- */
-(() => {
-  const vs = $$(".sreel__v"); if (!vs.length) return;
-  const icon = v => { const b = v.parentNode.querySelector(".sreel__snd"); b.setAttribute("aria-pressed", String(!v.muted)); b.firstElementChild.textContent = v.muted ? "🔇" : "🔊"; };
-  vs.forEach(v => {
-    v.parentNode.querySelector(".sreel__snd").addEventListener("click", () => {
-      const on = v.muted; vs.forEach(o => { o.muted = true; icon(o); });
-      if (on) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); } icon(v);
-    });
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .25 }).observe(v);
-  });
-})();
+/* ---------- Showreel: senza audio, play solo quando si vede ---------- */
+$$(".sreel__v").forEach(v => {
+  v.muted = true;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .25 }).observe(v);
+});
 
 /* ---------- Video e foto a scorrimento: si parte da quello in mezzo ---------- */
 (() => {

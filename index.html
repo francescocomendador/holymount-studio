@@ -1074,7 +1074,7 @@ html{background:#29AAE1}
 .rail>.bento::-webkit-scrollbar{display:none}
 .rail>.bento>.tile{flex:0 0 var(--cw);grid-column:auto!important;grid-row:auto!important;scroll-snap-align:center}
 .rail .tile .tile__img{aspect-ratio:1/1!important;height:auto;border-radius:16px;box-shadow:6px 6px 0 var(--ink)}
-.rail .gal__nav{top:calc(12px + var(--cw) / 2);transition:transform .15s,opacity .25s}
+.rail .gal__nav{top:calc(12px + var(--cw) / 2);z-index:6;transition:transform .15s,opacity .25s}
 .rail__prev{left:-23px}.rail__next{right:-23px}
 @media(max-width:1100px){.rail__prev{left:-8px}.rail__next{right:-8px}}
 .rail .gal__nav[disabled]{opacity:0;pointer-events:none}
@@ -3649,7 +3649,7 @@ $$(".rail").forEach(rail => {
   const sync = () => { const max = list.scrollWidth - list.clientWidth - 2;
     prev.disabled = list.scrollLeft <= 2; next.disabled = list.scrollLeft >= max; };
   const go = dir => { const it = list.firstElementChild; const step = it ? it.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 0) : list.clientWidth * .8;
-    list.scrollBy({ left: dir * step * Math.max(1, Math.floor(list.clientWidth / step)), behavior: RM ? "auto" : "smooth" }); };
+    list.scrollBy({ left: dir * step, behavior: RM ? "auto" : "smooth" }); };
   prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
   /* le cover arrivano fino ai bordi dello schermo ma partono allineate al testo */
   const bleed = () => { rail.style.setProperty("--bleed", Math.max(0, Math.round(rail.getBoundingClientRect().left)) + "px"); sync(); };

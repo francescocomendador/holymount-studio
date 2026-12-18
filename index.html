@@ -1342,6 +1342,16 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
   html.cur-bg,html.cur-bg.bg-low{background:#FCE614!important}
 
 }
+/* Token di movimento (docs/DESIGN.md). Il codice nuovo usa questi valori */
+:root{--dur-micro:150ms;--dur-base:300ms;--dur-pop:500ms;--dur-hero:850ms;--ease-pop:cubic-bezier(.3,1.6,.5,1);--ease-soft:cubic-bezier(.2,.8,.2,1);--ease-wipe:cubic-bezier(.7,0,.2,1);--rise:24px}
+@media (min-width:901px){:root{--rise:36px}}
+/* Ingresso delle sezioni: solo translate e opacity (le card usano transform per l'hover, così non si pestano) */
+@media (prefers-reduced-motion:no-preference){
+  html.rv .rv-i:not(.rv-on){opacity:0;translate:0 var(--rise)}
+  html.rv .rv-i.rv-on{transition:opacity var(--dur-base) linear var(--d,0ms),translate var(--dur-hero) var(--ease-soft) var(--d,0ms)}
+  html.rv .rv-c.rv-on{transition:opacity var(--dur-base) linear var(--d,0ms),translate var(--dur-pop) var(--ease-pop) var(--d,0ms)}
+}
+@media print{html.rv .rv-i{opacity:1!important;translate:none!important}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Holymount Studio", "knowsAbout": ["Rap", "Indie", "Rock", "Pop", "Musica elettronica", "R&B", "Registrazione", "Mix", "Mastering", "Produzione musicale"], "url": "https://holymountstudio.com/", "image": "https://holymountstudio.com/img/og-image.jpg", "logo": "https://holymountstudio.com/img/apple-touch-icon.png", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "streetAddress": "Via Val di Lanzo 146", "addressLocality": "Roma", "addressRegion": "RM", "postalCode": "00141", "addressCountry": "IT"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Via+Val+di+Lanzo+146%2C+00141+Roma", "areaServed": ["Roma", "Montesacro", "Conca d'Oro", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "23:59"}], "sameAs": ["https://www.instagram.com/holymountstudio/", "https://www.facebook.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo è Via Val di Lanzo 146, 00141 Roma."}}]}]</script>
 </head>
@@ -3687,6 +3697,46 @@ $$(".sreel__v").forEach(v => {
 })();
 
 /* ---------- Avvio ---------- */
+/* ---------- Ingresso delle sezioni (docs/DESIGN.md, sistema di movimento) ----------
+   titoli e testi salgono con curva morbida e 120 ms tra uno e l'altro, le card con rimbalzo
+   e 80 ms; scaglionamento massimo 480 ms. A fine ingresso le classi si tolgono, così hover
+   e transizioni delle card restano quelle di sempre. Con poco movimento non parte nulla. */
+(() => {
+  if (RM || !("IntersectionObserver" in window)) return;
+  const TXT = ".sec .h2, .sec .lede", CARD = ".packs>li, .works>li, .visuals>li, .rent>li, .team>li, .faq .qa, .facts>div";
+  const els = $$(TXT + ", " + CARD);
+  if (!els.length) return;
+  const go = (el, d) => {
+    el.style.setProperty("--d", d + "ms");
+    el.classList.add("rv-on");
+    setTimeout(() => { el.classList.remove("rv-i", "rv-c", "rv-on"); el.style.removeProperty("--d"); }, d + 950);
+  };
+  /* card in una fila che scorre di lato (telefono): entrano tutte insieme quando entra la fila */
+  const rail = el => { const p = el.parentElement; return /auto|scroll/.test(getComputedStyle(p).overflowX) ? p : null; };
+  const io = new IntersectionObserver(es => {
+    let dt = 0, dc = 0;
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      io.unobserve(el);
+      if (!el.classList.contains("rv-i")) { [...el.children].filter(c => c.classList.contains("rv-i")).forEach((c, i) => go(c, Math.min(i * 80, 480))); return; }
+      const card = el.classList.contains("rv-c");
+      go(el, Math.min(card ? dc : dt, 480));
+      if (card) dc += 80; else dt += 120;
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: .12 });
+  const rails = new Set();
+  els.forEach(el => {
+    el.classList.add("rv-i");
+    if (!el.matches(CARD)) return io.observe(el);
+    el.classList.add("rv-c");
+    const r = rail(el);
+    if (r) rails.add(r); else io.observe(el);
+  });
+  rails.forEach(r => io.observe(r));
+  document.documentElement.classList.add("rv");
+})();
+
 let saved = null;
 try { saved = localStorage.getItem("hm-lang"); } catch (e) {}
 if (/^\/en\/?$/.test(location.pathname)) saved = "en";

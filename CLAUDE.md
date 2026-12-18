@@ -10,6 +10,7 @@ Il proprietario scrive in italiano: rispondi in italiano, breve, senza giri.
 - `index.html` — TUTTO il sito (HTML + CSS + JS in un solo file, ~0,5 MB, nessun build). Contenuti e traduzioni sono nel JS (oggetto i18n: chiavi IT/EN, es. "priv.body", "res.sent"). Ogni testo va modificato in entrambe le lingue.
 - `img/` — tutte le immagini (studio-01..11, cover-*, grafica-1..5, commi, argo, og-image.jpg 1200x630, favicon.png, apple-touch-icon.png).
 - `robots.txt`, `sitemap.xml` — puntano a https://holymountstudio.com/.
+- `api/en.js` + `vercel.json` — versione inglese indicizzabile su **/en** (dic 2026): una funzione Vercel serve lo stesso `index.html` riscrivendo solo `lang`, title, description, canonical e Open Graph in inglese; il JS apre la pagina in EN se l'indirizzo è `/en` e il pulsante IT/EN aggiorna indirizzo e titolo. Se cambi title/description in `index.html`, aggiorna anche `api/en.js` e le due stringhe di `document.title` in `applyLang`. `hreflang` it/en/x-default nell'head e nella sitemap. `trailingSlash: false` serve ai percorsi relativi `img/...` su `/en`.
 - `CLAUDE.md` — questo file.
 
 ## Hosting e pubblicazione

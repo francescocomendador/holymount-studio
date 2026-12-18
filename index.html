@@ -2,7 +2,7 @@
 <html lang="it" class="intro-on">
 <head>
 <meta charset="utf-8">
-<script>try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}</script>
+<script>try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}try{if(localStorage.getItem("hm-intro")){var d=document.documentElement;d.classList.remove("intro-on");d.classList.add("intro-skip")}}catch(e){}</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Studio di registrazione a Roma (Montesacro) | Holymount Studio</title>
@@ -606,6 +606,7 @@ img.work__art{display:block;object-fit:cover}
 @keyframes hs{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 .mascot[data-mascot="key"]{aspect-ratio:400/220;width:clamp(150px,16vw,230px)!important}
 /* Entrata */
+html.intro-skip .intro{display:none}
 html.intro-on{overflow:hidden}
 html.intro-on .hero__art{visibility:hidden}
 html.intro-on .badge,html.intro-on .sticker{animation:none}
@@ -3310,6 +3311,9 @@ $$("[data-logo-clone]").forEach(g => { g.innerHTML = $("#hm-art").innerHTML; });
 (() => {
   const root = document.documentElement, intro = $(".intro");
   if (!intro) return;
+  /* l'intro si vede solo alla prima visita: dopo, la pagina è subito pronta */
+  if (root.classList.contains("intro-skip")) { intro.remove(); return; }
+  try { localStorage.setItem("hm-intro", "1"); } catch (e) {}
   let over = false;
   const meta = $('meta[name="theme-color"]');
   const tint = c => { root.style.setProperty("background", c, "important"); intro.style.backgroundColor = c; if (meta) meta.setAttribute("content", c); };

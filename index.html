@@ -6,14 +6,17 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://i.vimeocdn.com"><link rel="preconnect" href="https://f.vimeocdn.com"><link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com">
-<title>Holymount Studio | Studio di registrazione a Roma e online</title>
-<meta name="description" content="Studio di registrazione a Roma (Conca d'Oro, MB1) e online: registrazione, mix e master a distanza, produzione musicale, affitto sala, videoclip e grafiche per artisti e produttori.">
+<title>Studio di registrazione a Roma (Montesacro) | Holymount Studio</title>
+<meta name="description" content="Studio di registrazione a Roma, zona Montesacro (metro Conca d'Oro): registrazione, mix e master anche online, produzione musicale, affitto sala e videoclip.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Holymount Studio">
-<meta property="og:title" content="Holymount Studio | Studio di registrazione a Roma e online">
-<meta property="og:description" content="Studio di registrazione a Roma (Conca d'Oro, MB1) e online: registrazione, mix e master a distanza, produzione musicale, affitto sala, videoclip e grafiche per artisti e produttori.">
+<meta property="og:title" content="Studio di registrazione a Roma (Montesacro) | Holymount Studio">
+<meta property="og:description" content="Studio di registrazione a Roma, zona Montesacro (metro Conca d'Oro): registrazione, mix e master anche online, produzione musicale, affitto sala e videoclip.">
 <link rel="canonical" href="https://holymountstudio.com/">
+<link rel="alternate" hreflang="it" href="https://holymountstudio.com/">
+<link rel="alternate" hreflang="en" href="https://holymountstudio.com/en">
+<link rel="alternate" hreflang="x-default" href="https://holymountstudio.com/">
 <meta property="og:url" content="https://holymountstudio.com/">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:image" content="https://holymountstudio.com/img/og-image.jpg">
@@ -21,8 +24,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Holymount Studio, studio di registrazione a Roma: porta il tuo brano in cima">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Holymount Studio | Studio di registrazione a Roma e online">
-<meta name="twitter:description" content="Studio di registrazione a Roma (Conca d'Oro, MB1) e online: registrazione, mix e master a distanza, produzione musicale, affitto sala, videoclip e grafiche per artisti e produttori.">
+<meta name="twitter:title" content="Studio di registrazione a Roma (Montesacro) | Holymount Studio">
+<meta name="twitter:description" content="Studio di registrazione a Roma, zona Montesacro (metro Conca d'Oro): registrazione, mix e master anche online, produzione musicale, affitto sala e videoclip.">
 <meta name="twitter:image" content="https://holymountstudio.com/img/og-image.jpg">
 <link rel="preload" as="image" href="img/logo-semplice.svg" fetchpriority="high">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2585,6 +2588,9 @@ function applyLang(l) {
   ticker && ticker.reset();
   form && form.relabel();
   try { localStorage.setItem("hm-lang", l); } catch (e) {}
+  document.title = l === "en" ? "Recording studio in Rome (Montesacro) | Holymount Studio" : "Studio di registrazione a Roma (Montesacro) | Holymount Studio";
+  /* /en è la versione inglese indicizzabile: l'indirizzo segue la lingua scelta */
+  try { const p = l === "en" ? "/en" : "/"; if (location.pathname !== p) history.replaceState(history.state, "", p + location.search + location.hash); } catch (e) {}
 }
 $$("[data-lang]").forEach(b => b.addEventListener("click", () => { if (b.dataset.lang !== lang) applyLang(b.dataset.lang); }));
 
@@ -3683,6 +3689,7 @@ $$(".sreel__v").forEach(v => {
 /* ---------- Avvio ---------- */
 let saved = null;
 try { saved = localStorage.getItem("hm-lang"); } catch (e) {}
+if (/^\/en\/?$/.test(location.pathname)) saved = "en";
 const ready = document.fonts ? document.fonts.ready : Promise.resolve();
 ready.then(() => {
   if (saved === "en") applyLang("en"); else wave && wave.rebuild(false);

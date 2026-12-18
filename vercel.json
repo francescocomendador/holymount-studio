@@ -53,7 +53,7 @@
       ]
     },
     {
-      "source": "/pagine.css",
+      "source": "/pagine.(css|js)",
       "headers": [
         {
           "key": "Cache-Control",

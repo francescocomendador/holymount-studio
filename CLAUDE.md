@@ -12,6 +12,8 @@ Il proprietario scrive in italiano: rispondi in italiano, breve, senza giri.
 - `robots.txt`, `sitemap.xml` — puntano a https://holymountstudio.com/.
 - `api/en.js` + `vercel.json` — versione inglese indicizzabile su **/en** (dic 2026): una funzione Vercel serve lo stesso `index.html` riscrivendo solo `lang`, title, description, canonical e Open Graph in inglese; il JS apre la pagina in EN se l'indirizzo è `/en` e il pulsante IT/EN aggiorna indirizzo e titolo. Se cambi title/description in `index.html`, aggiorna anche `api/en.js` e le due stringhe di `document.title` in `applyLang`. `hreflang` it/en/x-default nell'head e nella sitemap. `trailingSlash: false` serve ai percorsi relativi `img/...` su `/en`.
 - `CLAUDE.md` — questo file.
+- `docs/BRIEF.md` — obiettivo, pubblico, tono, struttura, vincoli, concetto di movimento. Leggilo prima di cambiare contenuti o layout.
+- `docs/DESIGN.md` — palette, tipografia, spaziature, componenti e sistema di movimento (durate, easing, ingresso, poco movimento). Ogni nuovo stile o animazione usa questi valori.
 
 ## Hosting e pubblicazione
 - Repo: `francescocomendador/holymount-studio` (GitHub, account nuovo di Francesco), branch `main`.

@@ -5,7 +5,6 @@
 <script>try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://i.vimeocdn.com"><link rel="preconnect" href="https://f.vimeocdn.com"><link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com">
 <title>Studio di registrazione a Roma (Montesacro) | Holymount Studio</title>
 <meta name="description" content="Studio di registrazione a Roma, zona Montesacro (metro Conca d'Oro): registrazione, mix e master anche online, produzione musicale, affitto sala e videoclip.">
 <meta property="og:type" content="website">
@@ -1008,6 +1007,9 @@ html.intro-on{background:#0a0a0a}
 .gal__dots{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:16px}
 .gal__dots button{width:13px;height:13px;padding:0;border:3px solid var(--ink);border-radius:50%;background:var(--paper);cursor:pointer;transition:transform .15s,background .15s}
 .gal__dots button[aria-selected="true"]{background:var(--ink);transform:scale(1.3)}
+/* telefono: area di tocco di 25 px intorno a ogni pallino, che resta grande uguale */
+.gal__dots button{position:relative}
+@media (hover:none){.gal__dots{gap:12px}.gal__dots button::before{content:"";position:absolute;inset:-9px}}
 @media(max-width:700px){.gal__nav{width:40px;height:40px}.gal__nav svg{width:19px;height:19px}.gal__prev{left:8px}.gal__next{right:8px}}
 @media(prefers-reduced-motion:reduce){.gal__img.on{animation:none}}
 /* Video: i tocchi passano alla pagina, lo scorrimento non si blocca */
@@ -1343,7 +1345,7 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
 
 }
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://holymountstudio.com/#studio", "name": "Holymount Studio", "knowsAbout": ["Rap", "Indie", "Rock", "Pop", "Musica elettronica", "R&B", "Registrazione", "Mix", "Mastering", "Produzione musicale"], "url": "https://holymountstudio.com/", "image": "https://holymountstudio.com/img/og-image.jpg", "logo": "https://holymountstudio.com/img/apple-touch-icon.png", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "streetAddress": "Via Val di Lanzo 146", "addressLocality": "Roma", "addressRegion": "RM", "postalCode": "00141", "addressCountry": "IT"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Via+Val+di+Lanzo+146%2C+00141+Roma", "areaServed": ["Roma", "Montesacro", "Conca d'Oro", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "23:59"}], "sameAs": ["https://www.instagram.com/holymountstudio/", "https://www.facebook.com/holymountstudio/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo è Via Val di Lanzo 146, 00141 Roma."}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://holymountstudio.com/#studio", "name": "Holymount Studio", "knowsAbout": ["Rap", "Indie", "Rock", "Pop", "Musica elettronica", "R&B", "Registrazione", "Mix", "Mastering", "Produzione musicale"], "url": "https://holymountstudio.com/", "image": "https://holymountstudio.com/img/og-image.jpg", "logo": "https://holymountstudio.com/img/apple-touch-icon.png", "description": "Studio di registrazione a Roma e online: registrazione, mix, master e produzione musicale, affitto sala, videoclip e grafiche.", "telephone": "+393485652052", "email": "holymountstudio141@gmail.com", "vatID": "IT17691131001", "address": {"@type": "PostalAddress", "streetAddress": "Via Val di Lanzo 146", "addressLocality": "Roma", "addressRegion": "RM", "postalCode": "00141", "addressCountry": "IT"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Via+Val+di+Lanzo+146%2C+00141+Roma", "areaServed": ["Roma", "Montesacro", "Conca d'Oro", "Italia", "Online"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "23:59"}], "sameAs": ["https://www.instagram.com/holymountstudio/", "https://www.facebook.com/holymountstudio/", "https://maps.google.com/?cid=5979775779979519488", "https://www.paginegialle.it/holymountstudio-roma", "https://open.spotify.com/playlist/2zHERG1nGs8j2plFATWU3L"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mix e master online"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Produzione musicale"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Registrazione in studio a Roma"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Affitto sala di registrazione"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Videoclip e grafiche per artisti"}}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che file devo mandare?", "acceptedAnswer": {"@type": "Answer", "text": "Tracce WAV esportate tutte dallo stesso punto di partenza, con lo stesso sample rate e senza effetti sul master. Se il beat è stereo basta un file unico. Aggiungi BPM e tonalità se li hai."}}, {"@type": "Question", "name": "Quanto ci vuole per mix e master?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal pacchetto e da quante tracce ci sono. Te lo diciamo nel preventivo, prima di iniziare."}}, {"@type": "Question", "name": "Fate mix e master online?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: ci mandi le tracce da ovunque, ricevi mix e master a distanza e chiedi le modifiche che ti servono. Se preferisci, puoi anche venire a registrare in studio a Roma."}}, {"@type": "Question", "name": "Come funziona il pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Metà come acconto quando accetti il preventivo, l'altra metà alla consegna dei file finali."}}, {"@type": "Question", "name": "Lavorate solo sul rap o su tutti i generi?", "acceptedAnswer": {"@type": "Answer", "text": "No, facciamo tutti i generi. Quelli che ascoltiamo di più sono elettronica, hip hop, indie e punk rock."}}, {"@type": "Question", "name": "Perché due master, a 44,1 e 48 kHz?", "acceptedAnswer": {"@type": "Answer", "text": "Il 44,1 kHz è lo standard della distribuzione musicale, il 48 kHz quello del video. Così sei coperto sia sulle piattaforme sia nel videoclip."}}, {"@type": "Question", "name": "Dove si trova lo studio di registrazione a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "A Conca d'Oro, a Roma (zona Montesacro), vicino alla fermata Conca d'Oro della metro B1. L'indirizzo è Via Val di Lanzo 146, 00141 Roma."}}]}]</script>
 </head>
 <body>
 <div class="edge-b" aria-hidden="true"></div>
@@ -1974,14 +1976,14 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
     </div>
     <!-- Selezione provvisoria dal Linktree: sostituire con i brani più ascoltati e i link esatti di Spotify -->
     <ul class="works">
-      <li><a class="work__link" href="https://open.spotify.com/track/2dD1qiqOjVPKQPiKbB2QrB"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-tossica.jpg" width="480" height="480" alt="Copertina di Tossica" loading="lazy"></span><span class="work__artist">Giadae</span><span class="work__title">Tossica</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
-      <li><a class="work__link" href="https://open.spotify.com/track/1uyRhhGAppTWHJRRGWK1xO"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-cose-cattive.jpg" width="480" height="480" alt="Copertina di Cose cattive" loading="lazy"></span><span class="work__artist">Commi</span><span class="work__title">Cose cattive</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
-      <li><a class="work__link" href="https://open.spotify.com/track/4UtsnH1JFgIIGHNGK8IhKS"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-mal-di-testa.jpg" width="480" height="480" alt="Copertina di Mal di Testa" loading="lazy"></span><span class="work__artist">Proiettile</span><span class="work__title">Mal di Testa</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
-      <li><a class="work__link" href="https://open.spotify.com/album/4GtE9JTjJqxfy1N9ivbZYl"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-loft.jpg" width="480" height="480" alt="Copertina di Loft" loading="lazy"></span><span class="work__artist">Argo</span><span class="work__title">Loft</span><span class="work__meta" data-i18n="fmt.album">Album</span></a></li>
-      <li><a class="work__link" href="https://open.spotify.com/track/5fIxkvluSd4mkIBpx2lyVU"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-non-disturbarmi.jpg" width="480" height="480" alt="Copertina di Non disturbarmi" loading="lazy"></span><span class="work__artist">azeta, Huncho J</span><span class="work__title">Non disturbarmi</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
-      <li><a class="work__link" href="https://open.spotify.com/track/35x9TIq0Y06ZJngGnYiCpR"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-culto.jpg" width="480" height="480" alt="Copertina di Culto" loading="lazy"></span><span class="work__artist">SaBBa</span><span class="work__title">Culto</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
-      <li><a class="work__link" href="https://open.spotify.com/album/2u5jUqMumGgo87KE1GmQnF"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-stormo.jpg" width="480" height="480" alt="Copertina di Stormo" loading="lazy"></span><span class="work__artist">Bra</span><span class="work__title">Stormo</span><span class="work__meta" data-i18n="fmt.album">Album</span></a></li>
-      <li><a class="work__link" href="https://open.spotify.com/track/5xl3YRR4a8hygJp2iK6P9o"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-miracoli-di-arteria.jpg" width="480" height="480" alt="Copertina di Miracoli di Arteria" loading="lazy"></span><span class="work__artist">Arteria</span><span class="work__title">Miracoli</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
+      <li><a class="work__link" href="https://open.spotify.com/track/2dD1qiqOjVPKQPiKbB2QrB"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-tossica.jpg" width="480" height="480" alt="Copertina di Tossica" data-i18n-attr="alt:cov.1" loading="lazy"></span><span class="work__artist">Giadae</span><span class="work__title">Tossica</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
+      <li><a class="work__link" href="https://open.spotify.com/track/1uyRhhGAppTWHJRRGWK1xO"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-cose-cattive.jpg" width="480" height="480" alt="Copertina di Cose cattive" data-i18n-attr="alt:cov.2" loading="lazy"></span><span class="work__artist">Commi</span><span class="work__title">Cose cattive</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
+      <li><a class="work__link" href="https://open.spotify.com/track/4UtsnH1JFgIIGHNGK8IhKS"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-mal-di-testa.jpg" width="480" height="480" alt="Copertina di Mal di Testa" data-i18n-attr="alt:cov.3" loading="lazy"></span><span class="work__artist">Proiettile</span><span class="work__title">Mal di Testa</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
+      <li><a class="work__link" href="https://open.spotify.com/album/4GtE9JTjJqxfy1N9ivbZYl"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-loft.jpg" width="480" height="480" alt="Copertina di Loft" data-i18n-attr="alt:cov.4" loading="lazy"></span><span class="work__artist">Argo</span><span class="work__title">Loft</span><span class="work__meta" data-i18n="fmt.album">Album</span></a></li>
+      <li><a class="work__link" href="https://open.spotify.com/track/5fIxkvluSd4mkIBpx2lyVU"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-non-disturbarmi.jpg" width="480" height="480" alt="Copertina di Non disturbarmi" data-i18n-attr="alt:cov.5" loading="lazy"></span><span class="work__artist">azeta, Huncho J</span><span class="work__title">Non disturbarmi</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
+      <li><a class="work__link" href="https://open.spotify.com/track/35x9TIq0Y06ZJngGnYiCpR"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-culto.jpg" width="480" height="480" alt="Copertina di Culto" data-i18n-attr="alt:cov.6" loading="lazy"></span><span class="work__artist">SaBBa</span><span class="work__title">Culto</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
+      <li><a class="work__link" href="https://open.spotify.com/album/2u5jUqMumGgo87KE1GmQnF"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-stormo.jpg" width="480" height="480" alt="Copertina di Stormo" data-i18n-attr="alt:cov.7" loading="lazy"></span><span class="work__artist">Bra</span><span class="work__title">Stormo</span><span class="work__meta" data-i18n="fmt.album">Album</span></a></li>
+      <li><a class="work__link" href="https://open.spotify.com/track/5xl3YRR4a8hygJp2iK6P9o"><span class="work__frame"><img decoding="async" class="work__art" src="img/cover-miracoli-di-arteria.jpg" width="480" height="480" alt="Copertina di Miracoli di Arteria" data-i18n-attr="alt:cov.8" loading="lazy"></span><span class="work__artist">Arteria</span><span class="work__title">Miracoli</span><span class="work__meta" data-i18n="fmt.single">Singolo</span></a></li>
     </ul>
 
     <div class="playlist">
@@ -2011,7 +2013,7 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
       <p class="lede" data-i18n-html="vis.lede">Con <a href="https://www.commandocreativo.com/" target="_blank" rel="noopener">Commando Creativo</a>, realtà romana di produzione video per brand e artisti, giriamo videoclip musicali a Roma, scattiamo le cover e curiamo le grafiche. A guidare tutto c’è <a href="https://www.instagram.com/commandocreativo/" target="_blank" rel="noopener">Matteo Nash Perri</a>, videomaker e fotografo con 15 anni di esperienza tra brand e artisti: l’occhio che trasforma un’idea in un’immagine che resta. Noi lo seguiamo passo dopo passo: Commi segue riprese e fotografia in prima persona, Argo i contenuti per i social.</p>
       <div class="mascot" data-mascot="camera" style="--md:-.9s;--tilt:-2deg" aria-hidden="true"></div>
     </div>
-    <ul class="visuals">
+    <ul class="visuals" tabindex="0">
       <li>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="3" y="11" width="24" height="18" rx="4" fill="#fff" stroke="#000" stroke-width="3"/><path d="M27 17l9-5v16l-9-5z" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg></span>
         <h3 data-i18n="vis.1.t">Videoclip</h3><p data-i18n="vis.1.d">Dall’idea al montaggio, insieme a Commando Creativo.</p>
@@ -2031,15 +2033,15 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
     </ul>
     <div class="reel">
       <h3 class="display reel__h" data-i18n="vis.reel">I nostri progetti.</h3>
-      <div class="sreel">
+      <div class="sreel" tabindex="0">
         <div class="vbox vbox--port sreel__box" style="--c:var(--sun)"><div class="vbox__in">
-          <video class="sreel__v" src="video/reel-1.mp4" poster="img/reel-1.jpg" muted loop playsinline preload="none" aria-label="Showreel Holymount Studio, parte 1 di 3"></video>
+          <video class="sreel__v" src="video/reel-1.mp4" poster="img/reel-1.jpg" muted loop playsinline preload="none" aria-label="Showreel Holymount Studio, parte 1 di 3" data-i18n-attr="aria-label:reel.1"></video>
         </div></div>
         <div class="vbox vbox--port sreel__box" style="--c:#fff"><div class="vbox__in">
-          <video class="sreel__v" src="video/reel-2.mp4" poster="img/reel-2.jpg" muted loop playsinline preload="none" aria-label="Showreel Holymount Studio, parte 2 di 3"></video>
+          <video class="sreel__v" src="video/reel-2.mp4" poster="img/reel-2.jpg" muted loop playsinline preload="none" aria-label="Showreel Holymount Studio, parte 2 di 3" data-i18n-attr="aria-label:reel.2"></video>
         </div></div>
         <div class="vbox vbox--port sreel__box" style="--c:var(--iris)"><div class="vbox__in">
-          <video class="sreel__v" src="video/reel-3.mp4" poster="img/reel-3.jpg" muted loop playsinline preload="none" aria-label="Showreel Holymount Studio, parte 3 di 3"></video>
+          <video class="sreel__v" src="video/reel-3.mp4" poster="img/reel-3.jpg" muted loop playsinline preload="none" aria-label="Showreel Holymount Studio, parte 3 di 3" data-i18n-attr="aria-label:reel.3"></video>
         </div></div>
       </div>
     </div>
@@ -2047,12 +2049,12 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
       <div class="rail">
       <button class="gal__nav rail__prev" type="button" aria-label="Cover precedenti" data-i18n-attr="aria-label:shots.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="gal__nav rail__next" type="button" aria-label="Cover successive" data-i18n-attr="aria-label:shots.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="bento" role="list">
-        <figure class="tile tile--1" role="listitem"><div class="tile__img"><img decoding="async" src="img/grafica-1.jpg" width="960" height="960" alt="Cover creata da noi, 1 di 5" loading="lazy"></div></figure>
-        <figure class="tile tile--2" role="listitem"><div class="tile__img"><img decoding="async" src="img/grafica-2.jpg" width="960" height="960" alt="Cover creata da noi, 2 di 5" loading="lazy"></div></figure>
-        <figure class="tile tile--3" role="listitem"><div class="tile__img"><img decoding="async" src="img/grafica-3.jpg" width="960" height="960" alt="Cover creata da noi, 3 di 5" loading="lazy"></div></figure>
-        <figure class="tile tile--4" role="listitem"><div class="tile__img"><img decoding="async" src="img/grafica-4.jpg" width="960" height="960" alt="Cover creata da noi, 4 di 5" loading="lazy"></div></figure>
-        <figure class="tile tile--5" role="listitem"><div class="tile__img"><img decoding="async" src="img/grafica-5.jpg" width="960" height="960" alt="Cover creata da noi, 5 di 5" loading="lazy"></div></figure>
+      <div class="bento">
+        <figure class="tile tile--1"><div class="tile__img"><img decoding="async" src="img/grafica-1.jpg" width="960" height="960" alt="Cover creata da noi, 1 di 5" data-i18n-attr="alt:shots.a1" loading="lazy"></div></figure>
+        <figure class="tile tile--2"><div class="tile__img"><img decoding="async" src="img/grafica-2.jpg" width="960" height="960" alt="Cover creata da noi, 2 di 5" data-i18n-attr="alt:shots.a2" loading="lazy"></div></figure>
+        <figure class="tile tile--3"><div class="tile__img"><img decoding="async" src="img/grafica-3.jpg" width="960" height="960" alt="Cover creata da noi, 3 di 5" data-i18n-attr="alt:shots.a3" loading="lazy"></div></figure>
+        <figure class="tile tile--4"><div class="tile__img"><img decoding="async" src="img/grafica-4.jpg" width="960" height="960" alt="Cover creata da noi, 4 di 5" data-i18n-attr="alt:shots.a4" loading="lazy"></div></figure>
+        <figure class="tile tile--5"><div class="tile__img"><img decoding="async" src="img/grafica-5.jpg" width="960" height="960" alt="Cover creata da noi, 5 di 5" data-i18n-attr="alt:shots.a5" loading="lazy"></div></figure>
       </div>
       </div>
     </div>
@@ -2247,7 +2249,8 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
     </div>
     <div>
       <h2 class="foot__h" data-i18n="foot.where">Dove</h2>
-      <p data-i18n="foot.where1">Roma</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Val+di+Lanzo+146%2C+00141+Roma">Via Val di Lanzo 146</a>
+      <p data-i18n="foot.where1">00141 Roma</p>
       <p data-i18n="foot.where2">Conca d’Oro (MB1)</p>
     </div>
     <div>
@@ -2270,7 +2273,7 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
     <button type="button" class="linklike" data-privacy data-i18n="foot.privacy">Privacy e cookie</button>
   </div>
 </footer>
-<dialog class="lightbox" id="lightbox" aria-label="Foto dello studio"><button class="btn lightbox__x" type="button" data-close aria-label="Chiudi">×</button><img alt=""><div class="lightbox__bar"><button class="btn" type="button" data-prev aria-label="Foto precedente">←</button><span class="lightbox__cap"></span><button class="btn" type="button" data-next aria-label="Foto successiva">→</button></div></dialog>
+<dialog class="lightbox" id="lightbox" aria-label="Foto dello studio" data-i18n-attr="aria-label:film.label"><button class="btn lightbox__x" type="button" data-close aria-label="Chiudi" data-i18n-attr="aria-label:priv.close">×</button><img alt=""><div class="lightbox__bar"><button class="btn" type="button" data-prev aria-label="Foto precedente" data-i18n-attr="aria-label:gal.prev">←</button><span class="lightbox__cap"></span><button class="btn" type="button" data-next aria-label="Foto successiva" data-i18n-attr="aria-label:gal.next">→</button></div></dialog>
 <dialog class="legal" id="privacy" aria-labelledby="priv-title"><div class="legal__box"><button class="legal__x btn" type="button" data-close data-i18n-attr="aria-label:priv.close" aria-label="Chiudi">×</button><h2 id="priv-title" class="display" data-i18n="priv.title">Informativa privacy e cookie</h2><div data-i18n-html="priv.body"><p>Ultimo aggiornamento: dicembre 2026.</p>
 <h3>Titolare del trattamento</h3><p>Holymount Studio, Via Val di Lanzo 146, 00141 Roma · <a href="mailto:holymountstudio141@gmail.com">holymountstudio141@gmail.com</a> · P.IVA 17691131001</p>
 <h3>Quali dati trattiamo</h3><p>Solo quelli che inserisci nel modulo di preventivo: nome, email, telefono (facoltativo), servizio richiesto, descrizione del progetto, link ai file e note.</p>
@@ -2554,6 +2557,10 @@ const T = {
     "gal.prev": "Previous photo",
     "gal.next": "Next photo",
     "shots.prev": "Previous covers", "shots.next": "Next covers",
+    "cov.1": "Cover of Tossica", "cov.2": "Cover of Cose cattive", "cov.3": "Cover of Mal di Testa", "cov.4": "Cover of Loft", "cov.5": "Cover of Non disturbarmi", "cov.6": "Cover of Culto", "cov.7": "Cover of Stormo", "cov.8": "Cover of Miracoli di Arteria",
+    "shots.a1": "Cover we designed, 1 of 5", "shots.a2": "Cover we designed, 2 of 5", "shots.a3": "Cover we designed, 3 of 5", "shots.a4": "Cover we designed, 4 of 5", "shots.a5": "Cover we designed, 5 of 5",
+    "reel.1": "Holymount Studio showreel, part 1 of 3", "reel.2": "Holymount Studio showreel, part 2 of 3", "reel.3": "Holymount Studio showreel, part 3 of 3",
+    "gal.dot": "Photo", "res.tech": "Technical detail: ", "vid.watch": "Watch on ",
     "res.copied": "Text copied.",
     "res.copyFail": "Couldn’t copy: select the text below.",
     "res.alt": "If your email app doesn’t open, write to holymountstudio141@gmail.com.",
@@ -2562,7 +2569,7 @@ const T = {
     "msg.name": "Name", "msg.artist": "Artist name", "msg.email": "Email", "msg.phone": "Phone",
     "msg.service": "Service", "msg.genre": "Genre", "msg.track": "Track", "msg.files": "Files",
     "msg.deadline": "Deadline", "msg.message": "Message",
-    "foot.write": "Write to us", "foot.where": "Where", "foot.where1": "Rome", "foot.where2": "Conca d’Oro (MB1)",
+    "foot.write": "Write to us", "foot.where": "Where", "foot.where1": "00141 Rome", "foot.where2": "Conca d’Oro (MB1)",
     "foot.when": "When", "foot.when1": "Every day", "foot.when2": "10am – midnight", "foot.follow": "Follow us",
     "foot.s1": "Recording studio in Rome (IT)", "foot.s2": "Online mixing and mastering (IT)", "foot.s3": "Studio hire in Rome (IT)", "foot.vat": "VAT no. 17691131001", "foot.privacy": "Privacy and cookies",
     "priv.title": "Privacy and cookie notice", "priv.close": "Close",
@@ -2573,7 +2580,7 @@ const T = {
 $$("[data-i18n]").forEach(el => { T.it[el.dataset.i18n] ??= el.textContent; });
 $$("[data-i18n-html]").forEach(el => { T.it[el.dataset.i18nHtml] ??= el.innerHTML; });
 $$("[data-i18n-attr]").forEach(el => el.dataset.i18nAttr.split(";").forEach(p => { const [a, k] = p.split(":"); T.it[k] ??= el.getAttribute(a); }));
-Object.assign(T.it, {"res.sendingTitle": "Invio in corso…", "res.sendingText": "Ci siamo quasi.", "res.slowText": "Ci sta mettendo un po’ più del solito: tieni aperta questa pagina.", "res.sentTitle": "Richiesta inviata", "res.sentText": "È arrivata a Holymount Studio: ti rispondiamo il prima possibile all’indirizzo che hai indicato."});
+Object.assign(T.it, {"gal.dot": "Foto", "res.tech": "Dettaglio tecnico: ", "vid.watch": "Guarda su ", "res.sendingTitle": "Invio in corso…", "res.sendingText": "Ci siamo quasi.", "res.slowText": "Ci sta mettendo un po’ più del solito: tieni aperta questa pagina.", "res.sentTitle": "Richiesta inviata", "res.sentText": "È arrivata a Holymount Studio: ti rispondiamo il prima possibile all’indirizzo che hai indicato."});
 
 let lang = "it";
 const t = k => (T[lang][k] ?? T.it[k] ?? "");
@@ -2585,6 +2592,10 @@ function applyLang(l) {
   $$("[data-i18n-html]").forEach(el => { const v = T[l][el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
   $$("[data-i18n-attr]").forEach(el => el.dataset.i18nAttr.split(";").forEach(p => { const [a, k] = p.split(":"); const v = T[l][k]; if (v != null) el.setAttribute(a, v); }));
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  /* etichette create dal JS: punti della galleria, foto che si aprono, link ai video */
+  $$(".gal__dots button").forEach((d, k) => d.setAttribute("aria-label", t("gal.dot") + " " + (k + 1)));
+  $$(".zoomable").forEach(z => { const im = $("img", z); if (im) z.setAttribute("aria-label", im.alt); });
+  $$(".vbox__link").forEach(a => { if (a.dataset.label != null) a.setAttribute("aria-label", t("vid.watch") + a.dataset.label); });
   buildRibbons();
   spy && spy.refresh();
   wave && wave.rebuild(true);
@@ -3054,7 +3065,7 @@ const form = (() => {
     state = s; res.hidden = false; status.textContent = "";
     res.dataset.state = s; res.classList.remove("is-done");
     if (helpP) helpP.hidden = s !== "manual";
-    const er = $("#r-err"); if (er) { er.hidden = !(s === "manual" && lastErr); er.textContent = lastErr ? "Dettaglio tecnico: " + lastErr : ""; }
+    const er = $("#r-err"); if (er) { er.hidden = !(s === "manual" && lastErr); er.textContent = lastErr ? t("res.tech") + lastErr : ""; }
     if (s !== "manual") { res.style.animation = "none"; void res.offsetWidth; res.style.animation = ""; }
     const k = s === "sent" ? "res.sent" : s === "sending" ? "res.sending" : "res";
     head.textContent = t(k === "res" ? "res.title" : k + "Title");
@@ -3456,7 +3467,8 @@ $$(".vbox iframe[data-src]").forEach(f => {
   const m = f.dataset.src.match(/video\/(\d+)\?h=([0-9a-f]+)/), y = f.dataset.src.match(/embed\/([\w-]{11})/); if (!m && !y) return;
   const a = document.createElement("a");
   a.className = "vbox__link"; a.href = m ? `https://vimeo.com/${m[1]}/${m[2]}` : `https://www.youtube.com/watch?v=${y[1]}`; a.target = "_blank"; a.rel = "noopener";
-  a.setAttribute("aria-label", (document.documentElement.lang === "en" ? "Watch on " : "Guarda su ") + (m ? "Vimeo: " : "YouTube: ") + (f.title || ""));
+  a.dataset.label = (m ? "Vimeo: " : "YouTube: ") + (f.title || "");
+  a.setAttribute("aria-label", t("vid.watch") + a.dataset.label);
   
   f.parentElement.append(a);
 });

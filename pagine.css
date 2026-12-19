@@ -572,6 +572,7 @@ img.work__art{display:block;object-fit:cover}
 @keyframes hs{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 .mascot[data-mascot="key"]{aspect-ratio:400/220;width:clamp(150px,16vw,230px)!important}
 /* Entrata */
+html.intro-skip .intro{display:none}
 html.intro-on{overflow:hidden}
 html.intro-on .hero__art{visibility:hidden}
 html.intro-on .badge,html.intro-on .sticker{animation:none}
@@ -1310,6 +1311,16 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
   html.cur-bg,html.cur-bg.bg-low{background:#FCE614!important}
 
 }
+/* Token di movimento (docs/DESIGN.md). Il codice nuovo usa questi valori */
+:root{--dur-micro:150ms;--dur-base:300ms;--dur-pop:500ms;--dur-hero:850ms;--ease-pop:cubic-bezier(.3,1.6,.5,1);--ease-soft:cubic-bezier(.2,.8,.2,1);--ease-wipe:cubic-bezier(.7,0,.2,1);--rise:24px}
+@media (min-width:901px){:root{--rise:36px}}
+/* Ingresso delle sezioni: solo translate e opacity (le card usano transform per l'hover, così non si pestano) */
+@media (prefers-reduced-motion:no-preference){
+  html.rv .rv-i:not(.rv-on){opacity:0;translate:0 var(--rise)}
+  html.rv .rv-i.rv-on{transition:opacity var(--dur-base) linear var(--d,0ms),translate var(--dur-hero) var(--ease-soft) var(--d,0ms)}
+  html.rv .rv-c.rv-on{transition:opacity var(--dur-base) linear var(--d,0ms),translate var(--dur-pop) var(--ease-pop) var(--d,0ms)}
+}
+@media print{html.rv .rv-i{opacity:1!important;translate:none!important}}
 
 /* ====== Solo pagine dei servizi ====== */
 /* Hero: foto incorniciata al posto del logo, con le stesse etichette */

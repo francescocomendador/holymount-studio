@@ -444,6 +444,45 @@ if ("IntersectionObserver" in window) {
 
 
 
+/* ---------- Ingresso delle sezioni (docs/DESIGN.md, sistema di movimento) ----------
+   titoli e testi salgono con curva morbida e 120 ms tra uno e l'altro, le card con rimbalzo
+   e 80 ms; scaglionamento massimo 480 ms. A fine ingresso le classi si tolgono, così hover
+   e transizioni delle card restano quelle di sempre. Con poco movimento non parte nulla. */
+(() => {
+  if (RM || !("IntersectionObserver" in window)) return;
+  const TXT = ".sec .h2, .sec .lede", CARD = ".packs>li, .works>li, .visuals>li, .rent>li, .team>li, .faq .qa, .facts>div";
+  const els = $$(TXT + ", " + CARD);
+  if (!els.length) return;
+  const go = (el, d) => {
+    el.style.setProperty("--d", d + "ms");
+    el.classList.add("rv-on");
+    setTimeout(() => { el.classList.remove("rv-i", "rv-c", "rv-on"); el.style.removeProperty("--d"); }, d + 950);
+  };
+  /* card in una fila che scorre di lato (telefono): entrano tutte insieme quando entra la fila */
+  const rail = el => { const p = el.parentElement; return /auto|scroll/.test(getComputedStyle(p).overflowX) ? p : null; };
+  const io = new IntersectionObserver(es => {
+    let dt = 0, dc = 0;
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      io.unobserve(el);
+      if (!el.classList.contains("rv-i")) { [...el.children].filter(c => c.classList.contains("rv-i")).forEach((c, i) => go(c, Math.min(i * 80, 480))); return; }
+      const card = el.classList.contains("rv-c");
+      go(el, Math.min(card ? dc : dt, 480));
+      if (card) dc += 80; else dt += 120;
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: .12 });
+  const rails = new Set();
+  els.forEach(el => {
+    el.classList.add("rv-i");
+    if (!el.matches(CARD)) return io.observe(el);
+    el.classList.add("rv-c");
+    const r = rail(el);
+    if (r) rails.add(r); else io.observe(el);
+  });
+  rails.forEach(r => io.observe(r));
+  document.documentElement.classList.add("rv");
+})();
 
 /* ---------- Menu e barra di avanzamento (pagine dei servizi) ---------- */
 (() => {

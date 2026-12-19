@@ -518,6 +518,27 @@ if ("IntersectionObserver" in window) {
   }));
 })();
 
+/* ---------- Hero: la foto sfuma nella successiva ---------- */
+(() => {
+  const deck = $(".deck"); if (!deck) return;
+  const cards = $$(".deck__card", deck), dots = $$(".deck__dots i", deck), n = cards.length;
+  let top = 0, tm = 0, hover = false, vis = true;
+  const paint = () => { cards.forEach((c, j) => { c.classList.toggle("on", j === top); c.setAttribute("aria-hidden", String(j !== top)); }); dots.forEach((d, j) => d.classList.toggle("on", j === top)); };
+  const loadAll = () => cards.forEach(c => { const im = $("img", c); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } });
+  const next = () => { const im = $("img", cards[(top + 1) % n]); if (im.dataset.src || !im.complete) return; top = (top + 1) % n; paint(); };
+  const run = () => { clearInterval(tm); tm = 0; if (!RM && !hover && vis && !document.hidden) tm = setInterval(next, 4500); };
+  const openBox = () => window.__openLightbox && window.__openLightbox(cards.map(c => { const im = $("img", c); return { src: im.dataset.src || im.src, alt: im.alt }; }), top);
+  deck.addEventListener("click", openBox);
+  deck.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBox(); } });
+  deck.addEventListener("mouseenter", () => { hover = true; run(); });
+  deck.addEventListener("mouseleave", () => { hover = false; run(); });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; run(); }).observe(deck);
+  document.addEventListener("visibilitychange", run);
+  paint();
+  if (document.readyState === "complete" || RM) loadAll(); else addEventListener("load", loadAll);
+  run();
+})();
+
 /* ---------- Avvio ---------- */
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { wave && wave.rebuild(false); });
 })();

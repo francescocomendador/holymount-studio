@@ -1325,8 +1325,23 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
 /* ====== Solo pagine dei servizi ====== */
 /* Hero: foto incorniciata al posto del logo, con le stesse etichette */
 .hero__art--photo{width:min(100%,600px);padding:34px 4% 40px}
-.snap{position:relative;margin:0;aspect-ratio:3/2;border:var(--line) solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--ink);box-shadow:var(--sh-lg);transform:rotate(2deg);animation:float 7s ease-in-out 1s infinite;cursor:zoom-in}
-.snap img{width:100%;height:100%;object-fit:cover}
+/* Pila di foto che cambiano da sole (come carte: quella davanti vola via e torna in fondo) */
+.deck{position:relative;aspect-ratio:3/2;animation:float 7s ease-in-out 1s infinite;cursor:zoom-in;border-radius:var(--r)}
+.deck:focus-visible{outline:3px solid var(--ink);outline-offset:8px}
+.deck__card{position:absolute;inset:0;margin:0;border:var(--line) solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--ink);box-shadow:var(--sh-lg);
+  z-index:calc(10 - var(--i));transform:translate(calc(var(--i) * 2.8%),calc(var(--i) * -3.6%)) rotate(calc(2deg + var(--i) * var(--tw,2.4deg)));
+  opacity:calc(1 - var(--i) * .12);transition:transform .85s cubic-bezier(.3,1.6,.5,1),opacity .5s ease}
+.deck__card:nth-child(even){--tw:-2.6deg}
+.deck__card[data-k="4"],.deck__card[data-k="5"],.deck__card[data-k="6"],.deck__card[data-k="7"]{opacity:0}
+.deck__card img{width:100%;height:100%;object-fit:cover}
+.deck__card.is-out{z-index:20;transform:translate(-46%,8%) rotate(-16deg);opacity:0;transition:transform .5s cubic-bezier(.5,0,.75,.3),opacity .45s ease .05s}
+.deck__dots{position:absolute;right:3%;bottom:-30px;display:flex;gap:7px;z-index:21}
+.deck__dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);transition:background .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.deck__dots i.on{background:var(--ink);transform:scale(1.25)}
+@media (min-width:901px){
+  .hero--photo .hero__in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+  .hero--photo .hero__art--photo{width:min(100%,760px);padding:48px 5% 56px 2%}
+}
 .hero__art--photo .sticker--a{top:-2%;left:-1%}
 .hero__art--photo .sticker--b{top:auto;bottom:22%;right:-2%}
 .hero__art--photo .sticker--c{bottom:0;left:6%}

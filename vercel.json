@@ -1,17 +1,65 @@
 {
+  "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
-    "api/en.js": { "includeFiles": "index.html" }
+    "api/en.js": {
+      "includeFiles": "index.html"
+    }
   },
   "rewrites": [
-    { "source": "/en", "destination": "/api/en" }
+    {
+      "source": "/en",
+      "destination": "/api/en"
+    }
   ],
   "redirects": [
-    { "source": "/S", "destination": "/?utm_source=adesivo&utm_medium=qr", "permanent": false },
-    { "source": "/s", "destination": "/?utm_source=adesivo&utm_medium=qr", "permanent": false }
+    {
+      "source": "/S",
+      "destination": "/?utm_source=adesivo&utm_medium=qr",
+      "permanent": false
+    },
+    {
+      "source": "/s",
+      "destination": "/?utm_source=adesivo&utm_medium=qr",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
-    { "source": "/video/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/video/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/pagine.(css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    }
   ]
 }

@@ -1039,6 +1039,11 @@ html{background:#29AAE1}
   .artists{margin-top:clamp(72px,8vw,120px)!important}
 }
 
+/* Link alle pagine dei servizi */
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.cta-row--packs{margin-top:clamp(24px,2.6vw,36px)}
+@media (min-width:901px){#studio .stack .cta-row{grid-column:1;grid-row:4;align-self:start}}
+
 /* round 25 */
 /* Cover create da noi: grandi, tutte quadrate, in fila a scorrimento laterale */
 .rail{position:relative;--cw:clamp(260px,80vw,460px);--bleed:var(--gutter);margin-top:18px}

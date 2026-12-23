@@ -1104,6 +1104,12 @@ html{background:#29AAE1}
   .sreel::-webkit-scrollbar{display:none}
   .sreel__box{flex:0 0 72%;scroll-snap-align:center;transform:none!important}
 }
+/* I nostri progetti: il contenuto sotto il cursore (su telefono quello al centro) si ingrandisce; scala e scorrimento li muove il JS (.zoomrow) */
+.zoomrow>*{transform:translateY(var(--zy,0px)) rotate(var(--zr,0deg)) scale(var(--zs,1))!important;transition:none!important}
+.sreel.zoomrow{margin-top:clamp(40px,5vw,72px)}
+.sreel.zoomrow>:nth-child(1){--r0:-1.5}.sreel.zoomrow>:nth-child(2){--y0:-14}.sreel.zoomrow>:nth-child(3){--r0:1.5}
+@media(hover:hover){.rail>.bento.zoomrow{padding-block:44px 50px;margin-block:-20px -24px!important}.rail:has(>.zoomrow) .gal__nav{top:calc(24px + var(--cw) / 2)}}
+.rail>.bento.zoomlive{scroll-snap-type:none;scroll-behavior:auto}
 /* scorrimento verso le sezioni: gestito in JS (glide), più calmo */
 
 #mix-master{padding-top:clamp(20px,3vw,44px)!important}
@@ -3709,7 +3715,8 @@ $$(".rail").forEach(rail => {
     prev.disabled = list.scrollLeft <= 2; next.disabled = list.scrollLeft >= max; };
   const go = dir => { const it = list.firstElementChild; const step = it ? it.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 0) : list.clientWidth * .8;
     list.scrollBy({ left: dir * step, behavior: RM ? "auto" : "smooth" }); };
-  prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
+  const step = dir => list.zoomGo ? list.zoomGo(dir) : go(dir);
+  prev.addEventListener("click", () => step(-1)); next.addEventListener("click", () => step(1));
   /* le cover arrivano fino ai bordi dello schermo ma partono allineate al testo */
   const bleed = () => { rail.style.setProperty("--bleed", Math.max(0, Math.round(rail.getBoundingClientRect().left)) + "px"); sync(); };
   list.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", bleed); bleed();
@@ -3736,6 +3743,69 @@ $$(".sreel__v").forEach(v => {
   requestAnimationFrame(() => requestAnimationFrame(run));
   addEventListener("load", run, { once: true });
 })();
+
+/* ---------- I nostri progetti: ingrandimento e scorrimento col cursore ----------
+   Computer: il contenuto sotto il cursore cresce; spostando il cursore di lato la fila scorre e cresce quello accanto.
+   Telefono: cresce il contenuto al centro mentre si scorre col dito. Con poco movimento non parte nulla. */
+if (!RM) $$(".sreel, .rail>.bento").forEach(list => {
+  const kids = [...list.children], hover = matchMedia("(hover: hover)").matches;
+  const UP = hover ? .13 : 0, DOWN = hover ? .06 : .1;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let base = [], max = 0, W = 0, left = 0, pitch = 1;
+  let on = false, live = false, amt = 0, x = 0, sel = 0, fx = 0, x0 = 0, s0 = 0, cur = 0, goal = 0, raf = 0, then = 0;
+  list.classList.add("zoomrow");
+  const r0 = kids.map(k => { const c = getComputedStyle(k); return [parseFloat(c.getPropertyValue("--r0")) || 0, parseFloat(c.getPropertyValue("--y0")) || 0]; });
+  /* centri nel contenuto: la scala parte dal centro, quindi non li sposta */
+  const measure = () => {
+    const lr = list.getBoundingClientRect(); left = lr.left; W = list.clientWidth; max = Math.max(0, list.scrollWidth - W);
+    base = kids.map(k => { const r = k.getBoundingClientRect(); return r.left + r.width / 2 - left + list.scrollLeft; });
+    pitch = base.length > 1 ? base[1] - base[0] : W;
+  };
+  const paint = () => {
+    const small = list.scrollWidth > W + 2 && !hover, at = hover ? fx : list.scrollLeft + W / 2, a = hover ? amt : small ? 1 : 0;
+    kids.forEach((k, i) => {
+      const t = clamp((Math.abs(at - base[i]) / pitch - .25) / .5, 0, 1), w = 1 - t * t * (3 - 2 * t);
+      k.style.setProperty("--zs", (1 + a * (UP * w - DOWN * (1 - w))).toFixed(4));
+      k.style.setProperty("--zr", (small ? 0 : r0[i][0] * (1 - a * w)).toFixed(3) + "deg");
+      k.style.setProperty("--zy", (small ? 0 : r0[i][1] * (1 - a * w)).toFixed(2) + "px");
+      k.style.zIndex = a > .01 && w > .5 ? 2 : "";
+    });
+  };
+  addEventListener("resize", () => { measure(); paint(); });
+  addEventListener("load", () => { measure(); paint(); });
+  measure(); paint();
+  if (!hover) {
+    list.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); }, { passive: true });
+    return;
+  }
+  /* fx: punto (nel contenuto) dove cade l'ingrandimento; va verso il contenuto sotto il cursore, così ce n'è sempre uno solo aperto */
+  const pick = () => { const p = x + list.scrollLeft, n = near(p); if (Math.abs(base[sel] - p) - Math.abs(base[n] - p) > pitch * .12) sel = n; return base[sel]; };
+  const near = p => base.reduce((b, c, i) => Math.abs(c - p) < Math.abs(base[b] - p) ? i : b, 0);
+  const stop = i => clamp(base[i] - W / 2, 0, max);
+  /* il punto d'ingresso resta fermo; da lì ai bordi si arriva al primo e all'ultimo contenuto */
+  const anchor = () => { x0 = clamp(x, W * .3, W * .7); s0 = cur; };
+  const aim = () => { const m = W * .12; goal = clamp(x < x0 ? s0 * (x - m) / (x0 - m) : s0 + (max - s0) * (x - x0) / (W - m - x0), 0, max); };
+  const start = () => { if (!live) { live = true; cur = goal = list.scrollLeft; list.classList.add("zoomlive"); } if (!raf) { then = performance.now(); raf = requestAnimationFrame(tick); } };
+  const tick = now => {
+    const dt = Math.min(50, now - then); then = now;
+    const k = 1 - Math.exp(-dt / 130), kf = 1 - Math.exp(-dt / 90);
+    /* rotella o tastiera: si riparte da dove è arrivata la fila */
+    if (Math.abs(list.scrollLeft - cur) > 2) { cur = goal = list.scrollLeft; anchor(); }
+    cur += (goal - cur) * k; amt += ((on ? 1 : 0) - amt) * k; const to = on ? pick() : fx; fx += (to - fx) * kf;
+    if (max > 0) { list.scrollLeft = cur; if (Math.abs(list.scrollLeft - cur) > 2) cur = list.scrollLeft; }
+    paint();
+    if (Math.abs(goal - cur) > .4 || Math.abs((on ? 1 : 0) - amt) > .003 || Math.abs(to - fx) > .4) { raf = requestAnimationFrame(tick); return; }
+    raf = 0; if (!on) { amt = 0; live = false; paint(); list.classList.remove("zoomlive"); }
+  };
+  list.addEventListener("pointerenter", e => {
+    if (e.pointerType === "touch") return;
+    measure(); x = e.clientX - left; if (amt < .05) { sel = near(x + list.scrollLeft); fx = base[sel]; }
+    on = true; start(); cur = list.scrollLeft; goal = cur; anchor();
+  });
+  list.addEventListener("pointermove", e => { if (!on) return; x = e.clientX - left; if (max > 0) aim(); start(); });
+  list.addEventListener("pointerleave", () => { if (!on) return; on = false; goal = max > 0 ? stop(near(cur + W / 2)) : 0; start(); });
+  list.zoomGo = dir => { measure(); start(); goal = stop(clamp(near(goal + W / 2) + dir, 0, kids.length - 1)); };
+});
 
 /* ---------- Avvio ---------- */
 /* ---------- Ingresso delle sezioni (docs/DESIGN.md, sistema di movimento) ----------

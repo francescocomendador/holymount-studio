@@ -518,26 +518,34 @@ if ("IntersectionObserver" in window) {
   }));
 })();
 
-/* ---------- Hero: la foto sfuma nella successiva ---------- */
-(() => {
-  const deck = $(".deck"); if (!deck) return;
-  const cards = $$(".deck__card", deck), dots = $$(".deck__dots i", deck), n = cards.length;
-  let top = 0, tm = 0, hover = false, vis = true;
+/* ---------- Foto che sfumano: da sole, con le frecce o col dito ---------- */
+$$(".deckbox").forEach(box => {
+  const deck = $(".deck", box), cards = $$(".deck__card", deck), dots = $$(".deck__dots i", deck), n = cards.length, auto = "auto" in box.dataset;
+  let top = 0, tm = 0, hover = false, vis = false, sx = null, swiped = false;
   const paint = () => { cards.forEach((c, j) => { c.classList.toggle("on", j === top); c.setAttribute("aria-hidden", String(j !== top)); }); dots.forEach((d, j) => d.classList.toggle("on", j === top)); };
-  const loadAll = () => cards.forEach(c => { const im = $("img", c); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } });
-  const next = () => { const im = $("img", cards[(top + 1) % n]); if (im.dataset.src || !im.complete) return; top = (top + 1) % n; paint(); };
-  const run = () => { clearInterval(tm); tm = 0; if (!RM && !hover && vis && !document.hidden) tm = setInterval(next, 4500); };
-  const openBox = () => window.__openLightbox && window.__openLightbox(cards.map(c => { const im = $("img", c); return { src: im.dataset.src || im.src, alt: im.alt }; }), top);
+  const load = c => { const im = $("img", c); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } return im; };
+  const loadAll = () => cards.forEach(load);
+  const next = () => { const im = $("img", cards[(top + 1) % n]); if (im.dataset.src || !im.complete) return; deck.classList.remove("fast"); top = (top + 1) % n; paint(); };
+  const run = () => { clearInterval(tm); tm = 0; if (auto && !RM && !hover && vis && !document.hidden) tm = setInterval(next, 4500); };
+  const go = d => { loadAll(); deck.classList.add("fast"); top = (top + d + n) % n; paint(); run(); };
+  const openBox = () => { if (swiped) { swiped = false; return; } window.__openLightbox && window.__openLightbox(cards.map(c => { const im = $("img", c); return { src: im.dataset.src || im.src, alt: im.alt }; }), top); };
+  $(".gal__prev", box).addEventListener("click", () => go(-1));
+  $(".gal__next", box).addEventListener("click", () => go(1));
   deck.addEventListener("click", openBox);
-  deck.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBox(); } });
-  deck.addEventListener("mouseenter", () => { hover = true; run(); });
-  deck.addEventListener("mouseleave", () => { hover = false; run(); });
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; run(); }).observe(deck);
+  deck.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBox(); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(e.key === "ArrowLeft" ? -1 : 1); }
+  });
+  deck.addEventListener("touchstart", e => { sx = e.touches[0].clientX; swiped = false; }, { passive: true });
+  deck.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) { swiped = true; go(dx < 0 ? 1 : -1); setTimeout(() => { swiped = false; }, 400); } }, { passive: true });
+  box.addEventListener("mouseenter", () => { hover = true; run(); });
+  box.addEventListener("mouseleave", () => { hover = false; run(); });
+  /* nella hero le altre foto si scaricano a pagina caricata, nelle schede quando ci si avvicina */
+  new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis && !auto) loadAll(); run(); }, { rootMargin: auto ? "0px" : "300px" }).observe(box);
   document.addEventListener("visibilitychange", run);
   paint();
-  if (document.readyState === "complete" || RM) loadAll(); else addEventListener("load", loadAll);
-  run();
-})();
+  if (auto) { if (document.readyState === "complete" || RM) loadAll(); else addEventListener("load", loadAll); }
+});
 
 /* ---------- Avvio ---------- */
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { wave && wave.rebuild(false); });

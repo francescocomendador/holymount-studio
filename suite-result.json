@@ -1,0 +1,302 @@
+[
+ {
+  "ok": true,
+  "name": "overflow 320px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "console 320px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "overflow 360px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "console 360px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "overflow 375px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "console 375px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "immagini rotte 375px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "ancore interne 375px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "overflow 390px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "console 390px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "overflow 414px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "console 414px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "overflow 768px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "console 768px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "overflow 1024px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "console 1024px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "overflow 1280px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "console 1280px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "overflow 1440px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "console 1440px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "immagini rotte 1440px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "ancore interne 1440px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "overflow 1920px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "console 1920px",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "Desktop 1440: menu si apre",
+  "info": "aria-expanded=true, link visibili=true"
+ },
+ {
+  "ok": true,
+  "name": "Desktop 1440: menu si chiude",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "Desktop 1440: IT→EN",
+  "info": "{\"lang\":\"en\",\"t\":\"Recording studio in Rome (Montesacro) | Holymount Studio\",\"u\":\"/en\",\"h\":\"Take your\\ntrack to\\nthe summit.\"}"
+ },
+ {
+  "ok": true,
+  "name": "Desktop 1440: EN→IT",
+  "info": "{\"lang\":\"it\",\"u\":\"/\"}"
+ },
+ {
+  "ok": true,
+  "name": "Desktop 1440: FAQ si apre",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "Desktop 1440: galleria avanti",
+  "info": "foto attiva 2"
+ },
+ {
+  "ok": true,
+  "name": "Desktop 1440: privacy si apre",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "Desktop 1440: privacy cita Web3Forms e FormSubmit",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "Desktop 1440: privacy si chiude con Esc",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "Desktop 1440: form vuoto mostra errori",
+  "info": "e-name,e-email,e-service,e-privacy"
+ },
+ {
+  "ok": true,
+  "name": "Desktop 1440: invio (simulato) → stato \"sent\"",
+  "info": "richieste intercettate: 2"
+ },
+ {
+  "ok": true,
+  "name": "iPhone 13: menu si apre",
+  "info": "aria-expanded=true, link visibili=true"
+ },
+ {
+  "ok": true,
+  "name": "iPhone 13: menu si chiude",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "iPhone 13: IT→EN",
+  "info": "{\"lang\":\"en\",\"t\":\"Recording studio in Rome (Montesacro) | Holymount Studio\",\"u\":\"/en\",\"h\":\"Take your track\\nto the summit.\"}"
+ },
+ {
+  "ok": true,
+  "name": "iPhone 13: EN→IT",
+  "info": "{\"lang\":\"it\",\"u\":\"/\"}"
+ },
+ {
+  "ok": true,
+  "name": "iPhone 13: FAQ si apre",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "iPhone 13: galleria avanti",
+  "info": "foto attiva 2"
+ },
+ {
+  "ok": true,
+  "name": "iPhone 13: privacy si apre",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "iPhone 13: privacy cita Web3Forms e FormSubmit",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "iPhone 13: privacy si chiude con Esc",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "iPhone 13: form vuoto mostra errori",
+  "info": "e-name,e-email,e-service,e-privacy"
+ },
+ {
+  "ok": true,
+  "name": "iPhone 13: invio (simulato) → stato \"sent\"",
+  "info": "richieste intercettate: 2"
+ },
+ {
+  "ok": true,
+  "name": "Pixel 7: menu si apre",
+  "info": "aria-expanded=true, link visibili=true"
+ },
+ {
+  "ok": true,
+  "name": "Pixel 7: menu si chiude",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "Pixel 7: IT→EN",
+  "info": "{\"lang\":\"en\",\"t\":\"Recording studio in Rome (Montesacro) | Holymount Studio\",\"u\":\"/en\",\"h\":\"Take your track\\nto the summit.\"}"
+ },
+ {
+  "ok": true,
+  "name": "Pixel 7: EN→IT",
+  "info": "{\"lang\":\"it\",\"u\":\"/\"}"
+ },
+ {
+  "ok": true,
+  "name": "Pixel 7: FAQ si apre",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "Pixel 7: galleria avanti",
+  "info": "foto attiva 2"
+ },
+ {
+  "ok": true,
+  "name": "Pixel 7: privacy si apre",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "Pixel 7: privacy cita Web3Forms e FormSubmit",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "Pixel 7: privacy si chiude con Esc",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "Pixel 7: form vuoto mostra errori",
+  "info": "e-name,e-email,e-service,e-privacy"
+ },
+ {
+  "ok": true,
+  "name": "Pixel 7: invio (simulato) → stato \"sent\"",
+  "info": "richieste intercettate: 2"
+ },
+ {
+  "ok": true,
+  "name": "/en si apre in inglese",
+  "info": "{\"lang\":\"en\",\"can\":\"https://holymountstudio.com/en\",\"btn\":\"true\",\"img\":0}"
+ },
+ {
+  "ok": true,
+  "name": "riduci movimento: nessun errore",
+  "info": ""
+ },
+ {
+  "ok": true,
+  "name": "riduci movimento: animazioni attive 0",
+  "info": ""
+ }
+]

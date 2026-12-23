@@ -1073,6 +1073,11 @@ html{background:#29AAE1}
   .artists{margin-top:clamp(72px,8vw,120px)!important}
 }
 
+/* Link alle pagine dei servizi */
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.cta-row--packs{margin-top:clamp(24px,2.6vw,36px)}
+@media (min-width:901px){#studio .stack .cta-row{grid-column:1;grid-row:4;align-self:start}}
+
 /* round 25 */
 /* Cover create da noi: grandi, tutte quadrate, in fila a scorrimento laterale */
 .rail{position:relative;--cw:clamp(260px,80vw,460px);--bleed:var(--gutter);margin-top:18px}
@@ -1883,6 +1888,10 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
       </li>
     </ol>
 
+    <div class="cta-row cta-row--packs">
+      <a class="btn" href="/mix-e-master-online" data-i18n="mm.page">Scopri mix e master online</a>
+    </div>
+
     <div class="block">
       <h3 class="block-title" data-i18n="get.title">Cosa ricevi</h3>
       <ul class="get">
@@ -1937,7 +1946,10 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
         <div><dt data-i18n="facts.rooms.t">Spazi</dt><dd data-i18n="facts.rooms.d">La sala dove registriamo e mixiamo, più una seconda sala per il montaggio video e per staccare tra una take e l’altra.</dd></div>
         <div><dt data-i18n="facts.genres.t">Generi</dt><dd data-i18n="facts.genres.d">Rap, indie, rock, pop, elettronica, R&amp;B</dd></div>
       </dl>
-      <a class="btn btn--sun" href="#preventivo" data-service="session" data-i18n="studio.cta">Prenota una sessione</a>
+      <div class="cta-row">
+        <a class="btn btn--sun" href="#preventivo" data-service="session" data-i18n="studio.cta">Prenota una sessione</a>
+        <a class="btn" href="/studio-di-registrazione-roma" data-i18n="studio.page">Scopri lo studio di registrazione</a>
+      </div>
     </div>
     <div class="gal" role="region" aria-roledescription="carousel" aria-label="Foto dello studio" data-i18n-attr="aria-label:film.label">
         <div class="gal__stage">
@@ -2082,7 +2094,10 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
       </div>
       <p class="lede" data-i18n="rent.lede">Affitto sala registrazione a ore, per produttori e artisti che vogliono lavorare in autonomia. Prenoti lo slot, porti la tua sessione e usi la sala con tutta l’attrezzatura.</p>
       <p class="lede" data-i18n="rent.more">Perfetto per registrare le tue voci, fare pre-produzione, scrivere con il tuo team o girare contenuti per i social. Arrivi, ti mostriamo la sala e l’attrezzatura, e per tutto lo slot lo spazio è tuo. Se ti serve qualcuno in regia, prenoti la sessione con Argo o Commi.</p>
-      <a class="btn btn--sun" href="#preventivo" data-service="rent" data-i18n="rent.cta">Chiedi disponibilità</a>
+      <div class="cta-row">
+        <a class="btn btn--sun" href="#preventivo" data-service="rent" data-i18n="rent.cta">Chiedi disponibilità</a>
+        <a class="btn" href="/affitto-sala-registrazione-roma" data-i18n="rent.page">Scopri l’affitto sala</a>
+      </div>
     </div>
     <ul class="rent">
       <li class="wide"><h3 data-i18n="rent.what.t">Cosa trovi</h3><p data-i18n="rent.what.d">La sala con tutta l’attrezzatura e la seconda sala per staccare o montare i video.</p></li>
@@ -2402,6 +2417,7 @@ const T = {
     "mm.lede": "Online mixing and mastering for artists and producers: upload your tracks, we mix and master them in Rome. Listen, ask for the changes you need and get release-ready files.",
     "mm.revs": "revisions included",
     "mm.price": "Price on request",
+    "mm.page": "More on mixing and mastering (IT)",
     "p1.name": "Demo mix",
     "p1.for": "A reliable demo to play for labels, managers and producers.",
     "p1.i1": "Standard mix of vocals and beat",
@@ -2454,6 +2470,7 @@ const T = {
     "facts.rooms.t": "Rooms", "facts.rooms.d": "The main room where we record and mix, plus a second room for video editing and breaks between takes.",
     "facts.genres.t": "Genres", "facts.genres.d": "Rap, indie, rock, pop, electronic, R&B",
     "studio.cta": "Book a session",
+    "studio.page": "More on the recording studio (IT)",
     "alt.sala": "The Holymount room at night, with neon lights, acoustic panels and the workstation",
     "alt.regia": "The workstation with the Holymount logo on screen and the studio monitors",
     "alt.mic": "Audio-Technica microphone with a pop filter",
@@ -2471,6 +2488,7 @@ const T = {
     "rent.title": "Rent the studio.",
     "rent.lede": "Recording room rental by the hour, for producers and artists who want to work on their own. Book a slot, bring your session and use the room with all the gear.",
     "rent.cta": "Check availability",
+    "rent.page": "More on studio hire (IT)",
     "rent.more": "Perfect for recording your vocals, pre-production, writing with your team or shooting content for social media. You arrive, we show you the room and the gear, and for the whole slot the space is yours. If you need someone at the desk, book the session with Argo or Commi.",
     "rent.what.t": "What you’ll find", "rent.what.d": "The main room with all the gear, plus the second room for breaks or video editing.",
     "rent.when.t": "When", "rent.when.d": "Every day from 10am to midnight, depending on free slots.",

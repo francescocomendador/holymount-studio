@@ -1417,6 +1417,7 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
 /* Prenota: contatti nella stessa scheda dei "facts" */
 .ask--cta .facts{align-self:start}
 .ask--cta .facts a{font-weight:700}
+.ask--cta .facts .facts__btn{margin-top:10px}
 .ask--cta .facts dd{overflow-wrap:anywhere;min-width:0}
 .ask__btns{display:flex;flex-wrap:wrap;gap:14px}
 .ask__btns .btn--wa{margin-top:0}

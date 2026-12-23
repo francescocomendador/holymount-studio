@@ -2,7 +2,7 @@
 <html lang="it" class="intro-on">
 <head>
 <meta charset="utf-8">
-<script>try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}try{if(localStorage.getItem("hm-intro")){var d=document.documentElement;d.classList.remove("intro-on");d.classList.add("intro-skip")}}catch(e){}</script>
+<script>try{history.scrollRestoration="manual";window.__toForm=location.hash==="#preventivo"&&(performance.getEntriesByType("navigation")[0]||{}).type!=="reload";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}try{if(window.__toForm||localStorage.getItem("hm-intro")){var d=document.documentElement;d.classList.remove("intro-on");d.classList.add("intro-skip")}}catch(e){}</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Studio di registrazione a Roma (Montesacro) | Holymount Studio</title>
@@ -3806,6 +3806,17 @@ if (!RM) $$(".sreel, .rail>.bento").forEach(list => {
   list.addEventListener("pointerleave", () => { if (!on) return; on = false; goal = max > 0 ? stop(near(cur + W / 2)) : 0; start(); });
   list.zoomGo = dir => { measure(); start(); goal = stop(clamp(near(goal + W / 2) + dir, 0, kids.length - 1)); };
 });
+
+/* ---------- Dal pulsante "Vai al modulo" delle pagine dei servizi: si arriva già sul modulo, senza intro ---------- */
+if (window.__toForm) {
+  /* su telefono il modulo sta sotto titolo e WhatsApp: si va direttamente ai campi */
+  const jump = () => { const form = $("#preventivo form"), side = matchMedia("(min-width:901px)").matches;
+    scrollTo({ top: (side ? $("#preventivo") : form).getBoundingClientRect().top + scrollY - (side ? 150 : 120), behavior: "instant" }); };
+  let moved = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(n => addEventListener(n, () => { moved = true; }, { once: true, passive: true }));
+  requestAnimationFrame(jump);
+  /* font e immagini possono spostare la pagina: ci si riallinea a caricamento finito, se nessuno ha già scorso */
+  addEventListener("load", () => requestAnimationFrame(() => { if (!moved) jump(); }), { once: true });
+}
 
 /* ---------- Avvio ---------- */
 /* ---------- Ingresso delle sezioni (docs/DESIGN.md, sistema di movimento) ----------

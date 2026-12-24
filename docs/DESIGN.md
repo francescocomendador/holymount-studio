@@ -95,7 +95,7 @@ Le varianti già presenti (`.3,1.35…1.7,.5,1`, `.2,1.4,.4,1`, `.65,0,.35,1` ..
 
 ### Ingresso e scaglionamento
 - Distanza di ingresso: **24 px** su mobile, **36 px** su desktop (come `introrise`), solo verso l'alto (`translateY`). Rotazione al massimo 2-10° per elementi "adesivo".
-- Ritardo tra elementi: **80 ms** (liste, card), **120 ms** (righe di testo grandi). Scaglionamento totale di un gruppo entro **500 ms**.
+- Ritardo tra elementi: **80 ms** (liste, card), **120 ms** (righe di testo grandi). Scaglionamento totale di un gruppo entro **500 ms**, su telefono **160 ms**: si scorre veloce e il contenuto non deve arrivare in ritardo. Sempre su telefono l'ingresso parte un attimo prima che l'elemento entri nello schermo. Le schede si animano intere, mai righe che compaiono dentro una scheda vuota.
 - Elementi grandi più lenti e con meno rimbalzo, elementi piccoli più rapidi e con più rimbalzo.
 - Prima di una rivelazione forte (logo, claim) una pausa di 0,3-0,75 s.
 

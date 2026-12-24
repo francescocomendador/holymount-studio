@@ -1160,6 +1160,8 @@ body{background:transparent!important}
 /* sfondo dietro le barre di Safari */
 html{background:#29AAE1!important}
 html.bg-low{background:#0a0a0a!important}
+/* Instagram, Facebook, TikTok: la loro barra in alto si tinge con lo sfondo di <html>; il JS ci mette il colore della sezione che sta passando */
+html.inapp{background:var(--bar,#29AAE1)!important}
 /* menu su mobile: si apre col cerchio, si chiude con una dissolvenza veloce */
 @media (hover:none),(max-width:900px){
   .menu:not(.open){clip-path:circle(150% at calc(100% - 70px) 50px)!important;opacity:0;transition:opacity .28s ease,visibility 0s linear .28s!important}
@@ -1322,6 +1324,18 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
   html.cur-bg,html.cur-bg.bg-low{background:#FCE614!important}
 
 }
+/* telefono in orizzontale: le voci stanno in tre colonne, prima le prime finivano sotto la barra */
+@media (hover:none) and (orientation:landscape) and (max-height:520px){
+  .curnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;align-content:center}
+  .curnav a{font-size:clamp(18px,3.1vw,28px);white-space:nowrap}
+}
+/* telefoni stretti: il pulsante del menu resta tondo (Instagram c'è anche nel footer) */
+.top .peak{flex:none}
+@media (max-width:350px){.top .soc--ig{display:none}}
+/* la frase che cambia resta su una riga, così la pagina sotto non salta */
+@media (max-width:400px){.ticker{gap:8px;padding-inline:10px 12px;font-size:min(14px,3.35vw);letter-spacing:-.01em;white-space:nowrap}}
+/* attrezzatura: quattro colonne, senza mezze righe vuote */
+@media (min-width:1001px){.gear{grid-template-columns:repeat(4,minmax(0,1fr))}.gear .wide dd{max-width:none}}
 /* Token di movimento (docs/DESIGN.md). Il codice nuovo usa questi valori */
 :root{--dur-micro:150ms;--dur-base:300ms;--dur-pop:500ms;--dur-hero:850ms;--ease-pop:cubic-bezier(.3,1.6,.5,1);--ease-soft:cubic-bezier(.2,.8,.2,1);--ease-wipe:cubic-bezier(.7,0,.2,1);--rise:24px}
 @media (min-width:901px){:root{--rise:36px}}
@@ -1349,7 +1363,7 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
 .deck__card.on{opacity:1;z-index:1}
 .deck__card img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s linear}
 .deck__card.on img{transform:scale(1)}
-.deck__dots{position:absolute;right:14px;bottom:12px;display:flex;gap:6px;z-index:3;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.35)}
+.deck__dots{position:absolute;left:50%;translate:-50% 0;bottom:12px;display:flex;gap:6px;z-index:3;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.35)}
 .deck__dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);transition:background .3s,transform .3s}
 .deck__dots i.on{background:#fff;transform:scale(1.3)}
 @media (prefers-reduced-motion:reduce){.deck__card,.deck__card img{transition:none}.deck__card img{transform:none}}
@@ -1398,8 +1412,15 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
 @media(prefers-reduced-motion:reduce){.eq rect{animation:none}}
 @media(max-width:1000px){.files{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.files{grid-template-columns:1fr}.file__art{aspect-ratio:2/1}}
-/* Attrezzatura: quattro colonne, senza metà righe vuote */
-@media(min-width:1001px){.gear{grid-template-columns:repeat(4,minmax(0,1fr))}.gear .wide dd{max-width:none}}
+/* Menu su telefono in orizzontale: tre colonne, ci stanno tutte le voci */
+@media (hover:none) and (orientation:landscape) and (max-height:520px){
+  #pmenu{padding-top:calc(var(--toph,67px) + 34px + var(--sat))!important}
+  #pmenu .menu__in{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+  #pmenu a{font-size:clamp(18px,3.1vw,28px);white-space:nowrap}
+}
+#pmenu a::before{font-size:max(.26em,11px)}
+/* Browser interni (Instagram...): col menu aperto anche la barra in alto è gialla */
+html.inapp:has(#pmenu.open){background:#FCE614!important}
 /* Altri servizi */
 .svc{list-style:none;margin:clamp(36px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px)}
 .svc a{height:100%;display:flex;flex-direction:column;overflow:hidden;background:var(--c,var(--paper));color:var(--ink);border:var(--line) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
@@ -1432,3 +1453,8 @@ html.intro-on .tint-t,html.intro-on .tint-b{z-index:450!important}
   .hero__art--photo .sticker--c{bottom:0!important;left:4%!important}
 }
 @media (max-width:620px){.top__actions .soc--ig{display:none}}
+/* Pagina non trovata */
+.nf{min-height:100vh;min-height:100svh;display:grid;padding:0!important;background:var(--sky)}
+.nf__in{align-self:center;display:grid;justify-items:center;gap:18px;padding-block:40px;text-align:center}
+.nf__in .mascot{position:static;margin:0}
+.nf__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:8px}

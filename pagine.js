@@ -431,6 +431,26 @@ document.addEventListener("click", e => { const a = e.target.closest && e.target
   const upd = () => { raf = 0; const l = scrollY > (root.scrollHeight - innerHeight) / 2; if (l !== low) { low = l; root.classList.toggle("bg-low", l); } };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
 })();
+/* Browser interni (Instagram, Facebook, TikTok): la barra in alto è dell'app e non si può togliere,
+   ma si tinge con lo sfondo di <html>: le diamo il colore della sezione che ha sotto.
+   Con il nero diventa bianca, quindi sulle sezioni nere resta il colore di quella prima. Safari e Chrome non passano di qui. */
+if (/Instagram|FBA[NV]|FB_IAB|Barcelona|BytedanceWebview|musical_ly/i.test(navigator.userAgent)) (() => {
+  const root = document.documentElement; let raf = 0, last = "", c = "rgb(41, 170, 225)";
+  const zones = $$("main > section, footer.foot").map(el => {
+    const bg = getComputedStyle(el).backgroundColor, [r, g, b, a = 1] = (bg.match(/[\d.]+/g) || [0, 0, 0, 0]).map(Number);
+    if (a && r + g + b >= 120) c = bg;
+    return [el, c];
+  });
+  const upd = () => {
+    raf = 0; let now = c;
+    if (zones.length) now = zones[0][1];
+    for (const [el, col] of zones) { if (el.getBoundingClientRect().top > 1) break; now = col; }
+    if (now !== last) { last = now; root.style.setProperty("--bar", now); }
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(upd); };
+  root.classList.add("inapp"); upd();
+  addEventListener("scroll", q, { passive: true }); addEventListener("resize", q);
+})();
 
 /* ---------- Animazioni ferme fuori dallo schermo ---------- */
 if ("IntersectionObserver" in window) {
@@ -446,11 +466,13 @@ if ("IntersectionObserver" in window) {
 
 /* ---------- Ingresso delle sezioni (docs/DESIGN.md, sistema di movimento) ----------
    titoli e testi salgono con curva morbida e 120 ms tra uno e l'altro, le card con rimbalzo
-   e 80 ms; scaglionamento massimo 480 ms. A fine ingresso le classi si tolgono, così hover
+   e 80 ms; scaglionamento massimo 480 ms (160 su telefono). A fine ingresso le classi si tolgono, così hover
    e transizioni delle card restano quelle di sempre. Con poco movimento non parte nulla. */
 (() => {
   if (RM || !("IntersectionObserver" in window)) return;
-  const TXT = ".sec .h2, .sec .lede", CARD = ".packs>li, .works>li, .visuals>li, .rent>li, .team>li, .faq .qa, .facts>div";
+  const TXT = ".sec .h2, .sec .lede", CARD = ".packs>li, .works>li, .visuals>li, .rent>li, .team>li, .faq .qa, .facts";
+  /* su telefono si scorre veloce: attese più corte e partenza un attimo prima di entrare nello schermo */
+  const touch = matchMedia("(hover: none)").matches, CAP = touch ? 160 : 480;
   const els = $$(TXT + ", " + CARD);
   if (!els.length) return;
   const go = (el, d) => {
@@ -466,12 +488,12 @@ if ("IntersectionObserver" in window) {
       if (!e.isIntersecting) return;
       const el = e.target;
       io.unobserve(el);
-      if (!el.classList.contains("rv-i")) { [...el.children].filter(c => c.classList.contains("rv-i")).forEach((c, i) => go(c, Math.min(i * 80, 480))); return; }
+      if (!el.classList.contains("rv-i")) { [...el.children].filter(c => c.classList.contains("rv-i")).forEach((c, i) => go(c, Math.min(i * 80, CAP))); return; }
       const card = el.classList.contains("rv-c");
-      go(el, Math.min(card ? dc : dt, 480));
+      go(el, Math.min(card ? dc : dt, CAP));
       if (card) dc += 80; else dt += 120;
     });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: .12 });
+  }, { rootMargin: touch ? "0px 0px 10% 0px" : "0px 0px -8% 0px" });
   const rails = new Set();
   els.forEach(el => {
     el.classList.add("rv-i");
@@ -524,10 +546,11 @@ $$(".deckbox").forEach(box => {
   let top = 0, tm = 0, hover = false, vis = false, sx = null, swiped = false;
   const paint = () => { cards.forEach((c, j) => { c.classList.toggle("on", j === top); c.setAttribute("aria-hidden", String(j !== top)); }); dots.forEach((d, j) => d.classList.toggle("on", j === top)); };
   const load = c => { const im = $("img", c); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } return im; };
-  const loadAll = () => cards.forEach(load);
-  const next = () => { const im = $("img", cards[(top + 1) % n]); if (im.dataset.src || !im.complete) return; deck.classList.remove("fast"); top = (top + 1) % n; paint(); };
+  /* si scaricano solo la foto prima e quella dopo, non tutte insieme (sul telefono era 1 MB) */
+  const loadNear = () => [top, top + 1, top + n - 1].forEach(j => load(cards[j % n]));
+  const next = () => { const im = $("img", cards[(top + 1) % n]); if (im.dataset.src || !im.complete) return; deck.classList.remove("fast"); top = (top + 1) % n; paint(); loadNear(); };
   const run = () => { clearInterval(tm); tm = 0; if (auto && !RM && !hover && vis && !document.hidden) tm = setInterval(next, 4500); };
-  const go = d => { loadAll(); deck.classList.add("fast"); top = (top + d + n) % n; paint(); run(); };
+  const go = d => { deck.classList.add("fast"); top = (top + d + n) % n; loadNear(); paint(); run(); };
   const openBox = () => { if (swiped) { swiped = false; return; } window.__openLightbox && window.__openLightbox(cards.map(c => { const im = $("img", c); return { src: im.dataset.src || im.src, alt: im.alt }; }), top); };
   $(".gal__prev", box).addEventListener("click", () => go(-1));
   $(".gal__next", box).addEventListener("click", () => go(1));
@@ -540,11 +563,11 @@ $$(".deckbox").forEach(box => {
   deck.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) { swiped = true; go(dx < 0 ? 1 : -1); setTimeout(() => { swiped = false; }, 400); } }, { passive: true });
   box.addEventListener("mouseenter", () => { hover = true; run(); });
   box.addEventListener("mouseleave", () => { hover = false; run(); });
-  /* nella hero le altre foto si scaricano a pagina caricata, nelle schede quando ci si avvicina */
-  new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis && !auto) loadAll(); run(); }, { rootMargin: auto ? "0px" : "300px" }).observe(box);
+  /* nella hero la foto dopo si scarica a pagina caricata, nelle schede quando ci si avvicina */
+  new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis && !auto) loadNear(); run(); }, { rootMargin: auto ? "0px" : "300px" }).observe(box);
   document.addEventListener("visibilitychange", run);
   paint();
-  if (auto) { if (document.readyState === "complete" || RM) loadAll(); else addEventListener("load", loadAll); }
+  if (auto) { if (document.readyState === "complete" || RM) loadNear(); else addEventListener("load", loadNear); }
 });
 
 /* ---------- Avvio ---------- */

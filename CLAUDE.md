@@ -11,6 +11,9 @@ Il proprietario scrive in italiano: rispondi in italiano, breve, senza giri.
 - `img/` — tutte le immagini (studio-01..11, cover-*, grafica-1..5, commi, argo, og-image.jpg 1200x630, favicon.png, apple-touch-icon.png).
 - `robots.txt`, `sitemap.xml` — puntano a https://holymountstudio.com/.
 - `api/en.js` + `vercel.json` — versione inglese indicizzabile su **/en** (dic 2026): una funzione Vercel serve lo stesso `index.html` riscrivendo solo `lang`, title, description, canonical e Open Graph in inglese; il JS apre la pagina in EN se l'indirizzo è `/en` e il pulsante IT/EN aggiorna indirizzo e titolo. Se cambi title/description in `index.html`, aggiorna anche `api/en.js` e le due stringhe di `document.title` in `applyLang`. `hreflang` it/en/x-default nell'head e nella sitemap. `trailingSlash: false` serve ai percorsi relativi `img/...` su `/en`.
+- `fonts/` — Alte Haas Grotesk 400/700 come file (dal 24/12/2026 non più base64 nell'HTML), con preload nell'head.
+- `404.html` — pagina per gli indirizzi sbagliati, scritta dal generatore delle pagine dei servizi.
+- `.vercelignore` — `CLAUDE.md` e `docs/` restano nel repo ma non vanno online.
 - `CLAUDE.md` — questo file.
 - `docs/BRIEF.md` — obiettivo, pubblico, tono, struttura, vincoli, concetto di movimento. Leggilo prima di cambiare contenuti o layout.
 - `docs/DESIGN.md` — palette, tipografia, spaziature, componenti e sistema di movimento (durate, easing, ingresso, poco movimento). Ogni nuovo stile o animazione usa questi valori.
@@ -29,10 +32,11 @@ Il proprietario scrive in italiano: rispondi in italiano, breve, senza giri.
 - Se tutto fallisce, la scheda risultato offre mail precompilata (mailto con cc) e WhatsApp (393485652052), più il testo da copiare.
 - Il form deve SEMPRE funzionare e la richiesta deve arrivare a entrambi gli indirizzi. Non rimettere timeout brevi né retry aggressivi (creano mail doppie).
 - Stati UI del risultato: `res.dataset.state` = sending / sent / manual. Logo che si "riempie" con anello continuo durante l'invio, spunta a invio riuscito.
-- L'informativa privacy (dialog IT/EN nel JS) cita Web3Forms e FormSubmit: aggiornala se cambi servizio. Cita anche Vimeo, YouTube, Spotify, Instagram, Facebook, Google Maps, Commando Creativo.
+- L'informativa privacy (dialog IT/EN nel JS) cita Web3Forms e FormSubmit: aggiornala se cambi servizio. Nella pagina non ci sono video incorporati di Vimeo o YouTube: sono file nostri in `video/`. `/#privacy` apre la home già sull'informativa (link nel footer delle pagine dei servizi).
 
 ## Cose delicate (non rompere)
 - **Menu a sipario su telefono** (`@media (hover:none)`): il laptop ha il menu circolare `#menu`. Su iPhone/Safari le barre del browser si colorano in base a ciò che c'è sotto; per evitare bande al tornare in cima si sposta la pagina di 1 px all'apertura e si forza `html.cur-bg` giallo (#FCE614). Non ritoccare senza provarlo su un iPhone vero. Non ripristinare varianti "fade" (già provate e scartate).
+- **Browser interni (Instagram, Facebook, TikTok)**: la loro barra in alto non si può togliere e si tinge con lo sfondo di `<html>`; con il nero diventa bianca. Solo lì (`html.inapp`, riconosciuto dallo user agent) lo sfondo prende il colore della sezione che sta passando; sulle sezioni nere resta quello della sezione prima. Safari e Chrome non passano da questo codice.
 - **Scritta HOLYMOUNT nel footer**: shader WebGL liquido (`Liquid`). Su touch usa una maschera 2D del path SVG come texture; ha fallback CSS (`flowFallback`) se il dispositivo è lento (media >45 ms su 120 frame), perde il contesto o manca highp. Non verificato su Android reale.
 - Immagini sempre in `img/` (non base64 nell'HTML). OG image e favicon già impostate.
 - SEO: canonical, Open Graph, Twitter card, JSON-LD LocalBusiness e FAQPage, tutto con dominio holymountstudio.com.
@@ -45,5 +49,4 @@ Il proprietario scrive in italiano: rispondi in italiano, breve, senza giri.
 
 ## Pendenze note
 - Verificare il menu dalla hero su iPhone Safari reale e la scritta WebGL su Android reale.
-- Francesco: attivare 2FA su Vercel (è consigliata e al momento non attiva).
 - Decidere se cancellare il vecchio repo/progetto sull'account `holymountstudio` (solo con sua conferma esplicita).
